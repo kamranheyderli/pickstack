@@ -110,7 +110,7 @@ export function LivePreview({
   return (
     <div
       ref={host}
-      className="h-[min(68vh,640px)] bg-panel-2 lg:h-[calc(100dvh-16.25rem)] [&>iframe]:block [&>iframe]:size-full [&>iframe]:border-0"
+      className="h-[min(68vh,640px)] bg-panel-2 lg:h-[calc(100dvh-18.25rem)] [&>iframe]:block [&>iframe]:size-full [&>iframe]:border-0"
     />
   );
 }

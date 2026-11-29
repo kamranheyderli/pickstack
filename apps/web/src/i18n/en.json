@@ -230,5 +230,19 @@
   "shareCard.title": "Share",
   "shareCard.post": "My frontend stack: {stack}. Made with pickstack",
   "shareCard.alt": "Share card for {stack}",
-  "shareCard.more": "More…"
+  "shareCard.more": "More…",
+  "arch.title": "Architecture",
+  "arch.files": "Files",
+  "arch.views": "Preview views",
+  "arch.browser": "In the browser",
+  "arch.api": "API (server/)",
+  "arch.server": "Server routes",
+  "arch.serverRoutes": "server",
+  "arch.auth": "Sign-in",
+  "arch.queries": "queries",
+  "arch.database": "Database",
+  "arch.frontendOnly": "Frontend only: pick a backend or a database to see what runs behind it.",
+  "arch.services": "Sends errors and visits to",
+  "arch.deploy": "Deploys to",
+  "arch.tooling": "Only at build time"
 }

@@ -230,5 +230,19 @@
   "shareCard.title": "Поделиться",
   "shareCard.post": "Мой фронтенд-стек: {stack}. Собран в pickstack",
   "shareCard.alt": "Карточка стека {stack}",
-  "shareCard.more": "Ещё…"
+  "shareCard.more": "Ещё…",
+  "arch.title": "Архитектура",
+  "arch.files": "Файлы",
+  "arch.views": "Виды превью",
+  "arch.browser": "В браузере",
+  "arch.api": "API (server/)",
+  "arch.server": "Серверные маршруты",
+  "arch.serverRoutes": "сервер",
+  "arch.auth": "Вход",
+  "arch.queries": "запросы",
+  "arch.database": "База данных",
+  "arch.frontendOnly": "Только фронтенд: выберите бэкенд или базу, чтобы увидеть, что работает за ним.",
+  "arch.services": "Отправляет ошибки и визиты в",
+  "arch.deploy": "Деплой в",
+  "arch.tooling": "Только при сборке"
 }

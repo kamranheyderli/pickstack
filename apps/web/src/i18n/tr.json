@@ -230,5 +230,19 @@
   "shareCard.title": "Paylaş",
   "shareCard.post": "Frontend stack'im: {stack}. pickstack ile kuruldu",
   "shareCard.alt": "{stack} için paylaşım kartı",
-  "shareCard.more": "Diğer…"
+  "shareCard.more": "Diğer…",
+  "arch.title": "Mimari",
+  "arch.files": "Dosyalar",
+  "arch.views": "Önizleme görünümleri",
+  "arch.browser": "Tarayıcıda",
+  "arch.api": "API (server/)",
+  "arch.server": "Sunucu route'ları",
+  "arch.serverRoutes": "sunucu",
+  "arch.auth": "Giriş",
+  "arch.queries": "sorgular",
+  "arch.database": "Veritabanı",
+  "arch.frontendOnly": "Yalnızca frontend: arkada neyin çalıştığını görmek için backend veya veritabanı seç.",
+  "arch.services": "Hataları ve ziyaretleri gönderir",
+  "arch.deploy": "Deploy yeri",
+  "arch.tooling": "Yalnızca build sırasında"
 }

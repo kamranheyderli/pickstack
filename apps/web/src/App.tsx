@@ -15,6 +15,7 @@ import { CommandBar } from "./components/CommandBar";
 import { Burst } from "./components/Burst";
 import { Logo } from "./components/Logo";
 import { CommandPalette } from "./components/CommandPalette";
+import { ArchitectureView } from "./components/ArchitectureView";
 import { CompareDialog } from "./components/CompareDialog";
 import { ShareDialog } from "./components/ShareDialog";
 import { FileTree } from "./components/FileTree";
@@ -41,6 +42,7 @@ import { type Action, trackAction } from "./lib/analytics";
 import { addRecent, readRecent } from "./lib/recent";
 import { feedbackUrl } from "./lib/feedback";
 import { runGuide, type RunGuide } from "./lib/runSteps";
+import { architecture } from "./lib/architecture";
 import { formatSize, stackSize } from "./lib/bundleSize";
 import { downloadZip } from "./lib/download";
 import {
@@ -124,6 +126,9 @@ export default function App() {
   const [live, setLive] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [previewView, setPreviewView] = useState<"files" | "architecture">(
+    "files",
+  );
   const [liveStarted, setLiveStarted] = useState(false);
   // Bumped after each download; a new key replays the confetti.
   const [celebrations, setCelebrations] = useState(0);
@@ -998,6 +1003,27 @@ export default function App() {
                 onClose={() => setLastPick(null)}
               />
             )}
+            <div
+              role="tablist"
+              aria-label={t("arch.views")}
+              className="flex gap-1 border-b border-line px-3 py-1"
+            >
+              {(["files", "architecture"] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  role="tab"
+                  aria-selected={!live && previewView === view}
+                  onClick={() => {
+                    setLive(false);
+                    setPreviewView(view);
+                  }}
+                  className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold text-muted transition-colors hover:text-ink aria-selected:bg-panel-2 aria-selected:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  {view === "files" ? t("arch.files") : t("arch.title")}
+                </button>
+              ))}
+            </div>
             {/* Once started, the preview stays mounted (hidden behind the code) and keeps up
                 with the picks, so showing it again is instant. */}
             <div className="relative">
@@ -1022,7 +1048,16 @@ export default function App() {
                   />
                 </div>
               )}
-              {files && live ? null : files ? (
+              {files && live ? null : files &&
+                previewView === "architecture" ? (
+                <ArchitectureView
+                  arch={architecture(selection, [
+                    ...selection.modules,
+                    ...(result?.ok ? result.autoAdded : []),
+                  ])}
+                  className="h-[min(68vh,640px)] lg:h-[calc(100dvh-18.25rem)]"
+                />
+              ) : files ? (
                 <div className="grid md:grid-cols-[220px_minmax(0,1fr)]">
                   <FileTree
                     paths={[...files.keys()]}
@@ -1064,7 +1099,7 @@ export default function App() {
                   />
                 </div>
               ) : (
-                <p className="m-0 h-[min(68vh,640px)] p-6 text-muted lg:h-[calc(100dvh-16.25rem)]">
+                <p className="m-0 h-[min(68vh,640px)] p-6 text-muted lg:h-[calc(100dvh-18.25rem)]">
                   {t("preview.generating")}
                 </p>
               )}
