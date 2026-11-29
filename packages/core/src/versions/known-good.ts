@@ -16,7 +16,9 @@ const shared: VersionSet = {
   prettier: "^3.10.1",
   "prettier-plugin-svelte": "^4.2.0",
   "prettier-plugin-astro": "^1.1.2",
-  "@types/node": "^24.19.2",
+  // Node 26 is the active LTS; create-vite and sv scaffold @types/node 26 (Vue keeps 24 below,
+  // as create-vue does).
+  "@types/node": "^26.6.11",
   "@tailwindcss/postcss": "^4.3.5",
   postcss: "^8.5.33",
   eslint: "^10.15.0",
