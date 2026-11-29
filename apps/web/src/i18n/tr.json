@@ -224,5 +224,7 @@
   "info.cons": "Bedeli ne",
   "download.short": "ZIP",
   "mobile.picked": "{count} seçili",
-  "mobile.viewFiles": "Dosyalara bak"
+  "mobile.viewFiles": "Dosyalara bak",
+  "config.picked": "Seçili modüller",
+  "config.remove": "{name} kaldır"
 }

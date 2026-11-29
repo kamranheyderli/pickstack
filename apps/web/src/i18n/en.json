@@ -224,5 +224,7 @@
   "info.cons": "What it costs",
   "download.short": "ZIP",
   "mobile.picked": "{count} picked",
-  "mobile.viewFiles": "View files"
+  "mobile.viewFiles": "View files",
+  "config.picked": "Picked modules",
+  "config.remove": "Remove {name}"
 }

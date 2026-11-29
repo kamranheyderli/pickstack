@@ -224,5 +224,7 @@
   "info.cons": "Nəyə başa gəlir",
   "download.short": "ZIP",
   "mobile.picked": "{count} seçilib",
-  "mobile.viewFiles": "Fayllara bax"
+  "mobile.viewFiles": "Fayllara bax",
+  "config.picked": "Seçilmiş modullar",
+  "config.remove": "{name} sil"
 }

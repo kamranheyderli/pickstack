@@ -52,13 +52,17 @@ import {
   startGitHubCreate,
   takeGitHubReturn,
 } from "./lib/github";
-import { GitHubMark, UiIcon } from "./lib/icons";
+import { BrandIcon, GitHubMark, moduleIcons, UiIcon } from "./lib/icons";
 import { readPref, writePref } from "./lib/storage";
 import { paletteCommands } from "./lib/paletteCommands";
 import { selectionFromQuery, selectionToQuery } from "./lib/url";
 import { useGenerated } from "./lib/useGenerated";
 import { useTheme } from "./lib/useTheme";
-import { defaultSelection, pruneIncompatible } from "./state/selection";
+import {
+  defaultSelection,
+  pruneIncompatible,
+  toggleModule,
+} from "./state/selection";
 
 const locales = ["az", "en", "ru", "tr"] as const;
 
@@ -781,6 +785,35 @@ export default function App() {
                 )}
               </span>
             </div>
+            {/* What is picked, in one place: many categories start closed. */}
+            {selection.modules.length > 0 && (
+              <ul
+                aria-label={t("config.picked")}
+                className="m-0 mb-4 flex list-none flex-wrap gap-1.5 p-0"
+              >
+                {selection.modules.map((id) => {
+                  const name = getModule(id)?.name ?? id;
+                  const icon = moduleIcons[id];
+                  return (
+                    <li key={id}>
+                      <button
+                        type="button"
+                        onClick={() => pickModules(toggleModule(selection, id))}
+                        aria-label={t("config.remove", { name })}
+                        title={t("config.remove", { name })}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft py-1 pr-2 pl-2.5 text-xs font-medium text-ink transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+                      >
+                        {icon && <BrandIcon icon={icon} size={12} />}
+                        {name}
+                        <span aria-hidden="true" className="text-muted">
+                          <UiIcon name="close" size={11} />
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
             <OptionsPanel
               selection={selection}
               autoAdded={result?.ok ? result.autoAdded : []}

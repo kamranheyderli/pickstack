@@ -224,5 +224,7 @@
   "info.cons": "Чем придётся платить",
   "download.short": "ZIP",
   "mobile.picked": "Выбрано: {count}",
-  "mobile.viewFiles": "Файлы"
+  "mobile.viewFiles": "Файлы",
+  "config.picked": "Выбранные модули",
+  "config.remove": "Убрать {name}"
 }
