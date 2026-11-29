@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { stackPages } from "../seo/pages";
+import { stackPages, withArticle } from "../seo/pages";
 import { escape, renderIndex, renderPage, sitemap } from "../seo/render";
 
 const pages = await stackPages();
 const fakeHighlight = async () => null;
 
 describe("SEO pages", () => {
+  it("put the right article before a framework name", () => {
+    expect(withArticle("React")).toBe("a React");
+    expect(withArticle("Angular")).toBe("an Angular");
+    expect(withArticle("Astro")).toBe("an Astro");
+    const angular = pages.find((p) => p.path === "/stacks/angular/");
+    expect(angular?.description).toContain("Create an Angular project");
+  });
+
   it("cover every framework, its modules and the presets, with unique paths", () => {
     const paths = pages.map((p) => p.path);
     expect(new Set(paths).size).toBe(paths.length);

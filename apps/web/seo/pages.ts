@@ -42,6 +42,10 @@ const available = frameworkCatalog.filter((f) => getFramework(f.id));
 const supports = (m: Module, fw: FrameworkInfo) =>
   m.frameworks === "all" || m.frameworks.includes(fw.id);
 
+/** "a React", "an Angular": every framework name is read as it is spelled. */
+export const withArticle = (name: string) =>
+  `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
+
 /** Cuts at a word boundary so a search snippet never ends mid-word. */
 const clip = (text: string, max = 158) => {
   if (text.length <= max) return text;
@@ -129,7 +133,7 @@ export async function stackPages(): Promise<StackPage[]> {
       path: fwPath,
       title: `${fw.name} starter template (${lang}) | pickstack`,
       description: clip(
-        `Create a ${fw.name} project in one command, then add any of ${fwModules.length} tested modules: UI kits, state, routing, testing, linting, deploy and AI agent configs.`,
+        `Create ${withArticle(fw.name)} project in one command, then add any of ${fwModules.length} tested modules: UI kits, state, routing, testing, linting, deploy and AI agent configs.`,
       ),
       heading: `${fw.name} starter template`,
       intro: `A clean ${fw.name} ${fw.kind === "meta" ? "app" : "single-page app"} in ${lang}, generated with the official tooling's current versions. Pick the modules you need below, or create it as is.`,
