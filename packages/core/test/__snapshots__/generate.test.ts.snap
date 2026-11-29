@@ -3503,6 +3503,13 @@ Give Better Auth a secret: copy \`server/.env.example\` to \`server/.env\` and s
 openssl rand -base64 32
 \`\`\`
 
+To sign in with GitHub or Google, give the provider your app and put its keys in \`server/.env\`; each one turns on once both its keys are set:
+
+- **GitHub**: create an OAuth app at https://github.com/settings/developers with the callback URL \`http://localhost:5173/api/auth/callback/github\`, then set \`GITHUB_CLIENT_ID\` and \`GITHUB_CLIENT_SECRET\`.
+- **Google**: create an OAuth client ID (Web application) at https://console.cloud.google.com/apis/credentials with the redirect URI \`http://localhost:5173/api/auth/callback/google\`, then set \`GOOGLE_CLIENT_ID\` and \`GOOGLE_CLIENT_SECRET\`.
+
+In production, use your site's address in place of the local one.
+
 Start the API, then the app, in two terminals:
 
 \`\`\`bash
@@ -3517,6 +3524,10 @@ cd web && npm install && npm run dev
 MONGODB_URI=mongodb://localhost:27017/my-app
 BETTER_AUTH_URL=http://localhost:5173
 BETTER_AUTH_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ",
   "server/.gitignore" => "node_modules
 dist
@@ -3615,12 +3626,38 @@ const client = new MongoClient(
   process.env.MONGODB_URI ?? "mongodb://localhost:27017/my-app",
 );
 
+const {
+  GITHUB_CLIENT_ID,
+  GITHUB_CLIENT_SECRET,
+  GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET,
+} = process.env;
+
 export const auth = betterAuth({
   // The app's origin: its dev server proxies /api/auth here, so the browser sees one site.
   baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:5173",
   // The local docker-compose MongoDB is a single server, which has no transactions.
   database: mongodbAdapter(client.db()),
   emailAndPassword: { enabled: true },
+  // Each provider turns on once its keys are in .env (see the README).
+  socialProviders: {
+    ...(GITHUB_CLIENT_ID && GITHUB_CLIENT_SECRET
+      ? {
+          github: {
+            clientId: GITHUB_CLIENT_ID,
+            clientSecret: GITHUB_CLIENT_SECRET,
+          },
+        }
+      : {}),
+    ...(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET
+      ? {
+          google: {
+            clientId: GOOGLE_CLIENT_ID,
+            clientSecret: GOOGLE_CLIENT_SECRET,
+          },
+        }
+      : {}),
+  },
 });
 ",
   "server/src/db.ts" => "import mongoose from "mongoose";
@@ -3784,7 +3821,7 @@ export default function ApiGreeting() {
 ",
   "web/src/components/AuthPanel.tsx" => "import type { FormEvent } from "react";
 import { useState } from "react";
-import { authClient } from "../lib/auth-client";
+import { authClient, signInWith } from "../lib/auth-client";
 
 export default function AuthPanel() {
   const { data: session, isPending } = authClient.useSession();
@@ -3868,6 +3905,20 @@ export default function AuthPanel() {
       )}
       <button type="submit" className="btn">
         {signingUp ? "Create account" : "Sign in"}
+      </button>
+      <button
+        type="button"
+        className="btn"
+        onClick={async () => setError(await signInWith("github"))}
+      >
+        Continue with GitHub
+      </button>
+      <button
+        type="button"
+        className="btn"
+        onClick={async () => setError(await signInWith("google"))}
+      >
+        Continue with Google
       </button>
       <button
         type="button"
@@ -4033,6 +4084,27 @@ body {
 
 // No baseURL: the dev server proxies /api/auth to the API, so this is the app's own origin.
 export const authClient = createAuthClient();
+
+/**
+ * Signs in with GitHub or Google: the browser leaves for the provider and comes back signed
+ * in. Resolves to the error to show ("" while it redirects).
+ */
+export async function signInWith(
+  provider: "github" | "google",
+): Promise<string> {
+  const { error } = await authClient.signIn.social({
+    provider,
+    callbackURL: "/",
+  });
+  if (!error) return "";
+  // The API has no keys for this provider yet.
+  if (error.code === "PROVIDER_NOT_FOUND") {
+    const key = provider.toUpperCase();
+    const name = provider === "github" ? "GitHub" : "Google";
+    return \`Add \${key}_CLIENT_ID and \${key}_CLIENT_SECRET to server/.env to sign in with \${name}.\`;
+  }
+  return error.message ?? "The API isn't running: start it in server/.";
+}
 ",
   "web/src/main.tsx" => "import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

@@ -1,6 +1,12 @@
 import { file, renderImports } from "../../engine/code";
 import type { Ctx, ProjectModel } from "../../types";
-import { AUTH_WIDGET, authCopy, panelClasses, writeAuthClient } from "./panels";
+import {
+  AUTH_WIDGET,
+  authCopy,
+  panelClasses,
+  socialButtons,
+  writeAuthClient,
+} from "./panels";
 
 /**
  * `src/lib/auth-client` and an `AuthPanel` widget: a sign-in / sign-up form, or the signed-in
@@ -20,7 +26,7 @@ export function reactAuth(model: ProjectModel, ctx: Ctx): void {
           named: ["useState"],
           ...(ts ? { types: ["FormEvent"] } : {}),
         },
-        { from: "../lib/auth-client", named: ["authClient"] },
+        { from: "../lib/auth-client", named: ["authClient", "signInWith"] },
       ]),
       "",
       `export default function ${AUTH_WIDGET}() {`,
@@ -92,6 +98,11 @@ export function reactAuth(model: ProjectModel, ctx: Ctx): void {
       `      <button type="submit" className="${c.btn}">`,
       '        {signingUp ? "Create account" : "Sign in"}',
       "      </button>",
+      ...socialButtons(
+        c,
+        "className",
+        (id) => `onClick={async () => setError(await signInWith("${id}"))}`,
+      ).map((line) => `      ${line}`),
       "      <button",
       '        type="button"',
       `        className="${c.link}"`,

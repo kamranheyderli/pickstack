@@ -2,11 +2,12 @@ import { file } from "../../engine/code";
 import { devPorts } from "../../frameworks/catalog";
 import type { Ctx, Module, ServerSpec } from "../../types";
 import { authSchemaFile } from "./drizzle-schema";
-import { authPanel } from "./panels";
+import { authPanel, socialProviders } from "./panels";
 import { reactAuth } from "./react";
 
 /**
- * Better Auth with email and password on the Express or NestJS API. `src/auth` creates the
+ * Better Auth with email and password on the Express or NestJS API, plus GitHub and Google
+ * once their keys are in .env. `src/auth` creates the
  * instance on the project's database: MongoDB (the driver's `Db`, as in Better Auth's MongoDB
  * adapter docs; no migrations) or PostgreSQL through Drizzle (the CLI's generated tables in
  * `src/db/auth-schema`, created with `db:push`). Express mounts the handler at `/api/auth/*`
@@ -20,10 +21,10 @@ export const betterAuth: Module = {
   name: "Better Auth",
   category: "auth",
   description: {
-    az: "Better Auth ilə email və şifrə girişi: API-də /api/auth, sessiyalar MongoDB və ya PostgreSQL-də, app-də giriş forması.",
-    en: "Email and password sign-in with Better Auth: /api/auth on the API, sessions in MongoDB or PostgreSQL, and a sign-in form in the app.",
-    ru: "Вход по email и паролю через Better Auth: /api/auth в API, сессии в MongoDB или PostgreSQL и форма входа в приложении.",
-    tr: "Better Auth ile e-posta ve şifreyle giriş: API'de /api/auth, oturumlar MongoDB veya PostgreSQL'de, uygulamada giriş formu.",
+    az: "Better Auth ilə email və şifrə, GitHub və Google girişi: API-də /api/auth, sessiyalar MongoDB və ya PostgreSQL-də, app-də giriş forması.",
+    en: "Sign-in with Better Auth by email and password, GitHub or Google: /api/auth on the API, sessions in MongoDB or PostgreSQL, and a sign-in form in the app.",
+    ru: "Вход через Better Auth по email и паролю, через GitHub или Google: /api/auth в API, сессии в MongoDB или PostgreSQL и форма входа в приложении.",
+    tr: "Better Auth ile e-posta ve şifre, GitHub veya Google ile giriş: API'de /api/auth, oturumlar MongoDB veya PostgreSQL'de, uygulamada giriş formu.",
   },
   frameworks: ["react", "vue", "svelte", "solid", "preact", "angular"],
   // Better Auth stores users and sessions: the project's database holds them.
@@ -39,6 +40,10 @@ export const betterAuth: Module = {
     server.dependencies.add("better-auth");
     server.env["BETTER_AUTH_URL"] = appOrigin;
     server.env["BETTER_AUTH_SECRET"] = "";
+    for (const { env } of socialProviders) {
+      server.env[`${env}_CLIENT_ID`] = "";
+      server.env[`${env}_CLIENT_SECRET`] = "";
+    }
     const database = ctx.has("drizzle")
       ? drizzleDatabase(server, x)
       : mongoDatabase(server, ctx);
@@ -49,11 +54,26 @@ export const betterAuth: Module = {
         ...database.imports,
         ...(database.setup.length ? ["", ...database.setup] : []),
         "",
+        "const {",
+        ...socialProviders.flatMap(({ env }) => [
+          `  ${env}_CLIENT_ID,`,
+          `  ${env}_CLIENT_SECRET,`,
+        ]),
+        "} = process.env;",
+        "",
         "export const auth = betterAuth({",
         "  // The app's origin: its dev server proxies /api/auth here, so the browser sees one site.",
         `  baseURL: process.env.BETTER_AUTH_URL ?? "${appOrigin}",`,
         ...database.option,
         "  emailAndPassword: { enabled: true },",
+        "  // Each provider turns on once its keys are in .env (see the README).",
+        "  socialProviders: {",
+        ...socialProviders.flatMap(({ id, env }) => [
+          `    ...(${env}_CLIENT_ID && ${env}_CLIENT_SECRET`,
+          `      ? { ${id}: { clientId: ${env}_CLIENT_ID, clientSecret: ${env}_CLIENT_SECRET } }`,
+          "      : {}),",
+        ]),
+        "  },",
         "});",
       ]),
     );
@@ -62,6 +82,14 @@ export const betterAuth: Module = {
     server.setup.push(
       "Give Better Auth a secret: copy `server/.env.example` to `server/.env` and set `BETTER_AUTH_SECRET`, e.g. to the output of:",
       "```bash\nopenssl rand -base64 32\n```",
+      [
+        "To sign in with GitHub or Google, give the provider your app and put its keys in `server/.env`; each one turns on once both its keys are set:",
+        "",
+        `- **GitHub**: create an OAuth app at https://github.com/settings/developers with the callback URL \`${appOrigin}/api/auth/callback/github\`, then set \`GITHUB_CLIENT_ID\` and \`GITHUB_CLIENT_SECRET\`.`,
+        `- **Google**: create an OAuth client ID (Web application) at https://console.cloud.google.com/apis/credentials with the redirect URI \`${appOrigin}/api/auth/callback/google\`, then set \`GOOGLE_CLIENT_ID\` and \`GOOGLE_CLIENT_SECRET\`.`,
+        "",
+        "In production, use your site's address in place of the local one.",
+      ].join("\n"),
     );
     if (ctx.selection.framework === "react") reactAuth(model, ctx);
     else authPanel(model, ctx);

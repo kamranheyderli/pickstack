@@ -19,6 +19,25 @@ export const authCopy = {
   toSignUp: "New here? Create an account",
 };
 
+/** The providers the sign-in form offers; each needs its keys in server/.env to work. */
+export const socialProviders = [
+  { id: "github", name: "GitHub", env: "GITHUB" },
+  { id: "google", name: "Google", env: "GOOGLE" },
+] as const;
+
+/** "Continue with GitHub" and "Continue with Google"; `onClick` spells the handler. */
+export function socialButtons(
+  c: PanelClasses,
+  cls: string,
+  onClick: (id: string) => string,
+): string[] {
+  return socialProviders.flatMap(({ id, name }) => [
+    `<button type="button" ${cls}="${c.btn}" ${onClick(id)}>`,
+    `  Continue with ${name}`,
+    "</button>",
+  ]);
+}
+
 export interface PanelClasses extends FormClasses {
   link: string;
 }
@@ -38,6 +57,7 @@ export function writeAuthClient(
   from: string,
 ): void {
   model.pkg.dependencies.add("better-auth");
+  const ts = ctx.isTs;
   model.files.set(
     `${path}.${ctx.ext.script}`,
     file([
@@ -45,6 +65,22 @@ export function writeAuthClient(
       "",
       "// No baseURL: the dev server proxies /api/auth to the API, so this is the app's own origin.",
       "export const authClient = createAuthClient();",
+      "",
+      "/**",
+      " * Signs in with GitHub or Google: the browser leaves for the provider and comes back signed",
+      ' * in. Resolves to the error to show ("" while it redirects).',
+      " */",
+      `export async function signInWith(provider${ts ? ': "github" | "google"' : ""})${ts ? ": Promise<string>" : ""} {`,
+      '  const { error } = await authClient.signIn.social({ provider, callbackURL: "/" });',
+      '  if (!error) return "";',
+      "  // The API has no keys for this provider yet.",
+      '  if (error.code === "PROVIDER_NOT_FOUND") {',
+      "    const key = provider.toUpperCase();",
+      '    const name = provider === "github" ? "GitHub" : "Google";',
+      "    return `Add ${key}_CLIENT_ID and ${key}_CLIENT_SECRET to server/.env to sign in with ${name}.`;",
+      "  }",
+      `  return error.message ?? "${authCopy.offline}";`,
+      "}",
     ]),
   );
 }
@@ -110,7 +146,7 @@ function vuePanel(c: PanelClasses, ts: boolean): string {
     `<script setup${ts ? ' lang="ts"' : ""}>`,
     ...renderImports([
       { from: "vue", named: ["ref"] },
-      { from: "../lib/auth-client", named: ["authClient"] },
+      { from: "../lib/auth-client", named: ["authClient", "signInWith"] },
     ]),
     "",
     "const session = authClient.useSession();",
@@ -123,6 +159,10 @@ function vuePanel(c: PanelClasses, ts: boolean): string {
     "",
     `async function submit(event${ts ? ": Event" : ""}) {`,
     `  error.value = await signInOrUp(new FormData(event.target${ts ? " as HTMLFormElement" : ""}));`,
+    "}",
+    "",
+    `async function social(provider${ts ? ': "github" | "google"' : ""}) {`,
+    "  error.value = await signInWith(provider);",
     "}",
     "",
     "function toggle() {",
@@ -159,6 +199,10 @@ function vuePanel(c: PanelClasses, ts: boolean): string {
     `    <button type="submit" class="${c.btn}">`,
     `      {{ mode === "sign-up" ? "${authCopy.signUp}" : "${authCopy.signIn}" }}`,
     "    </button>",
+    ...pad(
+      socialButtons(c, "class", (id) => `@click="social('${id}')"`),
+      "    ",
+    ),
     `    <button type="button" class="${c.link}" @click="toggle">`,
     `      {{ mode === "sign-up" ? "${authCopy.toSignIn}" : "${authCopy.toSignUp}" }}`,
     "    </button>",
@@ -170,7 +214,7 @@ function vuePanel(c: PanelClasses, ts: boolean): string {
 function sveltePanel(c: PanelClasses, ts: boolean): string {
   return file([
     `<script${ts ? ' lang="ts"' : ""}>`,
-    '  import { authClient } from "./auth-client";',
+    '  import { authClient, signInWith } from "./auth-client";',
     "",
     "  const session = authClient.useSession();",
     `  let mode = $state${ts ? '<"sign-in" | "sign-up">' : ""}("sign-in");`,
@@ -224,6 +268,14 @@ function sveltePanel(c: PanelClasses, ts: boolean): string {
     `    <button type="submit" class="${c.btn}">`,
     `      {mode === "sign-up" ? "${authCopy.signUp}" : "${authCopy.signIn}"}`,
     "    </button>",
+    ...pad(
+      socialButtons(
+        c,
+        "class",
+        (id) => `onclick={async () => (error = await signInWith("${id}"))}`,
+      ),
+      "    ",
+    ),
     `    <button type="button" class="${c.link}" onclick={toggle}>`,
     `      {mode === "sign-up" ? "${authCopy.toSignIn}" : "${authCopy.toSignUp}"}`,
     "    </button>",
@@ -266,7 +318,7 @@ function solidPanel(c: PanelClasses, ts: boolean): string {
   return file([
     ...renderImports([
       { from: "solid-js", named: ["createSignal", "Match", "Switch"] },
-      { from: "../lib/auth-client", named: ["authClient"] },
+      { from: "../lib/auth-client", named: ["authClient", "signInWith"] },
     ]),
     "",
     `async function signInOrUp(form${ts ? ": FormData" : ""}, signingUp${ts ? ": boolean" : ""}) {`,
@@ -297,6 +349,14 @@ function solidPanel(c: PanelClasses, ts: boolean): string {
         `  <button type="submit" class="${c.btn}">`,
         `    {signingUp() ? "${authCopy.signUp}" : "${authCopy.signIn}"}`,
         "  </button>",
+        ...pad(
+          socialButtons(
+            c,
+            "class",
+            (id) => `onClick={async () => setError(await signInWith("${id}"))}`,
+          ),
+          "  ",
+        ),
         "  <button",
         '    type="button"',
         `    class="${c.link}"`,
@@ -338,7 +398,7 @@ function preactPanel(c: PanelClasses, ts: boolean): string {
   return file([
     ...renderImports([
       { from: "preact/hooks", named: ["useEffect", "useState"] },
-      { from: "../lib/auth-client", named: ["authClient"] },
+      { from: "../lib/auth-client", named: ["authClient", "signInWith"] },
     ]),
     "",
     `async function signInOrUp(form${ts ? ": FormData" : ""}, signingUp${ts ? ": boolean" : ""}) {`,
@@ -384,6 +444,14 @@ function preactPanel(c: PanelClasses, ts: boolean): string {
         `  <button type="submit" class="${c.btn}">`,
         `    {signingUp ? "${authCopy.signUp}" : "${authCopy.signIn}"}`,
         "  </button>",
+        ...pad(
+          socialButtons(
+            c,
+            "class",
+            (id) => `onClick={async () => setError(await signInWith("${id}"))}`,
+          ),
+          "  ",
+        ),
         "  <button",
         '    type="button"',
         `    class="${c.link}"`,
@@ -436,6 +504,10 @@ function angularPanel(c: PanelClasses): string {
     `      <button type="submit" class="${c.btn}">`,
     `        {{ signingUp() ? "${authCopy.signUp}" : "${authCopy.signIn}" }}`,
     "      </button>",
+    ...pad(
+      socialButtons(c, "class", (id) => `(click)="socialSignIn('${id}')"`),
+      "      ",
+    ),
     `      <button type="button" class="${c.link}" (click)="toggle()">`,
     `        {{ signingUp() ? "${authCopy.toSignIn}" : "${authCopy.toSignUp}" }}`,
     "      </button>",
@@ -449,7 +521,7 @@ function angularPanel(c: PanelClasses): string {
         from: "@angular/core",
         named: ["Component", "DestroyRef", "inject", "signal"],
       },
-      { from: "../../lib/auth-client", named: ["authClient"] },
+      { from: "../../lib/auth-client", named: ["authClient", "signInWith"] },
     ]),
     "",
     "@Component({",
@@ -478,6 +550,10 @@ function angularPanel(c: PanelClasses): string {
     "  protected toggle(): void {",
     "    this.signingUp.update((value) => !value);",
     '    this.error.set("");',
+    "  }",
+    "",
+    '  protected async socialSignIn(provider: "github" | "google"): Promise<void> {',
+    "    this.error.set(await signInWith(provider));",
     "  }",
     "",
     "  protected signOut(): void {",
