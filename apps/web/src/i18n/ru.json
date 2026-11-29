@@ -226,5 +226,9 @@
   "mobile.picked": "Выбрано: {count}",
   "mobile.viewFiles": "Файлы",
   "config.picked": "Выбранные модули",
-  "config.remove": "Убрать {name}"
+  "config.remove": "Убрать {name}",
+  "shareCard.title": "Поделиться",
+  "shareCard.post": "Мой фронтенд-стек: {stack}. Собран в pickstack",
+  "shareCard.alt": "Карточка стека {stack}",
+  "shareCard.more": "Ещё…"
 }

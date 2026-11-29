@@ -226,5 +226,9 @@
   "mobile.picked": "{count} seçili",
   "mobile.viewFiles": "Dosyalara bak",
   "config.picked": "Seçili modüller",
-  "config.remove": "{name} kaldır"
+  "config.remove": "{name} kaldır",
+  "shareCard.title": "Paylaş",
+  "shareCard.post": "Frontend stack'im: {stack}. pickstack ile kuruldu",
+  "shareCard.alt": "{stack} için paylaşım kartı",
+  "shareCard.more": "Diğer…"
 }

@@ -1,5 +1,6 @@
 import {
   createCommand,
+  getFramework,
   getModule,
   installCommand,
   presets,
@@ -15,6 +16,7 @@ import { Burst } from "./components/Burst";
 import { Logo } from "./components/Logo";
 import { CommandPalette } from "./components/CommandPalette";
 import { CompareDialog } from "./components/CompareDialog";
+import { ShareDialog } from "./components/ShareDialog";
 import { FileTree } from "./components/FileTree";
 import { FrameworkPicker } from "./components/FrameworkPicker";
 import { GitHubDialog, type GitHubStep } from "./components/GitHubDialog";
@@ -116,12 +118,12 @@ export default function App() {
       selectionFromQuery(window.location.search, defaultSelection) ??
       defaultSelection,
   );
-  const [linkCopied, setLinkCopied] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [wizardOpen, setWizardOpen] = useState(false);
   // The project running in the page instead of the code view.
   const [live, setLive] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [liveStarted, setLiveStarted] = useState(false);
   // Bumped after each download; a new key replays the confetti.
   const [celebrations, setCelebrations] = useState(0);
@@ -278,16 +280,15 @@ export default function App() {
   // The address bar always holds the current selection, so it can be shared as is.
   useEffect(() => {
     window.history.replaceState(null, "", selectionToQuery(selection));
-    setLinkCopied(false);
   }, [selection]);
 
+  /** From the command palette; the toolbar's Share dialog has its own copy button. */
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setLinkCopied(true);
       tookStack("copy-link");
     } catch {
-      setLinkCopied(false);
+      // Clipboard refused (permissions): the link is still in the address bar.
     }
   };
 
@@ -536,6 +537,17 @@ export default function App() {
         }}
       />
       <RunGuideDialog guide={guide} onClose={() => setGuide(null)} />
+      <ShareDialog
+        open={shareOpen}
+        url={shareOpen ? window.location.href : ""}
+        query={selectionToQuery(selection)}
+        stack={[
+          getFramework(selection.framework)?.name ?? selection.framework,
+          ...selection.modules.map((id) => getModule(id)?.name ?? id),
+        ].join(" + ")}
+        onShared={() => tookStack("copy-link")}
+        onClose={() => setShareOpen(false)}
+      />
       <CompareDialog
         open={compareOpen}
         selection={selection}
@@ -914,14 +926,12 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={copyLink}
-                  title={linkCopied ? t("share.copied") : t("share.button")}
+                  onClick={() => setShareOpen(true)}
+                  title={t("shareCard.title")}
                   className={secondaryAction}
                 >
-                  <UiIcon name={linkCopied ? "check" : "link"} />
-                  <span aria-live="polite" className={secondaryLabel}>
-                    {linkCopied ? t("share.copied") : t("share.button")}
-                  </span>
+                  <UiIcon name="link" />
+                  <span className={secondaryLabel}>{t("shareCard.title")}</span>
                 </button>
                 <button
                   type="button"

@@ -226,5 +226,9 @@
   "mobile.picked": "{count} picked",
   "mobile.viewFiles": "View files",
   "config.picked": "Picked modules",
-  "config.remove": "Remove {name}"
+  "config.remove": "Remove {name}",
+  "shareCard.title": "Share",
+  "shareCard.post": "My frontend stack: {stack}. Made with pickstack",
+  "shareCard.alt": "Share card for {stack}",
+  "shareCard.more": "More…"
 }
