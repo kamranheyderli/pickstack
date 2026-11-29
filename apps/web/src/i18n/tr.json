@@ -113,7 +113,7 @@
   "preview.editor": "{path} dosyasını düzenle",
   "preview.done": "Bitti",
   "preview.doneHint": "Düzenlemeyi bitir (Esc veya Ctrl/⌘+Enter)",
-  "footer.tagline": "pickstack: tarayıcıdan, terminalden veya yapay zekâ ajanınızdan test edilmiş frontend başlangıç projeleri.",
+  "footer.tagline": "pickstack: test edilmiş frontend başlangıç projeleri. Sitede, terminalde veya yapay zekâ ajanınla oluştur.",
   "footer.templates": "Başlangıç şablonları",
   "quickstart.hint": "Terminalde çalışır: framework'ü ve araçları sorar, sonra projeyi oluşturur.",
   "category.backend": "Backend",
