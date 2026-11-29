@@ -10,6 +10,7 @@ export const license: Module = {
     az: "MIT lisenziya faylı və package.json-da `license` sahəsi.",
     en: "MIT license file and `license` in package.json.",
     ru: "Файл лицензии MIT и `license` в package.json.",
+    tr: "MIT lisans dosyası ve package.json içinde `license`.",
   },
   frameworks: "all",
   apply(model, ctx) {

@@ -29,6 +29,7 @@ export const drizzle: Module = {
     az: "Drizzle ORM ilə PostgreSQL: sxem, migration əmrləri, todo nümunəsi və lokal docker-compose.",
     en: "PostgreSQL with Drizzle ORM: a schema, migration commands, a todo example and a local docker-compose.",
     ru: "PostgreSQL с Drizzle ORM: схема, команды миграций, пример todo и локальный docker-compose.",
+    tr: "Drizzle ORM ile PostgreSQL: şema, migration komutları, todo örneği ve yerel docker-compose.",
   },
   frameworks: [
     "next",

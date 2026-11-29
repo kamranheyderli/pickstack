@@ -31,6 +31,7 @@ export const testingLibrary: Module = {
     az: "İstifadəçi kimi test: render, screen, user-event və jest-dom.",
     en: "Test like a user: render, screen, user-event and jest-dom.",
     ru: "Тестируйте как пользователь: render, screen, user-event и jest-dom.",
+    tr: "Kullanıcı gibi test edin: render, screen, user-event ve jest-dom.",
   },
   frameworks: [
     "react",

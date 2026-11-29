@@ -14,6 +14,7 @@ export const tanstackRouter: Module = {
     az: "Tip-təhlükəsiz, fayl əsaslı marşrutlaşdırma.",
     en: "Type-safe, file-based routing.",
     ru: "Типобезопасная маршрутизация на основе файлов.",
+    tr: "Tip güvenli, dosya tabanlı yönlendirme.",
   },
   frameworks: ["react", "solid"],
   order: 20,

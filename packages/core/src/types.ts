@@ -371,6 +371,7 @@ export interface LocalizedText {
   az: string;
   en: string;
   ru: string;
+  tr: string;
 }
 
 export interface Module {

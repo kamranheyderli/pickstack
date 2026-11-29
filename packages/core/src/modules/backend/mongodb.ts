@@ -16,6 +16,7 @@ export const mongodb: Module = {
     az: "Mongoose ilə MongoDB: model, /api/todos route-ları və lokal docker-compose.",
     en: "MongoDB with Mongoose: a model, /api/todos routes and a local docker-compose.",
     ru: "MongoDB с Mongoose: модель, маршруты /api/todos и локальный docker-compose.",
+    tr: "Mongoose ile MongoDB: model, /api/todos rotaları ve yerel docker-compose.",
   },
   frameworks: ["react", "vue", "svelte", "solid", "preact", "angular"],
   requiresOneOf: ["express", "nestjs"],

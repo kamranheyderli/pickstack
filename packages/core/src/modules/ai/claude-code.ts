@@ -78,6 +78,7 @@ export const claudeCode: Module = {
     az: "CLAUDE.md, icazələr, formatlama hook-u və stack-ə uyğun MCP serverləri.",
     en: "CLAUDE.md, permissions, a format hook and MCP servers for your stack.",
     ru: "CLAUDE.md, разрешения, хук форматирования и MCP-серверы для вашего стека.",
+    tr: "Stack'iniz için CLAUDE.md, izinler, biçimlendirme hook'u ve MCP sunucuları.",
   },
   frameworks: "all",
   requires: ["agents-md"],

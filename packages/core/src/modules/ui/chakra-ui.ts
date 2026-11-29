@@ -14,6 +14,7 @@ export const chakraUi: Module = {
     az: "Prop-larla stillənən, əlçatan komponentlər (v3).",
     en: "Accessible components styled with props (v3).",
     ru: "Доступные компоненты, стилизуемые через пропсы (v3).",
+    tr: "Prop'larla stillenen erişilebilir bileşenler (v3).",
   },
   frameworks: ["react", "next"],
   apply(model, ctx) {

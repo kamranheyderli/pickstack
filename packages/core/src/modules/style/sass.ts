@@ -12,6 +12,7 @@ export const sass: Module = {
     az: "SCSS: dəyişənlər, iç-içə qaydalar (nesting) və mixin-lər.",
     en: "SCSS stylesheets: variables, nesting and mixins.",
     ru: "Стили на SCSS: переменные, вложенность и миксины.",
+    tr: "SCSS stilleri: değişkenler, iç içe yazım ve mixin'ler.",
   },
   frameworks: "all",
   apply(model, ctx) {

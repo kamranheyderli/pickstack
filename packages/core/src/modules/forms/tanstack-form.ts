@@ -348,6 +348,7 @@ export const tanstackForm: Module = {
     az: "Tip-təhlükəsiz formlar, Zod və ya Yup validasiyası ilə.",
     en: "Type-safe forms with Zod or Yup validation.",
     ru: "Типобезопасные формы с валидацией Zod или Yup.",
+    tr: "Zod veya Yup doğrulamalı tip güvenli formlar.",
   },
   frameworks: ["react", "solid", "vue", "svelte", "angular"],
   conflicts: ["react-hook-form"],

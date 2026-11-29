@@ -9,6 +9,7 @@ export const seo: Module = {
     az: "Meta/OG teqləri, canonical, JSON-LD, robots.txt və sitemap.xml.",
     en: "Meta/OG tags, canonical URL, JSON-LD, robots.txt and sitemap.xml.",
     ru: "Meta/OG-теги, канонический URL, JSON-LD, robots.txt и sitemap.xml.",
+    tr: "Meta/OG etiketleri, kanonik URL, JSON-LD, robots.txt ve sitemap.xml.",
   },
   frameworks: "all",
   order: 10,

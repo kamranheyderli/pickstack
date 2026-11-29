@@ -13,6 +13,7 @@ export const agentsMdModule: Module = {
     az: "Bütün AI agentlərinin oxuduğu layihə bələdçisi (əmrlər, struktur, qaydalar).",
     en: "Project guide every AI coding agent reads (commands, structure, rules).",
     ru: "Руководство по проекту для любого ИИ-агента (команды, структура, правила).",
+    tr: "Her yapay zekâ kod ajanının okuduğu proje rehberi (komutlar, yapı, kurallar).",
   },
   frameworks: "all",
   order: 10,

@@ -9,6 +9,7 @@ export const vueRouter: Module = {
     az: "Vue üçün rəsmi router; səhifələr src/views-dadır.",
     en: "The official Vue router; pages live in src/views.",
     ru: "Официальный роутер Vue; страницы лежат в src/views.",
+    tr: "Resmî Vue yönlendiricisi; sayfalar src/views içinde.",
   },
   frameworks: ["vue"],
   order: 20,

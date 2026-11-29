@@ -21,6 +21,7 @@ export const netlify: Module = {
     az: "Netlify-a yayımlama: build əmri və yönləndirmələr hazırdır.",
     en: "Deploy to Netlify with the build command and redirects set.",
     ru: "Деплой на Netlify с настроенной командой сборки и редиректами.",
+    tr: "Derleme komutu ve yönlendirmeler ayarlı olarak Netlify'a yayınlama.",
   },
   frameworks: "all",
   conflicts: DEPLOY_CONFLICTS,

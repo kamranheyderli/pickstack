@@ -70,6 +70,7 @@ export const angularMaterial: Module = {
     az: "Angular komandasının Material Design 3 komponentləri.",
     en: "Material Design 3 components from the Angular team.",
     ru: "Компоненты Material Design 3 от команды Angular.",
+    tr: "Angular ekibinden Material Design 3 bileşenleri.",
   },
   frameworks: ["angular"],
   apply(model) {

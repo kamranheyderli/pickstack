@@ -14,6 +14,7 @@ export const reactHookForm: Module = {
     az: "Yüksək performanslı React formları, Zod və ya Yup validasiyası ilə.",
     en: "Performant React forms with Zod or Yup validation.",
     ru: "Производительные формы для React с валидацией Zod или Yup.",
+    tr: "Zod veya Yup doğrulamalı, hızlı React formları.",
   },
   frameworks: ["react"],
   conflicts: ["tanstack-form"],

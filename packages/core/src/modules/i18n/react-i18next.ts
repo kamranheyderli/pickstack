@@ -14,6 +14,7 @@ export const reactI18next: Module = {
     az: "i18next ilə tərcümələr və dil dəyişdirmə.",
     en: "Translations and language switching with i18next.",
     ru: "Переводы и переключение языка с i18next.",
+    tr: "i18next ile çeviriler ve dil değiştirme.",
   },
   frameworks: ["react"],
   apply(model, ctx) {

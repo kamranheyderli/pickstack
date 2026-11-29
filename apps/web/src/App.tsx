@@ -59,7 +59,7 @@ import { useGenerated } from "./lib/useGenerated";
 import { useTheme } from "./lib/useTheme";
 import { defaultSelection, pruneIncompatible } from "./state/selection";
 
-const locales = ["az", "en", "ru"] as const;
+const locales = ["az", "en", "ru", "tr"] as const;
 
 // Read once, before React renders: StrictMode runs state initializers twice, and the first
 // read clears the token from the address bar.

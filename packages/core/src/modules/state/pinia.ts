@@ -9,6 +9,7 @@ export const pinia: Module = {
     az: "Vue üçün rəsmi store, setup store sintaksisi ilə.",
     en: "The official Vue store, using setup-store syntax.",
     ru: "Официальное хранилище Vue в синтаксисе setup store.",
+    tr: "Setup store söz dizimiyle resmî Vue store'u.",
   },
   frameworks: ["vue", "nuxt"],
   order: 10,

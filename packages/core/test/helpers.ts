@@ -28,7 +28,7 @@ export function fakeModule(
   return {
     name: overrides.id,
     category: "data",
-    description: { az: "", en: "", ru: "" },
+    description: { az: "", en: "", ru: "", tr: "" },
     frameworks: "all",
     apply: () => {},
     ...overrides,

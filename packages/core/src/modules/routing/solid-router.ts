@@ -8,6 +8,7 @@ export const solidRouter: Module = {
     az: "SolidJS üçün rəsmi router; App kök layout rolunu oynayır.",
     en: "The official SolidJS router; App acts as the root layout.",
     ru: "Официальный роутер SolidJS; App служит корневым макетом.",
+    tr: "Resmî SolidJS yönlendiricisi; App kök düzen görevi görür.",
   },
   frameworks: ["solid"],
   order: 20,

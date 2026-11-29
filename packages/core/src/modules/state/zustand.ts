@@ -9,6 +9,7 @@ export const zustand: Module = {
     az: "Provider tələb etməyən, minimal hook əsaslı store.",
     en: "Minimal hook-based store, no provider needed.",
     ru: "Минималистичное хранилище на хуках, без провайдера.",
+    tr: "Hook tabanlı sade store, provider gerekmez.",
   },
   frameworks: ["react", "next"],
   apply(model, ctx) {

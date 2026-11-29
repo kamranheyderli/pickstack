@@ -70,7 +70,7 @@
   "palette.modules": "Модули",
   "palette.copyCommand": "Скопировать команду для терминала",
   "palette.theme": "Сменить тему",
-  "palette.locale": "Сменить язык (AZ/EN/RU)",
+  "palette.locale": "Сменить язык (AZ/EN/RU/TR)",
   "share.button": "Копировать ссылку",
   "share.copied": "Ссылка скопирована",
   "preview.label": "Файлы проекта",

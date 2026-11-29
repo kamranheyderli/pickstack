@@ -73,6 +73,7 @@ export const biome: Module = {
     az: "Linter və formatlayıcı bir alətdə (ESLint və Prettier əvəzinə).",
     en: "Linter and formatter in one tool (replaces ESLint + Prettier).",
     ru: "Линтер и форматтер в одном инструменте (заменяет ESLint + Prettier).",
+    tr: "Tek araçta linter ve biçimlendirici (ESLint + Prettier yerine).",
   },
   frameworks: "all",
   conflicts: ["eslint", "prettier"],

@@ -14,6 +14,7 @@ export const editorconfig: Module = {
     az: "Bütün redaktorlarda eyni girinti və sətir sonu.",
     en: "Same indentation and line endings in every editor.",
     ru: "Одинаковые отступы и окончания строк в любом редакторе.",
+    tr: "Her editörde aynı girinti ve satır sonları.",
   },
   frameworks: "all",
   apply(model) {

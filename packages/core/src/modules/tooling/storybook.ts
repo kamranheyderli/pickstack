@@ -189,6 +189,7 @@ export const storybook: Module = {
     az: "Komponentləri təcrid olunmuş mühitdə hazırlamaq və sənədləşdirmək üçün.",
     en: "Build and document components in isolation.",
     ru: "Разработка и документирование компонентов изолированно.",
+    tr: "Bileşenleri ayrı ayrı geliştirin ve belgeleyin.",
   },
   frameworks: ["react", "preact", "vue", "svelte"],
   conflicts: ["module-federation"],

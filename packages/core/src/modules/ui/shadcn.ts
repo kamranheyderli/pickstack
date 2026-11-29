@@ -15,6 +15,7 @@ export const shadcn: Module = {
     az: "Layihəyə kopyalanan, Radix əsaslı Tailwind komponentləri.",
     en: "Tailwind components copied into your project (built on Radix).",
     ru: "Компоненты на Tailwind, копируемые в ваш проект (на базе Radix).",
+    tr: "Projenize kopyalanan Tailwind bileşenleri (Radix tabanlı).",
   },
   frameworks: ["react", "next"],
   requires: ["tailwind"],

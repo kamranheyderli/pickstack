@@ -12,6 +12,7 @@ export const aio: Module = {
     az: "llms.txt və AI crawler qaydaları: AI axtarışına icazə, model təliminə qadağa.",
     en: "llms.txt and AI crawler rules: allow AI search, opt out of training.",
     ru: "llms.txt и правила для ИИ-краулеров: ИИ-поиск разрешён, обучение запрещено.",
+    tr: "llms.txt ve yapay zekâ tarayıcı kuralları: yapay zekâ aramasına izin, eğitime hayır.",
   },
   frameworks: "all",
   requires: ["seo"],

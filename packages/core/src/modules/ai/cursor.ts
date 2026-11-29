@@ -28,6 +28,7 @@ export const cursor: Module = {
     az: "Cursor layihə qaydası və stack-ə uyğun MCP serverləri.",
     en: "A Cursor project rule and MCP servers for your stack.",
     ru: "Правило проекта для Cursor и MCP-серверы для вашего стека.",
+    tr: "Stack'iniz için bir Cursor proje kuralı ve MCP sunucuları.",
   },
   frameworks: "all",
   requires: ["agents-md"],

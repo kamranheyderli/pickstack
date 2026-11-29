@@ -16,6 +16,7 @@ export const vercel: Module = {
     az: "Vercel-ə yayımlama: framework avtomatik tanınır.",
     en: "Deploy to Vercel; the framework is detected automatically.",
     ru: "Деплой на Vercel; фреймворк определяется автоматически.",
+    tr: "Vercel'e yayınlama; framework otomatik algılanır.",
   },
   frameworks: "all",
   conflicts: DEPLOY_CONFLICTS,

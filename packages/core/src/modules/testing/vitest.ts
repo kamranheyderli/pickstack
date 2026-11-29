@@ -78,6 +78,7 @@ export const vitest: Module = {
     az: "Vite əsaslı test runner; sayğac komponenti üçün nümunə testlə.",
     en: "Vite-native test runner, with a sample counter component test.",
     ru: "Тест-раннер для Vite с примером теста компонента-счётчика.",
+    tr: "Vite'a özgü test aracı, örnek bir sayaç bileşeni testiyle.",
   },
   frameworks: [
     "react",

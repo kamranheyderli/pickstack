@@ -238,6 +238,7 @@ export const tanstackQuery: Module = {
     az: "Server state: keşləmə, təkrar sorğular, yüklənmə və xəta halları.",
     en: "Server state: caching, refetching, loading and error states.",
     ru: "Серверное состояние: кэширование, повторные запросы, состояния загрузки и ошибок.",
+    tr: "Sunucu durumu: önbellek, yeniden çekme, yükleme ve hata durumları.",
   },
   frameworks: ["react", "solid", "vue", "svelte", "angular"],
   apply(model, ctx) {

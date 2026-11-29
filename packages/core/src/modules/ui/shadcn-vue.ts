@@ -15,6 +15,7 @@ export const shadcnVue: Module = {
     az: "Layihəyə kopyalanan, Reka UI əsaslı Tailwind komponentləri.",
     en: "Tailwind components copied into your project (built on Reka UI).",
     ru: "Компоненты на Tailwind, копируемые в ваш проект (на базе Reka UI).",
+    tr: "Projenize kopyalanan Tailwind bileşenleri (Reka UI tabanlı).",
   },
   frameworks: ["vue", "nuxt"],
   requires: ["tailwind"],

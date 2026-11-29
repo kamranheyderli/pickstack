@@ -13,6 +13,7 @@ export const builtin: Module = {
     az: "Framework-ün öz reaktivliyi (runes / signals) ilə paylaşılan store; əlavə paket lazım deyil.",
     en: "Shared store using the framework's own reactivity (runes / signals); no package.",
     ru: "Общее хранилище на встроенной реактивности фреймворка (runes / signals); без пакетов.",
+    tr: "Framework'ün kendi reaktivitesiyle ortak store (runes / signals); paket gerekmez.",
   },
   frameworks: ["svelte", "sveltekit", "solid", "angular"],
   order: 10,

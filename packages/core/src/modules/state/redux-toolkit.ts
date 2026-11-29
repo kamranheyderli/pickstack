@@ -13,6 +13,7 @@ export const reduxToolkit: Module = {
     az: "Mərkəzi store, slice-lar və tipləşdirilmiş hook-lar.",
     en: "Central store with slices and typed hooks.",
     ru: "Централизованное хранилище со слайсами и типизированными хуками.",
+    tr: "Slice'lar ve tipli hook'larla merkezi store.",
   },
   frameworks: ["react", "next"],
   order: 10,

@@ -51,6 +51,7 @@ export const pwa: Module = {
     az: "Quraşdırıla bilən tətbiq: manifest, ikon və oflayn keş.",
     en: "Installable app: manifest, icon and offline cache.",
     ru: "Устанавливаемое приложение: манифест, иконка и офлайн-кэш.",
+    tr: "Kurulabilir uygulama: manifest, simge ve çevrimdışı önbellek.",
   },
   frameworks: ["react", "vue", "svelte", "solid", "preact"],
   conflicts: ["module-federation"],

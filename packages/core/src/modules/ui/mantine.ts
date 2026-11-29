@@ -22,6 +22,7 @@ export const mantine: Module = {
     az: "100+ komponent və hook (v9).",
     en: "100+ components and hooks (v9).",
     ru: "100+ компонентов и хуков (v9).",
+    tr: "100'den fazla bileşen ve hook (v9).",
   },
   frameworks: ["react", "next"],
   apply(model, ctx) {

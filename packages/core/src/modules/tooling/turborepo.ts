@@ -27,6 +27,7 @@ export const turborepo: Module = {
     az: "Monorepo: tətbiq apps/web qovluğunda, tapşırıqlar turbo ilə keşlənir.",
     en: "Monorepo: the app in apps/web, tasks cached by turbo.",
     ru: "Монорепозиторий: приложение в apps/web, задачи кэширует turbo.",
+    tr: "Monorepo: uygulama apps/web içinde, görevler turbo ile önbelleklenir.",
   },
   frameworks: "all",
   // Husky must install hooks from the git root, while lint-staged runs the app's tools.

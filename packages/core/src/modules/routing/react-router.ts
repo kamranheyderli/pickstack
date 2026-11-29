@@ -8,6 +8,7 @@ export const reactRouter: Module = {
     az: "Deklarativ, klient tərəfli marşrutlaşdırma.",
     en: "Declarative client-side routing.",
     ru: "Декларативная маршрутизация на клиенте.",
+    tr: "Bildirimsel istemci tarafı yönlendirme.",
   },
   frameworks: ["react"],
   order: 20,

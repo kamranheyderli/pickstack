@@ -18,6 +18,7 @@ export const cloudflare: Module = {
     az: "Cloudflare Workers-ə statik yayımlama (wrangler).",
     en: "Static deploy to Cloudflare Workers with wrangler.",
     ru: "Статический деплой на Cloudflare Workers через wrangler.",
+    tr: "wrangler ile Cloudflare Workers'a statik yayınlama.",
   },
   frameworks: [
     "react",

@@ -33,6 +33,7 @@ export const prettier: Module = {
     az: "Vahid üslublu kod formatlayıcısı.",
     en: "Opinionated code formatter.",
     ru: "Форматтер кода с готовыми правилами.",
+    tr: "Kuralları hazır gelen kod biçimlendirici.",
   },
   frameworks: "all",
   conflicts: ["biome"],

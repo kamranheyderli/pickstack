@@ -15,6 +15,7 @@ export const primevue: Module = {
     az: "90+ hazır komponent, Aura temasında (v4, MIT).",
     en: "90+ ready-made components with the Aura theme (v4, MIT).",
     ru: "90+ готовых компонентов с темой Aura (v4, MIT).",
+    tr: "Aura temasıyla 90'dan fazla hazır bileşen (v4, MIT).",
   },
   frameworks: ["vue", "nuxt"],
   apply(model, ctx) {

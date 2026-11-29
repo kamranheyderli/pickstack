@@ -47,6 +47,7 @@ export const githubActionsModule: Module = {
     az: "Hər push və PR-da lint, typecheck, test və build.",
     en: "Lint, typecheck, test and build on every push and PR.",
     ru: "Линт, проверка типов, тесты и сборка на каждый push и PR.",
+    tr: "Her push ve PR'da lint, tip kontrolü, test ve derleme.",
   },
   frameworks: "all",
   // After turborepo, whose workspace decides which scripts the root exposes.

@@ -536,6 +536,7 @@ export const eslint: Module = {
     az: "Genişlənə bilən kod analizatoru (flat config).",
     en: "Pluggable linter (flat config).",
     ru: "Расширяемый линтер (flat config).",
+    tr: "Eklentilerle genişleyen linter (flat config).",
   },
   frameworks: "all",
   conflicts: ["biome"],

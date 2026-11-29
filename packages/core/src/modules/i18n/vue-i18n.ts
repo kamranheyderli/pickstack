@@ -14,6 +14,7 @@ export const vueI18n: Module = {
     az: "Vue üçün tərcümələr və dil dəyişdirmə.",
     en: "Translations and language switching for Vue.",
     ru: "Переводы и переключение языка для Vue.",
+    tr: "Vue için çeviriler ve dil değiştirme.",
   },
   frameworks: ["vue"],
   apply(model, ctx) {

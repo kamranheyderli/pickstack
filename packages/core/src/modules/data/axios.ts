@@ -15,6 +15,7 @@ export const axios: Module = {
     az: "Əvvəlcədən qurulmuş baseURL ilə HTTP klienti.",
     en: "HTTP client with a preconfigured base URL.",
     ru: "HTTP-клиент с заранее настроенным базовым URL.",
+    tr: "Temel URL'si önceden ayarlı HTTP istemcisi.",
   },
   frameworks: "all",
   apply(model, ctx) {

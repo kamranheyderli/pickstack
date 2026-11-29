@@ -33,6 +33,7 @@ export const sentry: Module = {
     az: "Sentry ilə xəta monitorinqi və performans izləmə; DSN verilənə qədər söndürülüb.",
     en: "Error monitoring and tracing with Sentry; off until you set a DSN.",
     ru: "Мониторинг ошибок и трассировка с Sentry; выключено, пока не задан DSN.",
+    tr: "Sentry ile hata izleme ve tracing; DSN ayarlanana kadar kapalı.",
   },
   frameworks: ["react", "vue", "solid", "preact"],
   apply(model, ctx) {
