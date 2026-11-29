@@ -14,12 +14,15 @@ interface LivePreviewProps {
 
 /** How long picks must settle before a hidden preview installs again. */
 const SETTLE_MS = 4000;
+/** The same for an open preview: short, so quick clicks share one install. */
+const SETTLE_VISIBLE_MS = 800;
 
 /**
  * The project running in a StackBlitz WebContainer inside the page. Later selections reach it
- * as file changes, which the dev server hot-reloads; a changed package.json needs an install,
- * so the project is embedded again. While hidden (started early so it's ready when opened),
- * that waits until the picks settle instead of reinstalling on every click.
+ * as file changes, which the dev server hot-reloads; a package.json that wants packages not yet
+ * installed needs an install, so the project is embedded again. That waits a moment for the
+ * picks to settle, so quick clicks share one install, and longer while hidden (started early
+ * so it's ready when opened). Opening the preview embeds at once.
  */
 export function LivePreview({
   name,
@@ -32,6 +35,7 @@ export function LivePreview({
   const vm = useRef<Promise<VM | null> | null>(null);
   const shown = useRef<Record<string, string> | null>(null);
   const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wasVisible = useRef(visible);
   const latest = useRef({ name, project, theme, title });
   latest.current = { name, project, theme, title };
 
@@ -44,11 +48,18 @@ export function LivePreview({
 
   useEffect(() => {
     const wrapper = host.current;
+    const opened = visible && !wasVisible.current;
+    wasVisible.current = visible;
     if (!wrapper) return;
     const update = liveUpdate(shown.current, project.files);
+    if (update.kind !== "embed" && pending.current) {
+      // What's running already covers these picks, so the install waiting for them can go.
+      clearTimeout(pending.current);
+      pending.current = null;
+    }
     if (update.kind === "none") return;
     if (update.kind === "diff" && vm.current) {
-      shown.current = project.files;
+      shown.current = update.files;
       vm.current = vm.current.then(async (machine) => {
         await machine?.applyFsDiff(update.diff);
         return machine;
@@ -88,8 +99,12 @@ export function LivePreview({
         .catch(() => null);
     };
     if (pending.current) clearTimeout(pending.current);
-    if (visible) embed();
-    else pending.current = setTimeout(embed, SETTLE_MS);
+    if (visible && (opened || !vm.current)) embed();
+    else
+      pending.current = setTimeout(
+        embed,
+        visible ? SETTLE_VISIBLE_MS : SETTLE_MS,
+      );
   }, [project, visible]);
 
   return (
