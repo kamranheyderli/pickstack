@@ -1,3 +1,8 @@
+import {
+  frameworkCatalog,
+  knownGoodRanges,
+  type FrameworkId,
+} from "@stackforge/core";
 import type { DiffLine } from "../src/lib/diff";
 import { MAX_LINES, type StackPage } from "./pages";
 
@@ -167,7 +172,7 @@ export function layout(opts: {
 ${opts.jsonLd ? `<script type="application/ld+json">${opts.jsonLd}</script>` : ""}
 </head>
 <body>
-<header><a class="brand" href="/">${LOGO}<span>pickstack</span></a><nav><a href="/stacks/">Templates</a><a href="/">Configurator</a><a href="https://www.npmjs.com/package/create-pickstack">npm</a></nav></header>
+<header><a class="brand" href="/">${LOGO}<span>pickstack</span></a><nav><a href="/stacks/">Templates</a><a href="/versions/">Versions</a><a href="/">Configurator</a><a href="https://www.npmjs.com/package/create-pickstack">npm</a></nav></header>
 <main>${opts.body}</main>
 <footer>pickstack: pick a framework and tools, get a ready-to-run frontend project. <a href="/">Open the configurator</a></footer>
 </body>
@@ -231,6 +236,46 @@ ${related}`;
 }
 
 /** `/stacks/`: every template, grouped by framework, then the presets. */
+/**
+ * Every package version a generated project can get, as pinned in known-good.ts: the tools
+ * every framework shares, then each framework's own set. `checked` is the build date.
+ */
+export function renderVersions(site: string, checked: string): string {
+  const names = new Map(frameworkCatalog.map((f) => [f.id, f.name]));
+  const groups = new Map<string, { pkg: string; range: string }[]>();
+  for (const { scope, pkg, range } of knownGoodRanges()) {
+    const list = groups.get(scope) ?? [];
+    list.push({ pkg, range });
+    groups.set(scope, list);
+  }
+  const sections = [...groups]
+    .map(([scope, list]) => {
+      const title =
+        scope === "shared"
+          ? "Shared by every framework"
+          : (names.get(scope as FrameworkId) ?? scope);
+      const rows = list
+        .map(
+          ({ pkg, range }) =>
+            `<tr><td><a href="https://www.npmjs.com/package/${pkg}"><code>${escape(pkg)}</code></a></td><td><code>${escape(range)}</code></td></tr>`,
+        )
+        .join("");
+      return `<h2 id="${escape(scope)}">${escape(title)}</h2><table><thead><tr><th>Package</th><th>Version</th></tr></thead><tbody>${rows}</tbody></table>`;
+    })
+    .join("");
+  return layout({
+    site,
+    path: "/versions/",
+    title: "Package versions in pickstack starters | pickstack",
+    description:
+      "The exact version ranges pickstack puts in every generated project: React, Vue, Svelte, Angular, Next.js, Nuxt, Astro, Vite, TypeScript and more, built and tested together.",
+    body: `<h1>Package versions</h1>
+<p class="lead">These are the version ranges a generated project gets. They were installed, built, linted and tested together: every change to pickstack runs a curated set of stacks, the full set runs every night, and every Monday the ranges are checked against npm for new releases.</p>
+<p>This list was built on ${escape(checked)}. <a href="https://github.com/kamranheyderli/pickstack/actions">See the test runs on GitHub</a>.</p>
+${sections}`,
+  });
+}
+
 export function renderIndex(pages: StackPage[], site: string): string {
   const byFramework = new Map<string, StackPage[]>();
   for (const page of pages) {

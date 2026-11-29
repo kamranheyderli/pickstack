@@ -242,5 +242,11 @@
   "ways.agent.title": "AI agentindən istə",
   "ways.agent.badge": "MCP",
   "ways.agent.body": "pickstack-i bir dəfə Claude Code-a əlavə et, sonra adi dillə istə, məsələn \"Tailwind və Zustand ilə React tətbiqi yarat\". Agent bütün seçimləri görür və layihəni yaradır.",
-  "ways.agent.others": "Cursor, Copilot və digər agentlər →"
+  "ways.agent.others": "Cursor, Copilot və digər agentlər →",
+  "proof.label": "pickstack necə test olunur",
+  "proof.everyChange": "Hər dəyişiklikdə {count} stack quraşdırılır, build olunur, lint və test edilir",
+  "proof.nightly": "Hər gecə bütün kombinasiyalar yoxlanılır",
+  "proof.versions": "Versiyalar hər bazar ertəsi npm ilə yoxlanılır",
+  "proof.versionsLink": "Versiyalar",
+  "proof.runsLink": "Test nəticələri"
 }

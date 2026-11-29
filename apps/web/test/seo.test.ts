@@ -5,6 +5,7 @@ import {
   homeJsonLd,
   renderIndex,
   renderPage,
+  renderVersions,
   sitemap,
 } from "../seo/render";
 
@@ -12,6 +13,17 @@ const pages = await stackPages();
 const fakeHighlight = async () => null;
 
 describe("SEO pages", () => {
+  it("list every pinned version, grouped by framework", () => {
+    const html = renderVersions("https://example.dev", "2026-11-30");
+    expect(html).toContain(
+      '<link rel="canonical" href="https://example.dev/versions/">',
+    );
+    expect(html).toContain("Shared by every framework");
+    expect(html).toContain('<h2 id="react">React</h2>');
+    expect(html).toContain("<code>vite</code>");
+    expect(html).toContain("built on 2026-11-30");
+  });
+
   it("names the site and its organization on the home page", () => {
     const data = JSON.parse(homeJsonLd("https://example.dev")) as {
       "@graph": Record<string, unknown>[];

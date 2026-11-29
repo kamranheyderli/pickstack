@@ -25,6 +25,7 @@ import { HowItWorks } from "./components/HowItWorks";
 import { RecentStacks } from "./components/RecentStacks";
 import { RunGuideDialog } from "./components/RunGuideDialog";
 import { OptionsPanel } from "./components/OptionsPanel";
+import { ProofStrip } from "./components/ProofStrip";
 import { PresetPicker } from "./components/PresetPicker";
 import { WizardDialog } from "./components/WizardDialog";
 import { QuickStart } from "./components/QuickStart";
@@ -622,6 +623,7 @@ export default function App() {
           </div>
         </section>
 
+        <ProofStrip />
         <HowItWorks
           command={createCommand({ ...selection, name: projectName })}
           onStart={() =>

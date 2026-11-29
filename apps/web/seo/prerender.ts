@@ -14,6 +14,7 @@ import {
   homeJsonLd,
   renderIndex,
   renderPage,
+  renderVersions,
   robots,
   sitemap,
   STYLE,
@@ -40,8 +41,12 @@ for (const page of pages) {
 }
 await write("stacks/index.html", renderIndex(pages, site));
 await write("stacks/style.css", STYLE);
+await write(
+  "versions/index.html",
+  renderVersions(site, new Date().toISOString().slice(0, 10)),
+);
 
-const paths = ["/", "/stacks/", ...pages.map((p) => p.path)];
+const paths = ["/", "/stacks/", "/versions/", ...pages.map((p) => p.path)];
 await write(
   "sitemap.xml",
   sitemap(paths, site, new Date().toISOString().slice(0, 10)),

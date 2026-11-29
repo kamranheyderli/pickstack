@@ -242,5 +242,11 @@
   "ways.agent.title": "Попросите ИИ-агента",
   "ways.agent.badge": "MCP",
   "ways.agent.body": "Один раз добавьте pickstack в Claude Code, потом просите обычными словами, например «создай React-приложение с Tailwind и Zustand». Агент видит все варианты и создаёт проект.",
-  "ways.agent.others": "Cursor, Copilot и другие агенты →"
+  "ways.agent.others": "Cursor, Copilot и другие агенты →",
+  "proof.label": "Как тестируется pickstack",
+  "proof.everyChange": "При каждом изменении {count} стеков устанавливаются, собираются, проходят линт и тесты",
+  "proof.nightly": "Каждую ночь проверяется полный набор комбинаций",
+  "proof.versions": "Версии сверяются с npm каждый понедельник",
+  "proof.versionsLink": "Версии",
+  "proof.runsLink": "Прогоны тестов"
 }
