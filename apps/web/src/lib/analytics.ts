@@ -11,8 +11,7 @@ export type Action =
   | "run-in-browser"
   | "create-on-github"
   | "copy-link"
-  | "copy-command"
-  | "live-preview";
+  | "copy-command";
 
 /**
  * Records what someone did with a stack, to see which stacks people take. Only the framework,

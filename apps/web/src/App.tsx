@@ -25,7 +25,6 @@ import { HowItWorks } from "./components/HowItWorks";
 import { RecentStacks } from "./components/RecentStacks";
 import { RunGuideDialog } from "./components/RunGuideDialog";
 import { OptionsPanel } from "./components/OptionsPanel";
-import { LivePreview } from "./components/LivePreview";
 import { PresetPicker } from "./components/PresetPicker";
 import { WizardDialog } from "./components/WizardDialog";
 import { QuickStart } from "./components/QuickStart";
@@ -45,11 +44,7 @@ import { runGuide, type RunGuide } from "./lib/runSteps";
 import { architecture } from "./lib/architecture";
 import { formatSize, stackSize } from "./lib/bundleSize";
 import { downloadZip } from "./lib/download";
-import {
-  forLivePreview,
-  openInStackBlitz,
-  runnableProject,
-} from "./lib/stackblitz";
+import { openInStackBlitz, runnableProject } from "./lib/stackblitz";
 import {
   createRepository,
   GitHubError,
@@ -75,28 +70,9 @@ const locales = ["az", "en", "ru", "tr"] as const;
 const githubReturn = takeGitHubReturn();
 const githubPending =
   githubReturn && "token" in githubReturn ? githubReturn.pending : null;
-// WebContainers need cross-origin isolation, which Safari and Firefox don't fully support yet;
-// there "Run in browser" opens StackBlitz in a tab instead.
-const canRunLive = typeof window !== "undefined" && window.crossOriginIsolated;
-/**
- * Whether to start the live preview before it's asked for: only on desktop, where it can run
- * and the install it starts (tens of MB) costs little, and not with Data Saver on.
- */
-/** How long the files panel must stay on screen before the preview warms up. */
-const WARM_UP_AFTER_MS = 2000;
-function canWarmUp(): boolean {
-  const connection = (navigator as { connection?: { saveData?: boolean } })
-    .connection;
-  return (
-    canRunLive &&
-    matchMedia("(min-width: 1024px) and (pointer: fine)").matches &&
-    !connection?.saveData
-  );
-}
 /**
  * The preview's secondary actions: icons with a tooltip (the name stays for screen readers),
- * so they and the two main ones (Live, Download) fit one row and the sticky panel fits the
- * screen.
+ * so they and the main one (Download) fit one row and the sticky panel fits the screen.
  */
 const secondaryAction =
   "inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-2.5 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-50";
@@ -108,12 +84,6 @@ export default function App() {
     readPref("locale", locales, browserLocale()),
   );
   const [theme, cycleTheme] = useTheme();
-  const resolvedTheme =
-    theme === "system"
-      ? matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light"
-      : theme;
   // A shared link (?f=vue&m=pinia or ?p=<preset>) opens with that selection.
   const [selection, setSelection] = useState<Selection>(
     () =>
@@ -123,13 +93,11 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [wizardOpen, setWizardOpen] = useState(false);
   // The project running in the page instead of the code view.
-  const [live, setLive] = useState(false);
   const [compareOpen, setCompareOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [previewView, setPreviewView] = useState<"files" | "architecture">(
     "files",
   );
-  const [liveStarted, setLiveStarted] = useState(false);
   // Bumped after each download; a new key replays the confetti.
   const [celebrations, setCelebrations] = useState(0);
   const [notice, setNotice] = useState("");
@@ -331,26 +299,6 @@ export default function App() {
   const past = useRef<Selection[]>([]);
   const future = useRef<Selection[]>([]);
   const [historySize, setHistorySize] = useState(0);
-  // Warm the preview up behind the code, so Live opens ready: once someone starts picking, or
-  // once the files panel has been on screen for a couple of seconds.
-  useEffect(() => {
-    if (historySize > 0 && canWarmUp()) setLiveStarted(true);
-  }, [historySize]);
-  useEffect(() => {
-    const panel = document.getElementById("files-panel");
-    if (liveStarted || !panel || !canWarmUp()) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      clearTimeout(timer);
-      if (entry?.isIntersecting)
-        timer = setTimeout(() => setLiveStarted(true), WARM_UP_AFTER_MS);
-    });
-    observer.observe(panel);
-    return () => {
-      clearTimeout(timer);
-      observer.disconnect();
-    };
-  }, [liveStarted]);
   const remember = (next: Selection) => {
     const same =
       next.framework === selection.framework &&
@@ -894,32 +842,6 @@ export default function App() {
                 )}
               </div>
               <span className="flex flex-wrap items-center gap-2">
-                {canRunLive && (
-                  <button
-                    type="button"
-                    aria-pressed={live}
-                    disabled={!files}
-                    title={
-                      files && !files.has("package.json")
-                        ? `${t("live.hint")} ${t("stackblitz.webOnly")}`
-                        : t("live.hint")
-                    }
-                    onClick={() => {
-                      if (!live) {
-                        tookStack("live-preview");
-                        setLiveStarted(true);
-                      }
-                      setLive(!live);
-                    }}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50 aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-ink"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`size-2 rounded-full ${live ? "animate-pulse bg-emerald-500" : "bg-muted/60"}`}
-                    />
-                    {t("live.button")}
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => setCompareOpen(true)}
@@ -1013,97 +935,68 @@ export default function App() {
                   key={view}
                   type="button"
                   role="tab"
-                  aria-selected={!live && previewView === view}
-                  onClick={() => {
-                    setLive(false);
-                    setPreviewView(view);
-                  }}
+                  aria-selected={previewView === view}
+                  onClick={() => setPreviewView(view)}
                   className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold text-muted transition-colors hover:text-ink aria-selected:bg-panel-2 aria-selected:text-ink focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   {view === "files" ? t("arch.files") : t("arch.title")}
                 </button>
               ))}
             </div>
-            {/* Once started, the preview stays mounted (hidden behind the code) and keeps up
-                with the picks, so showing it again is instant. */}
-            <div className="relative">
-              {files && liveStarted && (
-                // Warming up it sits transparent over the code instead of display:none, which
-                // Chrome throttles in cross-origin frames (the install crawled while hidden).
-                <div
-                  aria-hidden={!live}
-                  inert={!live}
-                  className={
-                    live
-                      ? undefined
-                      : "pointer-events-none absolute inset-0 opacity-0"
-                  }
-                >
-                  <LivePreview
-                    visible={live}
-                    name={projectName}
-                    project={forLivePreview(runnableProject(files, activePath))}
-                    theme={resolvedTheme}
-                    title={t("live.frame", { name: projectName })}
-                  />
-                </div>
-              )}
-              {files && live ? null : files &&
-                previewView === "architecture" ? (
-                <ArchitectureView
-                  arch={architecture(selection, [
-                    ...selection.modules,
-                    ...(result?.ok ? result.autoAdded : []),
-                  ])}
-                  className="h-[min(68vh,640px)] lg:h-[calc(100dvh-18.25rem)]"
+            {files && previewView === "architecture" ? (
+              <ArchitectureView
+                arch={architecture(selection, [
+                  ...selection.modules,
+                  ...(result?.ok ? result.autoAdded : []),
+                ])}
+                className="h-[min(68vh,640px)] lg:h-[calc(100dvh-18.25rem)]"
+              />
+            ) : files ? (
+              <div className="grid md:grid-cols-[220px_minmax(0,1fr)]">
+                <FileTree
+                  paths={[...files.keys()]}
+                  current={activePath}
+                  changed={generated.changed}
+                  edited={edited}
+                  generation={generation}
+                  label={t("preview.tree")}
+                  editedLabel={t("preview.edited")}
+                  onSelect={setCurrent}
                 />
-              ) : files ? (
-                <div className="grid md:grid-cols-[220px_minmax(0,1fr)]">
-                  <FileTree
-                    paths={[...files.keys()]}
-                    current={activePath}
-                    changed={generated.changed}
-                    edited={edited}
-                    generation={generation}
-                    label={t("preview.tree")}
-                    editedLabel={t("preview.edited")}
-                    onSelect={setCurrent}
-                  />
-                  <CodeView
-                    path={activePath}
-                    code={files.get(activePath) ?? ""}
-                    edited={edited.has(activePath)}
-                    diffSignal={diffSignal}
-                    before={
-                      generated.before && generated.changed.has(activePath)
-                        ? (generated.before.get(activePath) ?? null)
-                        : undefined
-                    }
-                    onEdit={(code) =>
-                      setEdits((prev) => {
-                        const next = new Map(prev);
-                        // Editing back to the generated text is no edit at all.
-                        if (code === generatedFiles?.get(activePath))
-                          next.delete(activePath);
-                        else next.set(activePath, code);
-                        return next;
-                      })
-                    }
-                    onReset={() =>
-                      setEdits((prev) => {
-                        const next = new Map(prev);
+                <CodeView
+                  path={activePath}
+                  code={files.get(activePath) ?? ""}
+                  edited={edited.has(activePath)}
+                  diffSignal={diffSignal}
+                  before={
+                    generated.before && generated.changed.has(activePath)
+                      ? (generated.before.get(activePath) ?? null)
+                      : undefined
+                  }
+                  onEdit={(code) =>
+                    setEdits((prev) => {
+                      const next = new Map(prev);
+                      // Editing back to the generated text is no edit at all.
+                      if (code === generatedFiles?.get(activePath))
                         next.delete(activePath);
-                        return next;
-                      })
-                    }
-                  />
-                </div>
-              ) : (
-                <p className="m-0 h-[min(68vh,640px)] p-6 text-muted lg:h-[calc(100dvh-18.25rem)]">
-                  {t("preview.generating")}
-                </p>
-              )}
-            </div>
+                      else next.set(activePath, code);
+                      return next;
+                    })
+                  }
+                  onReset={() =>
+                    setEdits((prev) => {
+                      const next = new Map(prev);
+                      next.delete(activePath);
+                      return next;
+                    })
+                  }
+                />
+              </div>
+            ) : (
+              <p className="m-0 h-[min(68vh,640px)] p-6 text-muted lg:h-[calc(100dvh-18.25rem)]">
+                {t("preview.generating")}
+              </p>
+            )}
 
             {result?.ok && (
               <CommandBar
