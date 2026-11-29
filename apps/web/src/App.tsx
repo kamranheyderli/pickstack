@@ -70,12 +70,13 @@ const githubReturn = takeGitHubReturn();
 const githubPending =
   githubReturn && "token" in githubReturn ? githubReturn.pending : null;
 /**
- * The preview's secondary actions: icons with a tooltip (the name stays for screen readers),
- * so they and the main one (Download) fit one row and the sticky panel fits the screen.
+ * The preview's secondary actions, named. Between 1024 and 1280 px, where the preview column
+ * is narrowest, they turn into icons with a tooltip (the name stays for screen readers), so
+ * the actions keep one row and the sticky panel fits the screen.
  */
 const secondaryAction =
   "inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-2.5 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-50";
-const secondaryLabel = "sr-only";
+const secondaryLabel = "lg:max-xl:sr-only";
 const themeIcon = { system: "monitor", light: "sun", dark: "moon" } as const;
 
 export default function App() {
@@ -826,7 +827,7 @@ export default function App() {
                   {projectName}/
                 </span>
                 {files && (
-                  <span className="rounded-md bg-panel-2 px-2 py-0.5 text-xs text-muted lg:max-xl:hidden">
+                  <span className="rounded-md bg-panel-2 px-2 py-0.5 text-xs text-muted lg:hidden">
                     {t("preview.files", { count: files.size })}
                   </span>
                 )}
@@ -867,7 +868,7 @@ export default function App() {
                   className={secondaryAction}
                 >
                   <GitHubMark />
-                  <span className={secondaryLabel}>{t("github.button")}</span>
+                  <span className={secondaryLabel}>GitHub</span>
                 </button>
                 <button
                   type="button"
