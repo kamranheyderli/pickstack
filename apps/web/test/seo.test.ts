@@ -1,11 +1,37 @@
 import { describe, expect, it } from "vitest";
 import { stackPages, withArticle } from "../seo/pages";
-import { escape, renderIndex, renderPage, sitemap } from "../seo/render";
+import {
+  escape,
+  homeJsonLd,
+  renderIndex,
+  renderPage,
+  sitemap,
+} from "../seo/render";
 
 const pages = await stackPages();
 const fakeHighlight = async () => null;
 
 describe("SEO pages", () => {
+  it("names the site and its organization on the home page", () => {
+    const data = JSON.parse(homeJsonLd("https://example.dev")) as {
+      "@graph": Record<string, unknown>[];
+    };
+    const [site, org] = data["@graph"];
+    expect(site).toMatchObject({
+      "@type": "WebSite",
+      name: "pickstack",
+      url: "https://example.dev/",
+    });
+    expect(org).toMatchObject({
+      "@type": "Organization",
+      name: "pickstack",
+      logo: "https://example.dev/apple-touch-icon.png",
+    });
+    expect(org?.sameAs).toContain(
+      "https://github.com/kamranheyderli/pickstack",
+    );
+  });
+
   it("put the right article before a framework name", () => {
     expect(withArticle("React")).toBe("a React");
     expect(withArticle("Angular")).toBe("an Angular");

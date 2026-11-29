@@ -103,6 +103,39 @@ function jsonLd(page: StackPage, site: string): string {
   }).replaceAll("</", "<\\/");
 }
 
+/** Where else pickstack lives, so search engines tie them to the site. */
+const PROFILES = [
+  "https://github.com/kamranheyderli/pickstack",
+  "https://www.npmjs.com/package/create-pickstack",
+];
+
+/**
+ * Structured data for the home page: the site's name (Google shows it above the result)
+ * and the organization behind it, with its logo and profiles elsewhere.
+ */
+export function homeJsonLd(site: string): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${site}/#website`,
+        name: "pickstack",
+        url: `${site}/`,
+        publisher: { "@id": `${site}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${site}/#organization`,
+        name: "pickstack",
+        url: `${site}/`,
+        logo: `${site}/apple-touch-icon.png`,
+        sameAs: PROFILES,
+      },
+    ],
+  }).replaceAll("</", "<\\/");
+}
+
 /** The shell around every static page: head tags, header and footer. */
 export function layout(opts: {
   site: string;

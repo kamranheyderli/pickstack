@@ -10,7 +10,14 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { highlight } from "../src/lib/highlight";
 import { stackPages } from "./pages";
-import { renderIndex, renderPage, robots, sitemap, STYLE } from "./render";
+import {
+  homeJsonLd,
+  renderIndex,
+  renderPage,
+  robots,
+  sitemap,
+  STYLE,
+} from "./render";
 
 const site = (process.env.SITE_URL ?? "https://pickstack.online").replace(
   /\/$/,
@@ -50,7 +57,7 @@ await writeFile(
     .replace('content="/og.png"', `content="${site}/og.png"`)
     .replace(
       "</head>",
-      `<link rel="canonical" href="${site}/">\n<meta property="og:url" content="${site}/">\n</head>`,
+      `<link rel="canonical" href="${site}/">\n<meta property="og:url" content="${site}/">\n<script type="application/ld+json">${homeJsonLd(site)}</script>\n</head>`,
     ),
 );
 
