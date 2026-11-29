@@ -226,7 +226,7 @@ Qeydlər (2026-11, yoxlanılıb):
 - **Məhdudiyyətlər:**
   - Next və Nuxt üçün təklif olunmur, çünki onların öz server route-ları var.
   - `turborepo` və `module-federation` ilə konflikt edir.
-  - GitHub Actions workflow-u hələ `web/` içində qalır, ona görə GitHub onu oxumur. Bu, sonrakı addımdır.
+  - Repo-nu əhatə edən fayllar (`.github/`, `LICENSE`, `.editorconfig`) kökə yazılır, GitHub onları orada oxuyur; CI-da `web` və `server` üçün ayrıca job var. Module Federation-da da eyni: kökdə `host` və `remote` job-ları.
 - **Növbəti:** NestJS, sonra PostgreSQL ilə Prisma və ya Drizzle.
 - **`.env`:** Express serverinin `dev`/`start` skriptləri `.env`-i Node-un öz `--env-file-if-exists=.env` bayrağı ilə oxuyur (Node 22.9+, `tsx` də ötürür), ona görə `dotenv` lazım deyil. Fayl yoxdursa, koddakı default-lar işləyir.
 

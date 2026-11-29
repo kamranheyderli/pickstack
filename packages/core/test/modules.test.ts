@@ -656,6 +656,32 @@ describe("module-federation", () => {
     );
   });
 
+  it("puts CI and other repository files at the root, with a job for host and remote", async () => {
+    const files = await project([
+      "github-actions",
+      "eslint",
+      "copilot",
+      "editorconfig",
+      "license",
+    ]);
+    for (const path of [
+      ".github/workflows/ci.yml",
+      ".github/copilot-instructions.md",
+      ".editorconfig",
+      "LICENSE",
+    ]) {
+      expect(files.has(path), path).toBe(true);
+      expect(files.has(`host/${path}`), `host/${path}`).toBe(false);
+    }
+    const ci = files.get(".github/workflows/ci.yml") ?? "";
+    expect(ci).toContain("  host:");
+    expect(ci).toContain("working-directory: host");
+    expect(ci).toContain("  remote:");
+    expect(ci).toContain("working-directory: remote");
+    const remoteJob = ci.slice(ci.indexOf("  remote:"));
+    expect(remoteJob).toContain("- run: pnpm build");
+  });
+
   it("loads the remote counter lazily in the host page", async () => {
     const app = (await project([])).get("host/src/App.tsx") ?? "";
     expect(app).toContain(

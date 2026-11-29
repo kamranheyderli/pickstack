@@ -10,6 +10,14 @@ const CHECKS = ["lint", "check", "format:check", "typecheck", "test", "build"];
 /** Scripts a Turborepo root exposes (it delegates only these to turbo). */
 const WORKSPACE_TASKS = new Set(["lint", "typecheck", "test", "build"]);
 
+/** The scripts of a package.json written as text (the federation remote's). */
+function scriptsOf(json: string | undefined): Record<string, string> {
+  if (!json) return {};
+  return (
+    (JSON.parse(json) as { scripts?: Record<string, string> }).scripts ?? {}
+  );
+}
+
 /** Steps that put the package manager on the runner (npm and yarn come with it). */
 function setupSteps(pm: PackageManager): string[] {
   const node = [
@@ -71,14 +79,25 @@ export const githubActionsModule: Module = {
       `      - run: ${installCommand(pm)}`,
       ...scripts.map((s) => `      - run: ${runCommand(pm, s)}`),
     ];
-    // With an API in server/, the app is in web/: each project gets its own job.
+    // With an API in server/ the app is in web/, and Module Federation writes host/ and
+    // remote/: each project gets its own job.
     const jobs = model.server
       ? [
           ...job("web", checks(model.pkg.scripts), "web"),
           "",
           ...job("server", checks(serverScripts(model.server, ctx)), "server"),
         ]
-      : job("ci", checks(model.pkg.scripts));
+      : model.federation
+        ? [
+            ...job("host", checks(model.pkg.scripts), "host"),
+            "",
+            ...job(
+              "remote",
+              checks(scriptsOf(model.federation.remote.get("package.json"))),
+              "remote",
+            ),
+          ]
+        : job("ci", checks(model.pkg.scripts));
     model.repoFiles.set(
       ".github/workflows/ci.yml",
       file([

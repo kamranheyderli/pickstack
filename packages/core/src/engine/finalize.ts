@@ -102,16 +102,19 @@ export function finalize(model: ProjectModel, ctx: Ctx): void {
     model.files.set("README.md", readme(model, ctx, rootScripts));
     return;
   }
-  // Without a workspace root, repository files live with the app (the host project). With an
-  // API next to it, files about the whole repository (CI, license, editor settings) go to the
-  // root; writeServer moves the rest into web/ with the app.
+  // Without a workspace root, repository files live with the app. With several projects in
+  // the repository (an API next to it, or a federation host and remote), files about the whole
+  // repository (CI, license, editor settings) go to the root, where GitHub reads them; the rest
+  // move with the app into web/ or host/.
+  const split = model.server !== null || model.federation !== null;
   const repoRoot = new Map<string, string>();
   for (const [path, content] of model.repoFiles) {
-    if (model.server && isRepoWide(path)) repoRoot.set(path, content);
+    if (split && isRepoWide(path)) repoRoot.set(path, content);
     else model.files.set(path, content);
   }
   if (model.federation) {
     writeFederation(model, ctx, model.federation);
+    for (const [path, content] of repoRoot) model.files.set(path, content);
     return;
   }
   if (model.server) {
@@ -127,7 +130,8 @@ export function finalize(model: ProjectModel, ctx: Ctx): void {
 
 /**
  * Micro-frontends: the app goes to `host/` and the remote to `remote/`, two independent
- * projects (own install, own repository). A short root README explains how to run them.
+ * projects (each with its own install and build) in one repository. A short root README
+ * explains how to run them.
  */
 function writeFederation(
   model: ProjectModel,

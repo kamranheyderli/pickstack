@@ -7,7 +7,7 @@ const REMOTE_PORT = 5174;
 /**
  * Micro-frontends with Module Federation (`@module-federation/vite`): the generated app becomes
  * the host and a remote project exposes a counter the host loads at runtime. They are written
- * as two independent projects (`host/`, `remote/`), each with its own install and repository,
+ * as two independent projects (`host/`, `remote/`), each with its own install and build,
  * because micro-frontends are built and deployed separately.
  */
 export const moduleFederation: Module = {
