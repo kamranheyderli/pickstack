@@ -121,7 +121,7 @@
   "category.auth": "Autentifikasiya",
   "category.monitoring": "Xəta monitorinqi",
   "category.analytics": "Analitika",
-  "ways.title": "Üç yol, eyni layihə",
+  "ways.title": "Dörd yol, eyni layihə",
   "ways.intro": "Necə rahatdırsa, elə et: nəticə eyni işə hazır layihədir.",
   "ways.cli.title": "Terminalda yarat",
   "ways.cli.badge": "Ən sürətli",
@@ -238,5 +238,9 @@
   "arch.frontendOnly": "Yalnız frontend: arxada nə işlədiyini görmək üçün backend və ya baza seç.",
   "arch.services": "Xətaları və ziyarətləri göndərir",
   "arch.deploy": "Deploy yeri",
-  "arch.tooling": "Yalnız build zamanı"
+  "arch.tooling": "Yalnız build zamanı",
+  "ways.agent.title": "AI agentindən istə",
+  "ways.agent.badge": "MCP",
+  "ways.agent.body": "pickstack-i bir dəfə Claude Code-a əlavə et, sonra adi dillə istə, məsələn \"Tailwind və Zustand ilə React tətbiqi yarat\". Agent bütün seçimləri görür və layihəni yaradır.",
+  "ways.agent.others": "Cursor, Copilot və digər agentlər →"
 }

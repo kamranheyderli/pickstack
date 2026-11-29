@@ -121,7 +121,7 @@
   "category.auth": "Authentication",
   "category.monitoring": "Error monitoring",
   "category.analytics": "Analytics",
-  "ways.title": "Three ways, one project",
+  "ways.title": "Four ways, one project",
   "ways.intro": "Pick whichever suits you: you get the same ready-to-run project.",
   "ways.cli.title": "Create it in the terminal",
   "ways.cli.badge": "Fastest",
@@ -238,5 +238,9 @@
   "arch.frontendOnly": "Frontend only: pick a backend or a database to see what runs behind it.",
   "arch.services": "Sends errors and visits to",
   "arch.deploy": "Deploys to",
-  "arch.tooling": "Only at build time"
+  "arch.tooling": "Only at build time",
+  "ways.agent.title": "Ask your AI agent",
+  "ways.agent.badge": "MCP",
+  "ways.agent.body": "Add pickstack to Claude Code once, then ask in plain words, e.g. \"create a React app with Tailwind and Zustand\". The agent sees every option and creates the project.",
+  "ways.agent.others": "Cursor, Copilot and other agents →"
 }

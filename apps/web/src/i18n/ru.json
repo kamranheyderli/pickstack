@@ -121,7 +121,7 @@
   "category.auth": "Аутентификация",
   "category.monitoring": "Мониторинг ошибок",
   "category.analytics": "Аналитика",
-  "ways.title": "Три способа, один проект",
+  "ways.title": "Четыре способа, один проект",
   "ways.intro": "Выберите удобный: вы получите один и тот же готовый к запуску проект.",
   "ways.cli.title": "Создайте в терминале",
   "ways.cli.badge": "Быстрее всего",
@@ -238,5 +238,9 @@
   "arch.frontendOnly": "Только фронтенд: выберите бэкенд или базу, чтобы увидеть, что работает за ним.",
   "arch.services": "Отправляет ошибки и визиты в",
   "arch.deploy": "Деплой в",
-  "arch.tooling": "Только при сборке"
+  "arch.tooling": "Только при сборке",
+  "ways.agent.title": "Попросите ИИ-агента",
+  "ways.agent.badge": "MCP",
+  "ways.agent.body": "Один раз добавьте pickstack в Claude Code, потом просите обычными словами, например «создай React-приложение с Tailwind и Zustand». Агент видит все варианты и создаёт проект.",
+  "ways.agent.others": "Cursor, Copilot и другие агенты →"
 }

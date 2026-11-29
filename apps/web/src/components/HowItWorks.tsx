@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useT } from "../i18n";
 import { GitHubMark, UiIcon } from "../lib/icons";
 
@@ -9,9 +9,15 @@ interface HowItWorksProps {
   onStart: () => void;
 }
 
+/** Adds pickstack's MCP server to Claude Code; other agents take the JSON in the README. */
+const AGENT_COMMAND =
+  "claude mcp add pickstack -- npx -y create-pickstack@latest --mcp";
+const AGENT_DOCS = "https://github.com/kamranheyderli/pickstack#for-ai-agents";
+
 /**
- * Three ways to the same project, in plain words (on phones, just the titles and commands): the interactive CLI, the site's picks as one
- * command, or straight from the site (ZIP, GitHub) without a terminal.
+ * Four ways to the same project, in plain words (on phones, just the titles and commands): the interactive CLI, the site's picks as one
+ * command, straight from the site (ZIP, GitHub) without a terminal, or by asking an AI agent
+ * through pickstack's MCP server.
  */
 export function HowItWorks({ command, onStart }: HowItWorksProps) {
   const t = useT();
@@ -23,7 +29,7 @@ export function HowItWorks({ command, onStart }: HowItWorksProps) {
       <p className="mt-0 mb-3 text-sm text-muted max-md:hidden">
         {t("ways.intro")}
       </p>
-      <ol className="m-0 grid list-none gap-2 p-0 md:grid-cols-3 md:gap-3">
+      <ol className="m-0 grid list-none gap-2 p-0 md:grid-cols-2 md:gap-3 xl:grid-cols-4">
         <Way
           step={1}
           icon={<UiIcon name="terminal" />}
@@ -66,6 +72,15 @@ export function HowItWorks({ command, onStart }: HowItWorksProps) {
               GitHub
             </li>
           </ul>
+        </Way>
+        <Way
+          step={4}
+          icon={<UiIcon name="sparkles" />}
+          title={t("ways.agent.title")}
+          badge={t("ways.agent.badge")}
+          body={t("ways.agent.body")}
+        >
+          <AgentCommand />
         </Way>
       </ol>
       <button
@@ -115,5 +130,48 @@ function Way({
       <p className="m-0 flex-1 text-sm text-muted max-md:hidden">{body}</p>
       {children}
     </li>
+  );
+}
+
+/** The MCP setup command with a copy button, and where other agents' setup lives. */
+function AgentCommand() {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 items-center gap-1 rounded-lg border border-white/10 bg-code py-1 pr-1 pl-3">
+        <code
+          className="min-w-0 flex-1 truncate font-mono text-xs text-code-ink"
+          title={AGENT_COMMAND}
+        >
+          <span className="text-emerald-400 select-none">$ </span>
+          {AGENT_COMMAND}
+        </code>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(AGENT_COMMAND);
+              setCopied(true);
+            } catch {
+              setCopied(false);
+            }
+          }}
+          aria-label={t("command.copy")}
+          title={t("command.copy")}
+          className="cursor-pointer rounded-md p-1.5 text-code-ink/70 hover:text-code-ink focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <UiIcon name={copied ? "check" : "copy"} size={14} />
+        </button>
+      </div>
+      <a
+        href={AGENT_DOCS}
+        target="_blank"
+        rel="noreferrer"
+        className="text-xs font-medium text-accent hover:underline"
+      >
+        {t("ways.agent.others")}
+      </a>
+    </div>
   );
 }
