@@ -84,6 +84,49 @@ describe("forLivePreview", () => {
     });
   });
 
+  it("takes defineConfig from Vite and drops tool-only Nuxt modules, so their packages go", () => {
+    const pkg = {
+      scripts: { dev: "vite dev" },
+      devDependencies: { vite: "^8", vitest: "^4", "@nuxt/eslint": "^1" },
+    };
+    const { files } = forLivePreview({
+      files: {
+        "package.json": JSON.stringify(pkg),
+        "vite.config.ts":
+          'import { defineConfig } from "vitest/config";\nexport default defineConfig({});\n',
+        "nuxt.config.ts":
+          'export default defineNuxtConfig({\n  modules: ["@pinia/nuxt", "@nuxt/eslint"],\n});\n',
+      },
+      folder: null,
+      openFile: "package.json",
+    });
+    expect(files["vite.config.ts"]).toBe(
+      'import { defineConfig } from "vite";\nexport default defineConfig({});\n',
+    );
+    expect(files["nuxt.config.ts"]).toBe(
+      'export default defineNuxtConfig({\n  modules: ["@pinia/nuxt"],\n});\n',
+    );
+    expect(JSON.parse(files["package.json"] ?? "")).toEqual({
+      scripts: { dev: "vite dev" },
+      devDependencies: { vite: "^8" },
+    });
+  });
+
+  it("keeps vitest when a dev config takes something Vite doesn't export", () => {
+    const config =
+      'import { configDefaults, defineConfig } from "vitest/config";\n';
+    const { files } = forLivePreview({
+      files: {
+        "package.json": JSON.stringify({ devDependencies: { vitest: "^4" } }),
+        "vite.config.ts": config,
+      },
+      folder: null,
+      openFile: "package.json",
+    });
+    expect(files["vite.config.ts"]).toBe(config);
+    expect(files["package.json"]).toContain("vitest");
+  });
+
   it("keeps what the dev server loads, in every smoke stack", async () => {
     for (const combo of quickCombos) {
       const result = await generate({
@@ -114,8 +157,10 @@ describe("forLivePreview", () => {
             : text;
         for (const name of removed) {
           const quoted = `["']${name.replace(/[/.]/g, "\\$&")}(/[^"']*)?["']`;
-          // Code uses a package by importing it; JSON (angular.json) names it as a string.
-          const use = path.endsWith(".json")
+          // Code uses a package by importing it; JSON (angular.json) and nuxt.config's
+          // `modules` also name it as a string.
+          const named = /\.json$|(^|\/)nuxt\.config\./.test(path);
+          const use = named
             ? new RegExp(quoted)
             : new RegExp(
                 `(\\bfrom|\\bimport|\\brequire\\(|\\bimport\\()\\s*${quoted}`,
