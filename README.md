@@ -26,7 +26,7 @@
    npm create pickstack@latest my-app -- --framework react --modules tailwind,shadcn,tanstack-router,tanstack-query,vitest --yes
    ```
 
-3. **Straight from the site, no terminal.** Download a ZIP, create a GitHub repository, or run the project in the browser with StackBlitz.
+3. **Straight from the site, no terminal.** Download a ZIP or create a GitHub repository.
 
 `pnpm create pickstack`, `yarn create pickstack` and `bun create pickstack` work too.
 

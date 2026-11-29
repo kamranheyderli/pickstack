@@ -44,7 +44,6 @@ import { runGuide, type RunGuide } from "./lib/runSteps";
 import { architecture } from "./lib/architecture";
 import { formatSize, stackSize } from "./lib/bundleSize";
 import { downloadZip } from "./lib/download";
-import { openInStackBlitz, runnableProject } from "./lib/stackblitz";
 import {
   createRepository,
   GitHubError,
@@ -859,30 +858,6 @@ export default function App() {
                 >
                   <UiIcon name="link" />
                   <span className={secondaryLabel}>{t("shareCard.title")}</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={!files || busy}
-                  title={
-                    files && !files.has("package.json")
-                      ? `${t("stackblitz.button")}. ${t("stackblitz.webOnly")}`
-                      : t("stackblitz.button")
-                  }
-                  onClick={() => {
-                    if (!files) return;
-                    // The tab opens first: pop-up blockers only allow it straight from the click.
-                    openInStackBlitz(
-                      projectName,
-                      runnableProject(files, activePath),
-                    );
-                    tookStack("run-in-browser");
-                  }}
-                  className={secondaryAction}
-                >
-                  <UiIcon name="play" />
-                  <span className={secondaryLabel}>
-                    {t("stackblitz.button")}
-                  </span>
                 </button>
                 <button
                   type="button"

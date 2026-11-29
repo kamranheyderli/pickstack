@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@resvg/resvg-js": "2.6.2",
-    "@stackblitz/sdk": "1.11.1",
     "@stackforge/core": "workspace:*",
     "@vercel/analytics": "2.0.1",
     "react": "^19.3.1",

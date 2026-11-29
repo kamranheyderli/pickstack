@@ -11,7 +11,7 @@ interface HowItWorksProps {
 
 /**
  * Three ways to the same project, in plain words (on phones, just the titles and commands): the interactive CLI, the site's picks as one
- * command, or straight from the site (ZIP, GitHub, StackBlitz) without a terminal.
+ * command, or straight from the site (ZIP, GitHub) without a terminal.
  */
 export function HowItWorks({ command, onStart }: HowItWorksProps) {
   const t = useT();
@@ -64,10 +64,6 @@ export function HowItWorks({ command, onStart }: HowItWorksProps) {
             <li className="inline-flex items-center gap-1 rounded-md border border-line bg-panel-2 px-2 py-1">
               <GitHubMark size={12} />
               GitHub
-            </li>
-            <li className="inline-flex items-center gap-1 rounded-md border border-line bg-panel-2 px-2 py-1">
-              <UiIcon name="play" size={12} />
-              {t("ways.site.run")}
             </li>
           </ul>
         </Way>

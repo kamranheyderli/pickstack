@@ -8,7 +8,6 @@ export function startAnalytics(): void {
 
 export type Action =
   | "download"
-  | "run-in-browser"
   | "create-on-github"
   | "copy-link"
   | "copy-command";
