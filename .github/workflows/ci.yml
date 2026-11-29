@@ -52,3 +52,16 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm smoke --quick --shard=${{ matrix.shard }}/4
+
+  # One check that passes only when everything above did: Vercel's Deployment Checks wait for
+  # it before pickstack.online gets a new deployment.
+  ci:
+    needs: [check, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - if: needs.check.result != 'success' || needs.smoke.result != 'success'
+        run: |
+          echo "check: ${{ needs.check.result }}, smoke: ${{ needs.smoke.result }}"
+          exit 1
+      - run: echo "All checks passed."
