@@ -5,9 +5,10 @@ import { tradeoffs } from "../src/tradeoffs";
 const locales = ["az", "en", "ru", "tr"] as const;
 
 describe("tradeoffs", () => {
-  it("are for modules that exist", () => {
-    const ids = new Set(modules.map((m) => m.id));
-    for (const id of Object.keys(tradeoffs)) expect(ids, id).toContain(id);
+  it("cover every module, and only modules", () => {
+    expect(Object.keys(tradeoffs).sort()).toEqual(
+      modules.map((m) => m.id).sort(),
+    );
   });
 
   it("have pros and cons, each short and in every locale", () => {

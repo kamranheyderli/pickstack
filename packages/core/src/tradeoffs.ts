@@ -899,9 +899,609 @@ export const tradeoffs: Readonly<Record<string, Tradeoffs>> = {
       ),
     ],
   },
+  turborepo: {
+    pros: [
+      l(
+        "Caches task results, so repeated builds and tests finish almost at once.",
+        "Tapşırıq nəticələrini keşləyir, təkrar build və testlər demək olar ki, dərhal bitir.",
+        "Кэширует результаты задач: повторные сборки и тесты завершаются почти мгновенно.",
+        "Görev sonuçlarını önbelleğe alır, tekrar eden build ve testler neredeyse anında biter.",
+      ),
+      l(
+        "packages/ is ready for code shared between apps.",
+        "packages/ tətbiqlər arasında paylaşılan kod üçün hazırdır.",
+        "packages/ готов для кода, общего для приложений.",
+        "packages/ uygulamalar arasında paylaşılan kod için hazır.",
+      ),
+    ],
+    cons: [
+      l(
+        "An extra layer while there is only one app.",
+        "Tək tətbiq olduğu müddətdə əlavə qatdır.",
+        "Лишний слой, пока приложение одно.",
+        "Tek bir uygulama varken fazladan bir katman.",
+      ),
+    ],
+  },
+  "module-federation": {
+    pros: [
+      l(
+        "Teams build and deploy parts of the UI on their own; the host loads them at runtime.",
+        "Komandalar UI hissələrini ayrıca build və deploy edir; host onları icra zamanı yükləyir.",
+        "Команды собирают и выкладывают части UI отдельно; host загружает их во время работы.",
+        "Ekipler UI parçalarını ayrı ayrı derleyip yayınlar; host onları çalışma anında yükler.",
+      ),
+      l(
+        "Shared packages such as React load once.",
+        "React kimi ortaq paketlər bir dəfə yüklənir.",
+        "Общие пакеты вроде React загружаются один раз.",
+        "React gibi ortak paketler bir kez yüklenir.",
+      ),
+    ],
+    cons: [
+      l(
+        "More moving parts: versions must stay compatible, and a remote that is down breaks its part.",
+        "Daha çox hərəkətli hissə: versiyalar uyğun qalmalıdır, işləməyən remote öz hissəsini sındırır.",
+        "Больше движущихся частей: версии должны быть совместимы, упавший remote ломает свою часть.",
+        "Daha çok hareketli parça: sürümler uyumlu kalmalı, çalışmayan bir remote kendi kısmını bozar.",
+      ),
+    ],
+  },
+  "github-actions": {
+    pros: [
+      l(
+        "Lint, typecheck, tests and build run on every push and pull request.",
+        "Hər push və pull request-də lint, typecheck, testlər və build işləyir.",
+        "Линт, проверка типов, тесты и сборка на каждый push и pull request.",
+        "Her push ve pull request'te lint, tip kontrolü, testler ve build çalışır.",
+      ),
+      l(
+        "Free for public repositories, with free minutes for private ones.",
+        "Açıq repository-lər üçün pulsuzdur, gizlilər üçün pulsuz dəqiqələr var.",
+        "Бесплатно для публичных репозиториев, для приватных есть бесплатные минуты.",
+        "Açık depolar için ücretsiz, gizli depolar için ücretsiz dakikalar var.",
+      ),
+    ],
+    cons: [
+      l(
+        "Runs only on GitHub.",
+        "Yalnız GitHub-da işləyir.",
+        "Работает только на GitHub.",
+        "Yalnızca GitHub'da çalışır.",
+      ),
+    ],
+  },
+  editorconfig: {
+    pros: [
+      l(
+        "Same indentation and line endings in every editor.",
+        "Hər editorda eyni girinti və sətir sonları.",
+        "Одинаковые отступы и окончания строк в любом редакторе.",
+        "Her editörde aynı girinti ve satır sonları.",
+      ),
+      l(
+        "One small file that most editors read.",
+        "Əksər editorların oxuduğu bir kiçik fayl.",
+        "Один маленький файл, который читает большинство редакторов.",
+        "Çoğu editörün okuduğu tek küçük bir dosya.",
+      ),
+    ],
+    cons: [
+      l(
+        "Covers whitespace only; formatting still needs Prettier or Biome.",
+        "Yalnız boşluqları əhatə edir; formatlama üçün yenə Prettier və ya Biome lazımdır.",
+        "Только пробелы и отступы; для форматирования всё равно нужен Prettier или Biome.",
+        "Yalnızca boşlukları kapsar; biçimlendirme için yine Prettier veya Biome gerekir.",
+      ),
+    ],
+  },
+  license: {
+    pros: [
+      l(
+        "Others may use, change and share the code with almost no conditions.",
+        "Başqaları kodu demək olar ki, şərtsiz istifadə edə, dəyişə və paylaşa bilər.",
+        "Другие могут использовать, менять и распространять код почти без условий.",
+        "Başkaları kodu neredeyse hiçbir koşul olmadan kullanabilir, değiştirebilir ve paylaşabilir.",
+      ),
+      l(
+        "The terms are clear from the first commit.",
+        "Şərtlər ilk commit-dən aydındır.",
+        "Условия понятны с первого коммита.",
+        "Koşullar ilk commit'ten itibaren net.",
+      ),
+    ],
+    cons: [
+      l(
+        "Anyone, competitors included, may reuse the code commercially.",
+        "Rəqiblər də daxil olmaqla, hər kəs kodu kommersiya məqsədilə istifadə edə bilər.",
+        "Кто угодно, включая конкурентов, может использовать код в коммерческих целях.",
+        "Rakipler dahil herkes kodu ticari olarak kullanabilir.",
+      ),
+    ],
+  },
+  pwa: {
+    pros: [
+      l(
+        "Installable, with its own icon and window.",
+        "Quraşdırıla bilir, öz ikonu və pəncərəsi olur.",
+        "Устанавливается, со своей иконкой и окном.",
+        "Kurulabilir, kendi simgesi ve penceresi olur.",
+      ),
+      l(
+        "Opens offline from the cached app.",
+        "Keşlənmiş tətbiqdən oflayn açılır.",
+        "Открывается офлайн из кэша.",
+        "Önbellekteki uygulamadan çevrimdışı açılır.",
+      ),
+    ],
+    cons: [
+      l(
+        "Caching makes updates subtle: people may see the old version until a reload.",
+        "Keş yeniləmələri çətinləşdirir: istifadəçi yenidən yükləyənə qədər köhnə versiyanı görə bilər.",
+        "Кэш усложняет обновления: пользователь может видеть старую версию до перезагрузки.",
+        "Önbellek güncellemeleri zorlaştırır: kullanıcı yenileyene kadar eski sürümü görebilir.",
+      ),
+      l(
+        "Safari and iOS support less than Chromium browsers.",
+        "Safari və iOS Chromium brauzerlərindən az dəstəkləyir.",
+        "Safari и iOS поддерживают меньше, чем браузеры на Chromium.",
+        "Safari ve iOS, Chromium tarayıcılarından daha az destekler.",
+      ),
+    ],
+  },
+  storybook: {
+    pros: [
+      l(
+        "Build and review each component on its own, in every state.",
+        "Hər komponenti ayrıca, bütün halları ilə qur və yoxla.",
+        "Разрабатывайте и проверяйте каждый компонент отдельно во всех состояниях.",
+        "Her bileşeni tek başına, tüm durumlarıyla geliştir ve incele.",
+      ),
+      l(
+        "Doubles as living documentation of your UI.",
+        "UI-ın canlı sənədi kimi də işləyir.",
+        "Заодно служит живой документацией UI.",
+        "UI'ın canlı dokümantasyonu olarak da işe yarar.",
+      ),
+    ],
+    cons: [
+      l(
+        "A second dev server and many packages to keep up to date.",
+        "İkinci dev server və yenilənməli çoxlu paket.",
+        "Второй dev-сервер и много пакетов, которые нужно обновлять.",
+        "İkinci bir dev sunucusu ve güncel tutulacak çok sayıda paket.",
+      ),
+    ],
+  },
+  express: {
+    pros: [
+      l(
+        "Minimal and widely known, with middleware for almost anything.",
+        "Minimal və geniş tanınır, demək olar ki, hər şey üçün middleware var.",
+        "Минималистичный и всем известный, middleware почти для всего.",
+        "Minimal ve yaygın biliniyor, neredeyse her şey için middleware var.",
+      ),
+      l(
+        "Express 5 passes errors from async handlers on for you.",
+        "Express 5 async handler-lərin xətalarını özü ötürür.",
+        "Express 5 сам передаёт ошибки из async-обработчиков.",
+        "Express 5, async handler'lardaki hataları kendisi iletir.",
+      ),
+    ],
+    cons: [
+      l(
+        "Little structure: organizing a large API is up to you.",
+        "Az struktur: böyük API-ni təşkil etmək sənin öhdəndədir.",
+        "Мало структуры: организация большого API на вас.",
+        "Az yapı: büyük bir API'yi düzenlemek sana kalmış.",
+      ),
+    ],
+  },
+  nestjs: {
+    pros: [
+      l(
+        "Modules, controllers, services and dependency injection give a large API clear structure.",
+        "Modullar, controller-lər, service-lər və DI böyük API-yə aydın struktur verir.",
+        "Модули, контроллеры, сервисы и DI дают большому API ясную структуру.",
+        "Modüller, controller'lar, service'ler ve DI büyük bir API'ye net bir yapı verir.",
+      ),
+      l(
+        "Official packages for validation, OpenAPI, auth and more.",
+        "Validasiya, OpenAPI, auth və s. üçün rəsmi paketlər.",
+        "Официальные пакеты для валидации, OpenAPI, авторизации и не только.",
+        "Doğrulama, OpenAPI, auth ve daha fazlası için resmî paketler.",
+      ),
+    ],
+    cons: [
+      l(
+        "More code and concepts than Express, with decorators everywhere.",
+        "Express-dən çox kod və anlayış, hər yerdə decorator-lar.",
+        "Больше кода и понятий, чем в Express, декораторы повсюду.",
+        "Express'ten daha fazla kod ve kavram, her yerde decorator'lar.",
+      ),
+    ],
+  },
+  mongodb: {
+    pros: [
+      l(
+        "Flexible documents: changing their shape needs no migration.",
+        "Çevik sənədlər: strukturu dəyişmək üçün migrasiya lazım deyil.",
+        "Гибкие документы: менять структуру можно без миграций.",
+        "Esnek belgeler: yapıyı değiştirmek için migration gerekmez.",
+      ),
+      l(
+        "Mongoose models validate data before it is saved.",
+        "Mongoose modelləri datanı saxlamazdan əvvəl yoxlayır.",
+        "Модели Mongoose проверяют данные перед сохранением.",
+        "Mongoose modelleri veriyi kaydetmeden önce doğrular.",
+      ),
+    ],
+    cons: [
+      l(
+        "Relations and constraints are weaker than in SQL databases.",
+        "Əlaqələr və məhdudiyyətlər SQL bazalarından zəifdir.",
+        "Связи и ограничения слабее, чем в SQL-базах.",
+        "İlişkiler ve kısıtlamalar SQL veritabanlarından zayıf.",
+      ),
+    ],
+  },
+  drizzle: {
+    pros: [
+      l(
+        "SQL-like, fully typed queries, with types inferred from the schema.",
+        "SQL-ə bənzər, tam tiplənmiş sorğular; tiplər sxemdən çıxarılır.",
+        "Похожие на SQL, полностью типизированные запросы; типы выводятся из схемы.",
+        "SQL'e benzeyen, tamamen tipli sorgular; tipler şemadan çıkarılır.",
+      ),
+      l(
+        "Light: no separate query engine, and migrations with Drizzle Kit.",
+        "Yüngüldür: ayrıca query engine yoxdur, migrasiyalar Drizzle Kit ilə.",
+        "Лёгкий: без отдельного движка запросов, миграции через Drizzle Kit.",
+        "Hafif: ayrı bir sorgu motoru yok, migration'lar Drizzle Kit ile.",
+      ),
+    ],
+    cons: [
+      l(
+        "Not 1.0 yet, so some APIs may still change.",
+        "Hələ 1.0 deyil, bəzi API-lər dəyişə bilər.",
+        "Ещё не 1.0, некоторые API могут измениться.",
+        "Henüz 1.0 değil, bazı API'ler değişebilir.",
+      ),
+      l(
+        "PostgreSQL has to run somewhere (docker-compose is included).",
+        "PostgreSQL harasa işləməlidir (docker-compose daxildir).",
+        "PostgreSQL где-то должен работать (docker-compose в комплекте).",
+        "PostgreSQL bir yerde çalışmalı (docker-compose dahil).",
+      ),
+    ],
+  },
+  "better-auth": {
+    pros: [
+      l(
+        "Users and sessions live in your own database: no per-user fees.",
+        "İstifadəçilər və sessiyalar öz bazandadır: istifadəçi başına ödəniş yoxdur.",
+        "Пользователи и сессии в вашей базе: без оплаты за пользователя.",
+        "Kullanıcılar ve oturumlar kendi veritabanında: kullanıcı başına ücret yok.",
+      ),
+      l(
+        "Email and password, social sign-in, and plugins such as 2FA and passkeys.",
+        "Email və şifrə, sosial giriş, 2FA və passkey kimi plugin-lər.",
+        "Email и пароль, вход через соцсети и плагины вроде 2FA и passkeys.",
+        "E-posta ve şifre, sosyal giriş ve 2FA, passkey gibi eklentiler.",
+      ),
+    ],
+    cons: [
+      l(
+        "You run and secure it: secrets, email delivery and updates are yours.",
+        "İşlətmək və qorumaq sənin işindir: secret-lər, email göndərmə və yeniləmələr.",
+        "Запуск и защита на вас: секреты, отправка писем и обновления.",
+        "Çalıştırmak ve güvenliğini sağlamak sende: secret'lar, e-posta gönderimi ve güncellemeler.",
+      ),
+    ],
+  },
+  sentry: {
+    pros: [
+      l(
+        "Errors with stack traces, browser details and the steps that led to them.",
+        "Stack trace, brauzer məlumatı və xətaya aparan addımlarla birlikdə xətalar.",
+        "Ошибки со стектрейсом, данными браузера и шагами, которые к ним привели.",
+        "Stack trace, tarayıcı bilgisi ve hataya götüren adımlarla birlikte hatalar.",
+      ),
+      l(
+        "Performance tracing in the same tool.",
+        "Performans izləmə eyni alətdə.",
+        "Трассировка производительности в том же инструменте.",
+        "Performans izleme aynı araçta.",
+      ),
+    ],
+    cons: [
+      l(
+        "Paid beyond the free tier, and you must watch what personal data is sent.",
+        "Pulsuz limitdən sonra ödənişlidir; hansı şəxsi datanın göndərildiyinə diqqət etməlisən.",
+        "Платно сверх бесплатного лимита; нужно следить, какие личные данные уходят.",
+        "Ücretsiz katmanın ötesinde ücretli; hangi kişisel verinin gönderildiğine dikkat etmelisin.",
+      ),
+    ],
+  },
+  matomo: {
+    pros: [
+      l(
+        "Open source and self-hostable: the data stays on your server.",
+        "Açıq mənbəlidir, öz serverində qurula bilər: data səndə qalır.",
+        "Открытый код, можно развернуть у себя: данные остаются на вашем сервере.",
+        "Açık kaynak, kendi sunucunda kurulabilir: veri sende kalır.",
+      ),
+      l(
+        "Full analytics: goals, funnels and many reports.",
+        "Tam analitika: məqsədlər, funnel-lər və çoxlu hesabat.",
+        "Полноценная аналитика: цели, воронки и множество отчётов.",
+        "Tam analitik: hedefler, huniler ve çok sayıda rapor.",
+      ),
+    ],
+    cons: [
+      l(
+        "Self-hosting means running a server; Matomo Cloud is paid.",
+        "Öz serverində qurmaq server idarə etmək deməkdir; Matomo Cloud ödənişlidir.",
+        "Свой хостинг — это свой сервер; Matomo Cloud платный.",
+        "Kendi sunucunda barındırmak bir sunucu yönetmek demek; Matomo Cloud ücretli.",
+      ),
+      l(
+        "Uses cookies unless you turn them off, which may need a consent banner.",
+        "Söndürməsən cookie istifadə edir, bu da razılıq banneri tələb edə bilər.",
+        "Использует cookie, если их не отключить, а это может потребовать баннер согласия.",
+        "Kapatmazsan çerez kullanır, bu da onay banner'ı gerektirebilir.",
+      ),
+    ],
+  },
+  plausible: {
+    pros: [
+      l(
+        "No cookies and a tiny script.",
+        "Cookie yoxdur, skript çox kiçikdir.",
+        "Без cookie и с крошечным скриптом.",
+        "Çerez yok, betik çok küçük.",
+      ),
+      l(
+        "A simple one-page dashboard.",
+        "Sadə, bir səhifəlik panel.",
+        "Простой дашборд на одну страницу.",
+        "Basit, tek sayfalık bir panel.",
+      ),
+    ],
+    cons: [
+      l(
+        "The hosted service is paid; the free Community Edition is self-hosted.",
+        "Hostinqli xidmət ödənişlidir; pulsuz Community Edition-u özün qurursan.",
+        "Хостинг платный; бесплатную Community Edition разворачиваете сами.",
+        "Barındırılan hizmet ücretli; ücretsiz Community Edition'ı kendin kurarsın.",
+      ),
+      l(
+        "Fewer reports than Matomo.",
+        "Matomo-dan az hesabat.",
+        "Меньше отчётов, чем у Matomo.",
+        "Matomo'dan daha az rapor.",
+      ),
+    ],
+  },
+  umami: {
+    pros: [
+      l(
+        "Open source, simple and without cookies.",
+        "Açıq mənbəli, sadə və cookie-siz.",
+        "Открытый код, просто и без cookie.",
+        "Açık kaynak, basit ve çerezsiz.",
+      ),
+      l(
+        "Umami Cloud has a free plan, or you host it yourself.",
+        "Umami Cloud-un pulsuz planı var, ya da özün qura bilərsən.",
+        "У Umami Cloud есть бесплатный план, или разверните у себя.",
+        "Umami Cloud'un ücretsiz planı var ya da kendin barındırabilirsin.",
+      ),
+    ],
+    cons: [
+      l(
+        "Fewer reports than full analytics suites.",
+        "Tam analitika paketlərindən az hesabat.",
+        "Меньше отчётов, чем у полноценных систем аналитики.",
+        "Tam analitik paketlerinden daha az rapor.",
+      ),
+    ],
+  },
+  vercel: {
+    pros: [
+      l(
+        "Deploys on git push, with a preview URL for every pull request.",
+        "git push ilə deploy, hər pull request üçün önizləmə URL-i.",
+        "Деплой по git push и превью-URL для каждого pull request.",
+        "git push ile deploy, her pull request için önizleme URL'i.",
+      ),
+      l(
+        "Detects the framework and runs server code as functions.",
+        "Framework-u özü tanıyır və server kodunu funksiya kimi işlədir.",
+        "Сам определяет фреймворк и запускает серверный код как функции.",
+        "Framework'ü kendisi algılar ve sunucu kodunu fonksiyon olarak çalıştırır.",
+      ),
+    ],
+    cons: [
+      l(
+        "The free Hobby plan is for non-commercial use; usage beyond the plan costs extra.",
+        "Pulsuz Hobby planı qeyri-kommersiya istifadə üçündür; plandan artıq istifadə əlavə ödənişlidir.",
+        "Бесплатный план Hobby — для некоммерческого использования; сверх плана платно.",
+        "Ücretsiz Hobby planı ticari olmayan kullanım içindir; plan dışı kullanım ek ücretlidir.",
+      ),
+    ],
+  },
+  netlify: {
+    pros: [
+      l(
+        "Deploys from git with previews, plus forms and functions.",
+        "git-dən önizləmələrlə deploy, üstəlik formalar və funksiyalar.",
+        "Деплой из git с превью, плюс формы и функции.",
+        "git'ten önizlemeli deploy, ayrıca formlar ve fonksiyonlar.",
+      ),
+      l(
+        "Build settings and redirects live in netlify.toml.",
+        "Build ayarları və redirect-lər netlify.toml-dadır.",
+        "Настройки сборки и редиректы — в netlify.toml.",
+        "Build ayarları ve yönlendirmeler netlify.toml'da.",
+      ),
+    ],
+    cons: [
+      l(
+        "Usage beyond the free plan is paid.",
+        "Pulsuz plandan artıq istifadə ödənişlidir.",
+        "Использование сверх бесплатного плана платное.",
+        "Ücretsiz planın ötesindeki kullanım ücretli.",
+      ),
+    ],
+  },
+  cloudflare: {
+    pros: [
+      l(
+        "Served from Cloudflare's global network, with a generous free plan.",
+        "Cloudflare-in qlobal şəbəkəsindən verilir, pulsuz planı genişdir.",
+        "Раздаётся из глобальной сети Cloudflare, щедрый бесплатный план.",
+        "Cloudflare'in küresel ağından sunulur, ücretsiz planı cömert.",
+      ),
+      l(
+        "Workers can run server code close to users.",
+        "Workers server kodunu istifadəçilərə yaxın işlədə bilir.",
+        "Workers могут выполнять серверный код рядом с пользователями.",
+        "Workers sunucu kodunu kullanıcılara yakın çalıştırabilir.",
+      ),
+    ],
+    cons: [
+      l(
+        "Workers aren't full Node.js, so some packages don't run.",
+        "Workers tam Node.js deyil, bəzi paketlər işləmir.",
+        "Workers — не полноценный Node.js, некоторые пакеты не работают.",
+        "Workers tam Node.js değil, bazı paketler çalışmaz.",
+      ),
+    ],
+  },
+  docker: {
+    pros: [
+      l(
+        "Runs the same everywhere: your machine, a VPS or any container host.",
+        "Hər yerdə eyni işləyir: kompüterində, VPS-də və ya istənilən konteyner hostinqində.",
+        "Работает одинаково везде: на вашей машине, VPS или любом хостинге контейнеров.",
+        "Her yerde aynı çalışır: bilgisayarında, bir VPS'te veya herhangi bir konteyner sunucusunda.",
+      ),
+      l(
+        "A multi-stage build keeps the image small.",
+        "Çoxmərhələli build image-i kiçik saxlayır.",
+        "Многоэтапная сборка делает образ маленьким.",
+        "Çok aşamalı build imajı küçük tutar.",
+      ),
+    ],
+    cons: [
+      l(
+        "You run the server: HTTPS, scaling and updates are yours.",
+        "Server-i sən idarə edirsən: HTTPS, miqyaslama və yeniləmələr səndədir.",
+        "Сервер на вас: HTTPS, масштабирование и обновления.",
+        "Sunucuyu sen yönetirsin: HTTPS, ölçekleme ve güncellemeler sende.",
+      ),
+    ],
+  },
+  "agents-md": {
+    pros: [
+      l(
+        "One guide that Codex, Cursor, Copilot and other agents read.",
+        "Codex, Cursor, Copilot və digər agentlərin oxuduğu bir bələdçi.",
+        "Одно руководство, которое читают Codex, Cursor, Copilot и другие агенты.",
+        "Codex, Cursor, Copilot ve diğer ajanların okuduğu tek bir rehber.",
+      ),
+      l(
+        "Agents learn your commands and rules, so they guess less.",
+        "Agentlər əmrlərini və qaydalarını öyrənir, az təxmin edir.",
+        "Агенты узнают ваши команды и правила и меньше гадают.",
+        "Ajanlar komutlarını ve kurallarını öğrenir, daha az tahmin eder.",
+      ),
+    ],
+    cons: [
+      l(
+        "Has to be kept up to date as the project changes.",
+        "Layihə dəyişdikcə yenilənməlidir.",
+        "Нужно обновлять по мере изменения проекта.",
+        "Proje değiştikçe güncel tutulmalı.",
+      ),
+    ],
+  },
+  "claude-code": {
+    pros: [
+      l(
+        "CLAUDE.md, permissions and a format hook set up for this stack.",
+        "Bu stack üçün hazırlanmış CLAUDE.md, icazələr və format hook-u.",
+        "CLAUDE.md, разрешения и хук форматирования, настроенные под этот стек.",
+        "Bu stack için ayarlanmış CLAUDE.md, izinler ve biçimlendirme hook'u.",
+      ),
+      l(
+        "MCP servers for the stack's docs and tools.",
+        "Stack-in sənədləri və alətləri üçün MCP server-lər.",
+        "MCP-серверы для документации и инструментов стека.",
+        "Stack'in dokümanları ve araçları için MCP sunucuları.",
+      ),
+    ],
+    cons: [
+      l(
+        "For Claude Code only; other agents read AGENTS.md.",
+        "Yalnız Claude Code üçündür; digər agentlər AGENTS.md oxuyur.",
+        "Только для Claude Code; другие агенты читают AGENTS.md.",
+        "Yalnızca Claude Code için; diğer ajanlar AGENTS.md okur.",
+      ),
+    ],
+  },
+  cursor: {
+    pros: [
+      l(
+        "A project rule written for this stack.",
+        "Bu stack üçün yazılmış layihə qaydası.",
+        "Правило проекта, написанное под этот стек.",
+        "Bu stack için yazılmış bir proje kuralı.",
+      ),
+      l(
+        "MCP servers for the stack's docs and tools.",
+        "Stack-in sənədləri və alətləri üçün MCP server-lər.",
+        "MCP-серверы для документации и инструментов стека.",
+        "Stack'in dokümanları ve araçları için MCP sunucuları.",
+      ),
+    ],
+    cons: [
+      l(
+        "For Cursor only; other agents read AGENTS.md.",
+        "Yalnız Cursor üçündür; digər agentlər AGENTS.md oxuyur.",
+        "Только для Cursor; другие агенты читают AGENTS.md.",
+        "Yalnızca Cursor için; diğer ajanlar AGENTS.md okur.",
+      ),
+    ],
+  },
+  copilot: {
+    pros: [
+      l(
+        "Copilot instructions written for this stack.",
+        "Bu stack üçün yazılmış Copilot təlimatları.",
+        "Инструкции для Copilot, написанные под этот стек.",
+        "Bu stack için yazılmış Copilot talimatları.",
+      ),
+      l(
+        "MCP servers for VS Code.",
+        "VS Code üçün MCP server-lər.",
+        "MCP-серверы для VS Code.",
+        "VS Code için MCP sunucuları.",
+      ),
+    ],
+    cons: [
+      l(
+        "For GitHub Copilot only; other agents read AGENTS.md.",
+        "Yalnız GitHub Copilot üçündür; digər agentlər AGENTS.md oxuyur.",
+        "Только для GitHub Copilot; другие агенты читают AGENTS.md.",
+        "Yalnızca GitHub Copilot için; diğer ajanlar AGENTS.md okur.",
+      ),
+    ],
+  },
 };
 
-/** The module's pros and cons, or undefined when it has none yet. */
+/** The module's pros and cons (every module has them; see the test). */
 export function getTradeoffs(id: string): Tradeoffs | undefined {
   return tradeoffs[id];
 }
