@@ -10,7 +10,7 @@ interface HowItWorksProps {
 }
 
 /**
- * Three ways to the same project, in plain words: the interactive CLI, the site's picks as one
+ * Three ways to the same project, in plain words (on phones, just the titles and commands): the interactive CLI, the site's picks as one
  * command, or straight from the site (ZIP, GitHub, StackBlitz) without a terminal.
  */
 export function HowItWorks({ command, onStart }: HowItWorksProps) {
@@ -20,8 +20,10 @@ export function HowItWorks({ command, onStart }: HowItWorksProps) {
       <h2 id="ways-heading" className="mt-0 mb-1 text-sm font-semibold">
         {t("ways.title")}
       </h2>
-      <p className="mt-0 mb-3 text-sm text-muted">{t("ways.intro")}</p>
-      <ol className="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
+      <p className="mt-0 mb-3 text-sm text-muted max-md:hidden">
+        {t("ways.intro")}
+      </p>
+      <ol className="m-0 grid list-none gap-2 p-0 md:grid-cols-3 md:gap-3">
         <Way
           step={1}
           icon={<UiIcon name="terminal" />}
@@ -98,7 +100,7 @@ function Way({
   children: ReactNode;
 }) {
   return (
-    <li className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-panel p-4 shadow-sm">
+    <li className="flex min-w-0 flex-col gap-2.5 rounded-2xl border border-line bg-panel p-3 shadow-sm md:gap-3 md:p-4">
       <div className="flex items-center gap-2">
         <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
           {icon}
@@ -113,7 +115,8 @@ function Way({
           </span>
         )}
       </div>
-      <p className="m-0 flex-1 text-sm text-muted">{body}</p>
+      {/* On phones the title and the command say enough; the page is long there. */}
+      <p className="m-0 flex-1 text-sm text-muted max-md:hidden">{body}</p>
       {children}
     </li>
   );
