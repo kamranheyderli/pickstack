@@ -221,5 +221,6 @@
   "compare.sameFiles": "{count} files are the same in both",
   "compare.use": "Switch to the other stack",
   "info.pros": "Why pick it",
-  "info.cons": "What it costs"
+  "info.cons": "What it costs",
+  "download.short": "ZIP"
 }

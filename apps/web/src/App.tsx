@@ -85,6 +85,14 @@ function canWarmUp(): boolean {
     !connection?.saveData
   );
 }
+/**
+ * The preview's secondary actions: icons with a tooltip (the name stays for screen readers),
+ * so they and the two main ones (Live, Download) fit one row and the sticky panel fits the
+ * screen.
+ */
+const secondaryAction =
+  "inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-2.5 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-50";
+const secondaryLabel = "sr-only";
 const themeIcon = { system: "monitor", light: "sun", dark: "moon" } as const;
 
 export default function App() {
@@ -810,14 +818,14 @@ export default function App() {
                   {projectName}/
                 </span>
                 {files && (
-                  <span className="rounded-md bg-panel-2 px-2 py-0.5 text-xs text-muted">
+                  <span className="rounded-md bg-panel-2 px-2 py-0.5 text-xs text-muted lg:max-xl:hidden">
                     {t("preview.files", { count: files.size })}
                   </span>
                 )}
                 {jsSize !== undefined && (
                   <span
                     title={t("size.hint")}
-                    className="cursor-help rounded-md bg-panel-2 px-2 py-0.5 text-xs whitespace-nowrap text-muted"
+                    className="cursor-help rounded-md bg-panel-2 px-2 py-0.5 text-xs whitespace-nowrap text-muted lg:max-xl:hidden"
                   >
                     {t("size.badge", { size: formatSize(jsSize, locale) })}
                     <span className="sr-only">. {t("size.hint")}</span>
@@ -854,18 +862,20 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setCompareOpen(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  title={t("compare.button")}
+                  className={secondaryAction}
                 >
                   <UiIcon name="columns" />
-                  <span className="max-sm:sr-only">{t("compare.button")}</span>
+                  <span className={secondaryLabel}>{t("compare.button")}</span>
                 </button>
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  title={linkCopied ? t("share.copied") : t("share.button")}
+                  className={secondaryAction}
                 >
                   <UiIcon name={linkCopied ? "check" : "link"} />
-                  <span aria-live="polite" className="max-sm:sr-only">
+                  <span aria-live="polite" className={secondaryLabel}>
                     {linkCopied ? t("share.copied") : t("share.button")}
                   </span>
                 </button>
@@ -874,8 +884,8 @@ export default function App() {
                   disabled={!files || busy}
                   title={
                     files && !files.has("package.json")
-                      ? t("stackblitz.webOnly")
-                      : undefined
+                      ? `${t("stackblitz.button")}. ${t("stackblitz.webOnly")}`
+                      : t("stackblitz.button")
                   }
                   onClick={() => {
                     if (!files) return;
@@ -886,10 +896,10 @@ export default function App() {
                     );
                     tookStack("run-in-browser");
                   }}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-50"
+                  className={secondaryAction}
                 >
                   <UiIcon name="play" />
-                  <span className="hidden sm:inline">
+                  <span className={secondaryLabel}>
                     {t("stackblitz.button")}
                   </span>
                 </button>
@@ -897,19 +907,28 @@ export default function App() {
                   type="button"
                   disabled={!files || busy}
                   onClick={() => setGithubOpen(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-50"
+                  title={t("github.button")}
+                  className={secondaryAction}
                 >
                   <GitHubMark />
-                  <span className="hidden sm:inline">{t("github.button")}</span>
+                  <span className={secondaryLabel}>{t("github.button")}</span>
                 </button>
                 <button
                   type="button"
                   disabled={!files || busy}
                   onClick={onDownload}
+                  aria-label={t("download.button")}
+                  title={t("download.button")}
                   className="relative inline-flex cursor-pointer items-center gap-2 rounded-lg bg-ink px-3.5 py-2 text-sm font-semibold text-bg shadow-sm transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-50"
                 >
                   <UiIcon name="download" />
-                  {t("download.button")}
+                  {/* Short where the preview column is narrow, so its actions keep one row. */}
+                  <span className="lg:max-xl:hidden">
+                    {t("download.button")}
+                  </span>
+                  <span className="hidden lg:max-xl:inline">
+                    {t("download.short")}
+                  </span>
                   {celebrations > 0 && <Burst key={celebrations} />}
                 </button>
               </span>

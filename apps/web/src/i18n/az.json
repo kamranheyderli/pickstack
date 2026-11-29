@@ -221,5 +221,6 @@
   "compare.sameFiles": "{count} fayl hər ikisində eynidir",
   "compare.use": "Digər stack-ə keç",
   "info.pros": "Niyə seçməli",
-  "info.cons": "Nəyə başa gəlir"
+  "info.cons": "Nəyə başa gəlir",
+  "download.short": "ZIP"
 }

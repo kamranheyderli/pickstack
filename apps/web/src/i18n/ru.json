@@ -221,5 +221,6 @@
   "compare.sameFiles": "Одинаковых файлов: {count}",
   "compare.use": "Перейти на другой стек",
   "info.pros": "Почему выбрать",
-  "info.cons": "Чем придётся платить"
+  "info.cons": "Чем придётся платить",
+  "download.short": "ZIP"
 }
