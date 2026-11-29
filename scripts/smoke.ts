@@ -9,6 +9,7 @@
  *   pnpm smoke --keep          keep generated projects for inspection
  */
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -54,6 +55,16 @@ const comboId = (c: Combo) =>
     ...(c.modules.length ? c.modules : ["minimal"]),
   ].join("-");
 
+/**
+ * The combo's folder: its id, or for a long one (pairwise combos can hold 30+ modules) the
+ * start of it and a short hash, since a file name is at most 255 bytes.
+ */
+function comboDir(id: string): string {
+  if (id.length <= 120) return id;
+  const hash = createHash("sha256").update(id).digest("hex").slice(0, 10);
+  return `${id.slice(0, 100)}-${hash}`;
+}
+
 function run(
   cmd: string,
   cmdArgs: string[],
@@ -74,7 +85,7 @@ function run(
 async function smoke(combo: Combo): Promise<Outcome> {
   const id = comboId(combo);
   const started = Date.now();
-  const dir = join(root, id);
+  const dir = join(root, comboDir(id));
   const result = await generate({
     name: "smoke-app",
     packageManager: "pnpm",
