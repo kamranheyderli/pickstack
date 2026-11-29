@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./generate": "./src/engine/generate.ts",
+    "./tradeoffs": "./src/tradeoffs.ts",
     "./zip": "./src/output/zip.ts"
   },
   "sideEffects": false,

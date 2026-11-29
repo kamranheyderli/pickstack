@@ -1,4 +1,4 @@
-import { getModule, type Selection } from "@stackforge/core";
+import { getModule, type Selection, type Tradeoffs } from "@stackforge/core";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useT } from "../i18n";
 import { formatSize, moduleSize } from "../lib/bundleSize";
@@ -40,6 +40,17 @@ export function ModuleInfoDialog({
     else if (!id && dialog.open) dialog.close();
   }, [id]);
 
+  // Loaded with the first dialog: every module's points in four languages.
+  const [allTradeoffs, setAllTradeoffs] = useState<Readonly<
+    Record<string, Tradeoffs>
+  > | null>(null);
+  useEffect(() => {
+    if (!id || allTradeoffs) return;
+    void import("@stackforge/core/tradeoffs").then((m) =>
+      setAllTradeoffs(m.tradeoffs),
+    );
+  }, [id, allTradeoffs]);
+
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
@@ -52,6 +63,7 @@ export function ModuleInfoDialog({
   }, [id, selection]);
 
   const mod = id ? getModule(id) : undefined;
+  const tradeoffs = id ? allTradeoffs?.[id] : undefined;
   const icon = id ? moduleIcons[id] : undefined;
   const loaded = result && result.id === id ? result.value : null;
   const size = id ? moduleSize(selection.framework, id) : undefined;
@@ -85,6 +97,46 @@ export function ModuleInfoDialog({
             </button>
           </div>
           <p className="m-0 text-sm text-muted">{mod.description[locale]}</p>
+
+          {tradeoffs && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(
+                [
+                  [
+                    "pros",
+                    "info.pros",
+                    "check",
+                    "text-emerald-600 dark:text-emerald-400",
+                  ],
+                  [
+                    "cons",
+                    "info.cons",
+                    "close",
+                    "text-amber-600 dark:text-amber-400",
+                  ],
+                ] as const
+              ).map(([side, title, icon, tone]) => (
+                <section key={side} className="flex flex-col gap-1.5">
+                  <h3 className="m-0 text-xs font-medium tracking-wider text-muted uppercase">
+                    {t(title)}
+                  </h3>
+                  <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
+                    {tradeoffs[side].map((point) => (
+                      <li key={point.en} className="flex gap-1.5">
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 shrink-0 ${tone}`}
+                        >
+                          <UiIcon name={icon} size={14} />
+                        </span>
+                        {point[locale]}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
 
           {!loaded && (
             <p role="status" className="m-0 text-sm text-muted">

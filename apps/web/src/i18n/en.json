@@ -219,5 +219,7 @@
   "compare.onlyB": "Only in the other ({count})",
   "compare.changed": "In both, but different ({count})",
   "compare.sameFiles": "{count} files are the same in both",
-  "compare.use": "Switch to the other stack"
+  "compare.use": "Switch to the other stack",
+  "info.pros": "Why pick it",
+  "info.cons": "What it costs"
 }

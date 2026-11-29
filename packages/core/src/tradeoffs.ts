@@ -1,0 +1,487 @@
+import type { LocalizedText } from "./types";
+
+/** Why pick a module and what it costs: short, factual points. */
+export interface Tradeoffs {
+  pros: LocalizedText[];
+  cons: LocalizedText[];
+}
+
+const l = (en: string, az: string, ru: string, tr: string): LocalizedText => ({
+  az,
+  en,
+  ru,
+  tr,
+});
+
+const copiedComponents = (primitives: string): Tradeoffs => ({
+  pros: [
+    l(
+      "The component code lives in your project, so you can change anything.",
+      "Komponentlərin kodu layihənin içindədir, istədiyini dəyişə bilərsən.",
+      "Код компонентов лежит в проекте: можно изменить что угодно.",
+      "Bileşen kodu projenin içinde, istediğin her şeyi değiştirebilirsin.",
+    ),
+    l(
+      `Accessible primitives (${primitives}) styled with Tailwind.`,
+      `Əlçatan əsas komponentlər (${primitives}), Tailwind ilə stillənib.`,
+      `Доступные примитивы (${primitives}) со стилями на Tailwind.`,
+      `Erişilebilir temel bileşenler (${primitives}), Tailwind ile stillenmiş.`,
+    ),
+  ],
+  cons: [
+    l(
+      "Updates aren't an npm upgrade: you bring in upstream changes yourself.",
+      "Yeniləmə npm upgrade deyil: yeni dəyişiklikləri özün köçürürsən.",
+      "Обновление — не npm upgrade: изменения из апстрима переносите сами.",
+      "Güncelleme npm upgrade değil: yeni değişiklikleri kendin taşırsın.",
+    ),
+    l(
+      "Needs Tailwind CSS.",
+      "Tailwind CSS tələb edir.",
+      "Требует Tailwind CSS.",
+      "Tailwind CSS gerektirir.",
+    ),
+  ],
+});
+
+const material = l(
+  "Looks like Material Design unless you restyle it.",
+  "Yenidən stilləməsən, Material Design kimi görünür.",
+  "Выглядит как Material Design, пока не переделаете стили.",
+  "Yeniden stillemezsen Material Design gibi görünür.",
+);
+
+/** Every module's entry, by module id. */
+export const tradeoffs: Readonly<Record<string, Tradeoffs>> = {
+  tailwind: {
+    pros: [
+      l(
+        "Style right in the markup: no class names to invent, no CSS files to keep in sync.",
+        "Stil birbaşa markup-da: class adı uydurmaq və CSS faylını sinxron saxlamaq lazım deyil.",
+        "Стили прямо в разметке: не нужно придумывать имена классов и синхронизировать CSS-файлы.",
+        "Stil doğrudan markup'ta: sınıf adı uydurmak ve CSS dosyasını senkron tutmak gerekmez.",
+      ),
+      l(
+        "Only the classes you use end up in the CSS; v4 needs almost no config.",
+        "CSS-ə yalnız istifadə etdiyin class-lar düşür; v4 demək olar ki, config tələb etmir.",
+        "В CSS попадают только используемые классы; v4 почти не требует настройки.",
+        "CSS'e yalnızca kullandığın sınıflar girer; v4 neredeyse hiç ayar istemez.",
+      ),
+    ],
+    cons: [
+      l(
+        "Long class lists in the markup, and utility names to learn.",
+        "Markup-da uzun class siyahıları və öyrənilməli utility adları.",
+        "Длинные списки классов в разметке и названия утилит, которые нужно выучить.",
+        "Markup'ta uzun sınıf listeleri ve öğrenilmesi gereken utility adları.",
+      ),
+    ],
+  },
+  sass: {
+    pros: [
+      l(
+        "Variables, nesting and mixins on top of CSS; any CSS file is valid SCSS.",
+        "CSS üzərində dəyişənlər, iç-içə yazılış və mixin-lər; istənilən CSS faylı düzgün SCSS-dir.",
+        "Переменные, вложенность и миксины поверх CSS; любой CSS-файл — валидный SCSS.",
+        "CSS üzerine değişkenler, iç içe yazım ve mixin'ler; her CSS dosyası geçerli bir SCSS'tir.",
+      ),
+      l(
+        "Compiles to plain CSS: no JavaScript in the browser.",
+        "Adi CSS-ə çevrilir: brauzerdə JavaScript yoxdur.",
+        "Компилируется в обычный CSS: никакого JavaScript в браузере.",
+        "Düz CSS'e derlenir: tarayıcıda JavaScript yok.",
+      ),
+    ],
+    cons: [
+      l(
+        "Modern CSS now has nesting and variables, so it adds less than it used to.",
+        "Müasir CSS-də artıq iç-içə yazılış və dəyişənlər var, ona görə əvvəlki qədər fayda vermir.",
+        "В современном CSS уже есть вложенность и переменные, так что пользы меньше, чем раньше.",
+        "Modern CSS'te artık iç içe yazım ve değişkenler var, bu yüzden eskisi kadar fayda sağlamaz.",
+      ),
+      l(
+        "Naming and structure are up to you.",
+        "Adlandırma və struktur sənin öhdəndədir.",
+        "Именование и структура — на вас.",
+        "Adlandırma ve yapı sana kalmış.",
+      ),
+    ],
+  },
+  shadcn: copiedComponents("Radix"),
+  "shadcn-vue": copiedComponents("Reka UI"),
+  "shadcn-svelte": copiedComponents("Bits UI"),
+  mui: {
+    pros: [
+      l(
+        "A large, mature component set with thorough docs.",
+        "Böyük, yetkin komponent dəsti və ətraflı sənədlər.",
+        "Большой зрелый набор компонентов с подробной документацией.",
+        "Geniş, olgun bir bileşen seti ve ayrıntılı dokümantasyon.",
+      ),
+      l(
+        "Material Design out of the box, with a theme to change it.",
+        "Hazır Material Design və onu dəyişmək üçün tema.",
+        "Material Design из коробки и тема для его изменения.",
+        "Hazır Material Design ve onu değiştirmek için tema.",
+      ),
+    ],
+    cons: [
+      material,
+      l(
+        "More JavaScript than headless or copied-in components.",
+        "Headless və ya layihəyə köçürülən komponentlərdən daha çox JavaScript.",
+        "Больше JavaScript, чем у headless или скопированных компонентов.",
+        "Headless veya projeye kopyalanan bileşenlerden daha fazla JavaScript.",
+      ),
+    ],
+  },
+  "chakra-ui": {
+    pros: [
+      l(
+        "Accessible components you style with props, quick to put together.",
+        "Props ilə stillənən əlçatan komponentlər, tez yığılır.",
+        "Доступные компоненты, стилизуемые пропсами, быстро собираются.",
+        "Props ile stillenen erişilebilir bileşenler, hızla bir araya gelir.",
+      ),
+      l(
+        "Design tokens and dark mode built in.",
+        "Design token-lər və qaranlıq rejim daxildir.",
+        "Дизайн-токены и тёмная тема встроены.",
+        "Tasarım token'ları ve karanlık mod dahili.",
+      ),
+    ],
+    cons: [
+      l(
+        "Styles are computed at runtime (CSS-in-JS), which costs JavaScript.",
+        "Stillər işləmə vaxtı hesablanır (CSS-in-JS), bu da JavaScript hesabınadır.",
+        "Стили вычисляются во время работы (CSS-in-JS), это стоит JavaScript.",
+        "Stiller çalışma anında hesaplanır (CSS-in-JS), bu da JavaScript'e mal olur.",
+      ),
+      l(
+        "v3 changed many APIs, so older examples often don't apply.",
+        "v3 bir çox API-ni dəyişib, köhnə nümunələr çox vaxt uyğun gəlmir.",
+        "v3 изменила многие API, старые примеры часто не подходят.",
+        "v3 birçok API'yi değiştirdi, eski örnekler çoğu zaman uymaz.",
+      ),
+    ],
+  },
+  mantine: {
+    pros: [
+      l(
+        "100+ components and many hooks, with packages for dates, forms and notifications.",
+        "100+ komponent və çoxlu hook; tarix, forma və bildirişlər üçün paketlər.",
+        "100+ компонентов и множество хуков, пакеты для дат, форм и уведомлений.",
+        "100+ bileşen ve çok sayıda hook; tarih, form ve bildirimler için paketler.",
+      ),
+      l(
+        "Styled with plain CSS (CSS modules), no CSS-in-JS runtime.",
+        "Adi CSS ilə stillənir (CSS modules), CSS-in-JS runtime yoxdur.",
+        "Стили на обычном CSS (CSS-модули), без рантайма CSS-in-JS.",
+        "Düz CSS ile stillenir (CSS modules), CSS-in-JS çalışma zamanı yok.",
+      ),
+    ],
+    cons: [
+      l(
+        "Its own styling system; mixing it with Tailwind takes care.",
+        "Öz stil sistemi var; Tailwind ilə qarışdırmaq diqqət tələb edir.",
+        "Своя система стилей; совмещать с Tailwind нужно аккуратно.",
+        "Kendi stil sistemi var; Tailwind ile karıştırmak dikkat ister.",
+      ),
+    ],
+  },
+  primevue: {
+    pros: [
+      l(
+        "90+ components, including a full-featured DataTable.",
+        "90+ komponent, o cümlədən imkanları geniş DataTable.",
+        "90+ компонентов, включая мощный DataTable.",
+        "Gelişmiş bir DataTable dahil 90+ bileşen.",
+      ),
+      l(
+        "Themes built from design tokens, or an unstyled mode for your own CSS.",
+        "Design token-lərdən qurulan temalar və ya öz CSS-in üçün stilsiz rejim.",
+        "Темы на дизайн-токенах или режим без стилей для своего CSS.",
+        "Tasarım token'larıyla temalar ya da kendi CSS'in için stilsiz mod.",
+      ),
+    ],
+    cons: [
+      l(
+        "A large API; deep restyling of the themed mode takes learning.",
+        "Böyük API; temalı rejimi dərindən yenidən stilləmək öyrənmə tələb edir.",
+        "Большой API; глубокая переделка темы требует времени на изучение.",
+        "Geniş bir API; temalı modu derinlemesine yeniden stillemek öğrenme ister.",
+      ),
+    ],
+  },
+  vuetify: {
+    pros: [
+      l(
+        "A complete Material Design framework: layout, grid and many components.",
+        "Tam Material Design framework-u: layout, grid və çoxlu komponent.",
+        "Полный фреймворк Material Design: раскладка, сетка и множество компонентов.",
+        "Eksiksiz bir Material Design framework'ü: layout, grid ve birçok bileşen.",
+      ),
+      l(
+        "Mature, with a large community.",
+        "Yetkindir, böyük icması var.",
+        "Зрелый, с большим сообществом.",
+        "Olgun ve geniş bir topluluğu var.",
+      ),
+    ],
+    cons: [
+      material,
+      l(
+        "Heavier than headless component libraries.",
+        "Headless komponent kitabxanalarından ağırdır.",
+        "Тяжелее headless-библиотек компонентов.",
+        "Headless bileşen kütüphanelerinden daha ağır.",
+      ),
+    ],
+  },
+  "angular-material": {
+    pros: [
+      l(
+        "Made by the Angular team and released with Angular.",
+        "Angular komandası hazırlayır və Angular ilə birlikdə buraxılır.",
+        "Делается командой Angular и выходит вместе с Angular.",
+        "Angular ekibi geliştirir ve Angular ile birlikte yayımlanır.",
+      ),
+      l(
+        "Strong accessibility (the CDK) and Material 3 theming.",
+        "Güclü əlçatanlıq (CDK) və Material 3 temaları.",
+        "Сильная доступность (CDK) и темы Material 3.",
+        "Güçlü erişilebilirlik (CDK) ve Material 3 temaları.",
+      ),
+    ],
+    cons: [
+      l(
+        "Fewer components than the biggest kits.",
+        "Ən böyük kitlərdən daha az komponent.",
+        "Меньше компонентов, чем в крупнейших наборах.",
+        "En büyük kitlerden daha az bileşen.",
+      ),
+      material,
+    ],
+  },
+  "redux-toolkit": {
+    pros: [
+      l(
+        "One predictable store, with Redux DevTools to step through every change.",
+        "Bir proqnozlaşdırıla bilən store və hər dəyişikliyi addım-addım izləmək üçün Redux DevTools.",
+        "Один предсказуемый стор и Redux DevTools, чтобы пройти по каждому изменению.",
+        "Tek ve öngörülebilir bir store, her değişikliği adım adım izlemek için Redux DevTools.",
+      ),
+      l(
+        "RTK Query for data fetching comes with it.",
+        "Data almaq üçün RTK Query daxildir.",
+        "RTK Query для загрузки данных идёт в комплекте.",
+        "Veri çekmek için RTK Query dahil.",
+      ),
+    ],
+    cons: [
+      l(
+        "More setup than Zustand: slices, actions and a Provider.",
+        "Zustand-dan çox quraşdırma: slice-lar, action-lar və Provider.",
+        "Больше настройки, чем у Zustand: слайсы, экшены и Provider.",
+        "Zustand'dan daha fazla kurulum: slice'lar, action'lar ve Provider.",
+      ),
+    ],
+  },
+  zustand: {
+    pros: [
+      l(
+        "Tiny and simple: a hook, no Provider.",
+        "Kiçik və sadə: bir hook, Provider yoxdur.",
+        "Крошечный и простой: хук без Provider.",
+        "Küçük ve basit: bir hook, Provider yok.",
+      ),
+      l(
+        "The store works outside components too.",
+        "Store komponentlərdən kənarda da işləyir.",
+        "Стор работает и вне компонентов.",
+        "Store bileşenlerin dışında da çalışır.",
+      ),
+    ],
+    cons: [
+      l(
+        "Few conventions: a big store needs a structure you choose.",
+        "Az qayda var: böyük store üçün strukturu özün seçirsən.",
+        "Мало соглашений: для большого стора структуру выбираете сами.",
+        "Az kural var: büyük bir store için yapıyı sen seçersin.",
+      ),
+    ],
+  },
+  pinia: {
+    pros: [
+      l(
+        "The official Vue store, shown in Vue DevTools.",
+        "Rəsmi Vue store-u, Vue DevTools-da görünür.",
+        "Официальный стор Vue, виден в Vue DevTools.",
+        "Resmî Vue store'u, Vue DevTools'ta görünür.",
+      ),
+      l(
+        "Fully typed, and works with SSR and Nuxt.",
+        "Tam tiplənib, SSR və Nuxt ilə işləyir.",
+        "Полностью типизирован, работает с SSR и Nuxt.",
+        "Tamamen tipli, SSR ve Nuxt ile çalışır.",
+      ),
+    ],
+    cons: [
+      l(
+        "An extra layer for small apps, where composables are enough.",
+        "Kiçik tətbiqlər üçün əlavə qatdır, orada composable-lar kifayətdir.",
+        "Лишний слой для маленьких приложений, где хватает composables.",
+        "Küçük uygulamalar için fazladan bir katman; orada composable'lar yeterli.",
+      ),
+    ],
+  },
+  builtin: {
+    pros: [
+      l(
+        "No package: the framework's own runes or signals.",
+        "Paket yoxdur: framework-un öz rune-ları və ya signal-ları.",
+        "Без пакета: собственные руны или сигналы фреймворка.",
+        "Paket yok: framework'ün kendi rune'ları veya signal'leri.",
+      ),
+      l(
+        "Nothing new to learn.",
+        "Yeni bir şey öyrənmək lazım deyil.",
+        "Ничего нового учить не нужно.",
+        "Öğrenecek yeni bir şey yok.",
+      ),
+    ],
+    cons: [
+      l(
+        "No store devtools or conventions; the structure is yours.",
+        "Store üçün devtools və qaydalar yoxdur; struktur səndədir.",
+        "Нет devtools для стора и соглашений; структура на вас.",
+        "Store için devtools ve kurallar yok; yapı sende.",
+      ),
+    ],
+  },
+  "react-router": {
+    pros: [
+      l(
+        "The most used React router: big community, many examples.",
+        "Ən çox istifadə olunan React router-i: böyük icma, çoxlu nümunə.",
+        "Самый популярный роутер для React: большое сообщество, много примеров.",
+        "En çok kullanılan React router'ı: büyük topluluk, bol örnek.",
+      ),
+      l(
+        "Nested routes and layouts.",
+        "İç-içə route-lar və layout-lar.",
+        "Вложенные маршруты и лэйауты.",
+        "İç içe route'lar ve layout'lar.",
+      ),
+    ],
+    cons: [
+      l(
+        "Params and links are less type-safe than in TanStack Router.",
+        "Parametrlər və linklər TanStack Router-dəkindən az tip-təhlükəsizdir.",
+        "Параметры и ссылки менее типобезопасны, чем в TanStack Router.",
+        "Parametreler ve linkler TanStack Router'dakinden daha az tip güvenli.",
+      ),
+    ],
+  },
+  "vue-router": {
+    pros: [
+      l(
+        "The official router, shown in Vue DevTools.",
+        "Rəsmi router, Vue DevTools-da görünür.",
+        "Официальный роутер, виден в Vue DevTools.",
+        "Resmî router, Vue DevTools'ta görünür.",
+      ),
+      l(
+        "Lazy-loaded routes and navigation guards.",
+        "Lazy yüklənən route-lar və naviqasiya guard-ları.",
+        "Ленивая загрузка маршрутов и навигационные guards.",
+        "Lazy yüklenen route'lar ve navigasyon guard'ları.",
+      ),
+    ],
+    cons: [
+      l(
+        "Routes are listed by hand; file-based routing needs a plugin.",
+        "Route-lar əllə yazılır; fayl əsaslı routing üçün plugin lazımdır.",
+        "Маршруты задаются вручную; для маршрутизации по файлам нужен плагин.",
+        "Route'lar elle yazılır; dosya tabanlı routing için eklenti gerekir.",
+      ),
+    ],
+  },
+  "solid-router": {
+    pros: [
+      l(
+        "The official SolidJS router, with nested routes.",
+        "Rəsmi SolidJS router-i, iç-içə route-larla.",
+        "Официальный роутер SolidJS с вложенными маршрутами.",
+        "İç içe route'larıyla resmî SolidJS router'ı.",
+      ),
+      l(
+        "Loads a route's data before it renders.",
+        "Route-un datasını render-dən əvvəl yükləyir.",
+        "Загружает данные маршрута до рендера.",
+        "Route'un verisini render'dan önce yükler.",
+      ),
+    ],
+    cons: [
+      l(
+        "Fewer examples and answers online than React's routers.",
+        "İnternetdə React router-lərindən az nümunə və cavab var.",
+        "Меньше примеров и ответов в сети, чем у роутеров React.",
+        "İnternette React router'larından daha az örnek ve cevap var.",
+      ),
+    ],
+  },
+  "tanstack-router": {
+    pros: [
+      l(
+        "Fully type-safe routes, params and search params.",
+        "Tam tip-təhlükəsiz route-lar, parametrlər və search parametrləri.",
+        "Полностью типобезопасные маршруты, параметры и search-параметры.",
+        "Tamamen tip güvenli route'lar, parametreler ve arama parametreleri.",
+      ),
+      l(
+        "File-based routes with code splitting, and data loading built in.",
+        "Code splitting ilə fayl əsaslı route-lar və daxili data yükləmə.",
+        "Маршруты по файлам с разделением кода и встроенной загрузкой данных.",
+        "Kod bölmeli dosya tabanlı route'lar ve dahili veri yükleme.",
+      ),
+    ],
+    cons: [
+      l(
+        "Needs its Vite plugin, and has more concepts to learn.",
+        "Öz Vite plugin-i lazımdır və öyrəniləcək anlayışlar çoxdur.",
+        "Нужен его Vite-плагин и больше понятий для изучения.",
+        "Kendi Vite eklentisi gerekir ve öğrenilecek kavram çok.",
+      ),
+    ],
+  },
+  "preact-iso": {
+    pros: [
+      l(
+        "Tiny, from the Preact team; plain <a> links just work.",
+        "Kiçikdir, Preact komandasındandır; adi <a> linkləri olduğu kimi işləyir.",
+        "Крошечный, от команды Preact; обычные ссылки <a> просто работают.",
+        "Küçük, Preact ekibinden; düz <a> linkleri olduğu gibi çalışır.",
+      ),
+      l(
+        "Lazy routes and prerendering.",
+        "Lazy route-lar və prerender.",
+        "Ленивые маршруты и пререндеринг.",
+        "Lazy route'lar ve önceden render.",
+      ),
+    ],
+    cons: [
+      l(
+        "Minimal: no data loaders or typed routes.",
+        "Minimaldır: data loader-lər və tipli route-lar yoxdur.",
+        "Минимализм: нет загрузчиков данных и типизированных маршрутов.",
+        "Minimal: veri yükleyicileri ve tipli route'lar yok.",
+      ),
+    ],
+  },
+};
+
+/** The module's pros and cons, or undefined when it has none yet. */
+export function getTradeoffs(id: string): Tradeoffs | undefined {
+  return tradeoffs[id];
+}

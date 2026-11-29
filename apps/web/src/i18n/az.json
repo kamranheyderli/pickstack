@@ -219,5 +219,7 @@
   "compare.onlyB": "Yalnız digərində ({count})",
   "compare.changed": "Hər ikisində var, amma fərqlidir ({count})",
   "compare.sameFiles": "{count} fayl hər ikisində eynidir",
-  "compare.use": "Digər stack-ə keç"
+  "compare.use": "Digər stack-ə keç",
+  "info.pros": "Niyə seçməli",
+  "info.cons": "Nəyə başa gəlir"
 }

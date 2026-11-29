@@ -219,5 +219,7 @@
   "compare.onlyB": "Только в другом ({count})",
   "compare.changed": "Есть в обоих, но отличаются ({count})",
   "compare.sameFiles": "Одинаковых файлов: {count}",
-  "compare.use": "Перейти на другой стек"
+  "compare.use": "Перейти на другой стек",
+  "info.pros": "Почему выбрать",
+  "info.cons": "Чем придётся платить"
 }
