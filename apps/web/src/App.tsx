@@ -14,6 +14,7 @@ import { CommandBar } from "./components/CommandBar";
 import { Burst } from "./components/Burst";
 import { Logo } from "./components/Logo";
 import { CommandPalette } from "./components/CommandPalette";
+import { CompareDialog } from "./components/CompareDialog";
 import { FileTree } from "./components/FileTree";
 import { FrameworkPicker } from "./components/FrameworkPicker";
 import { GitHubDialog, type GitHubStep } from "./components/GitHubDialog";
@@ -108,6 +109,7 @@ export default function App() {
   const [wizardOpen, setWizardOpen] = useState(false);
   // The project running in the page instead of the code view.
   const [live, setLive] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(false);
   const [liveStarted, setLiveStarted] = useState(false);
   // Bumped after each download; a new key replays the confetti.
   const [celebrations, setCelebrations] = useState(0);
@@ -511,6 +513,17 @@ export default function App() {
         }}
       />
       <RunGuideDialog guide={guide} onClose={() => setGuide(null)} />
+      <CompareDialog
+        open={compareOpen}
+        selection={selection}
+        recent={recent}
+        base={defaultSelection}
+        onUse={(next) => {
+          setCompareOpen(false);
+          onBaseChange(next);
+        }}
+        onClose={() => setCompareOpen(false)}
+      />
       <Sky />
       <CommandPalette
         open={paletteOpen}
@@ -838,6 +851,14 @@ export default function App() {
                     {t("live.button")}
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => setCompareOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-semibold text-ink/85 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <UiIcon name="columns" />
+                  <span className="max-sm:sr-only">{t("compare.button")}</span>
+                </button>
                 <button
                   type="button"
                   onClick={copyLink}
