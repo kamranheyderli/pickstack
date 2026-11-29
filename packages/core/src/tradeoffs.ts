@@ -479,6 +479,426 @@ export const tradeoffs: Readonly<Record<string, Tradeoffs>> = {
       ),
     ],
   },
+  axios: {
+    pros: [
+      l(
+        "Interceptors, a base URL, timeouts and JSON handling in one place.",
+        "Interceptor-lar, base URL, timeout-lar və JSON emalı bir yerdə.",
+        "Интерсепторы, базовый URL, таймауты и работа с JSON в одном месте.",
+        "Interceptor'lar, base URL, zaman aşımları ve JSON işleme tek yerde.",
+      ),
+      l(
+        "The same API in the browser and in Node.",
+        "Brauzerdə və Node-da eyni API.",
+        "Одинаковый API в браузере и в Node.",
+        "Tarayıcıda ve Node'da aynı API.",
+      ),
+    ],
+    cons: [
+      l(
+        "A package for what the built-in fetch now mostly covers.",
+        "Daxili fetch-in artıq çox hissəsini əhatə etdiyi iş üçün əlavə paket.",
+        "Лишний пакет для того, что теперь в основном умеет встроенный fetch.",
+        "Yerleşik fetch'in artık çoğunu karşıladığı iş için ek bir paket.",
+      ),
+    ],
+  },
+  "tanstack-query": {
+    pros: [
+      l(
+        "Caching, background refetching, retries, loading and error states handled for you.",
+        "Keş, arxa planda yeniləmə, təkrar cəhdlər, yüklənmə və xəta halları sənin yerinə idarə olunur.",
+        "Кэш, фоновое обновление, повторы, состояния загрузки и ошибок — всё сделано за вас.",
+        "Önbellek, arka planda yenileme, tekrar denemeler, yükleme ve hata durumları senin yerine yönetilir.",
+      ),
+      l(
+        "Devtools that show every query and its state.",
+        "Hər sorğunu və onun halını göstərən devtools.",
+        "Devtools показывают каждый запрос и его состояние.",
+        "Her sorguyu ve durumunu gösteren devtools.",
+      ),
+    ],
+    cons: [
+      l(
+        "New concepts to learn: query keys and invalidation.",
+        "Öyrəniləcək yeni anlayışlar: query key-lər və invalidation.",
+        "Новые понятия: ключи запросов и инвалидация.",
+        "Öğrenilecek yeni kavramlar: query key'ler ve invalidation.",
+      ),
+      l(
+        "Only for server data; app state still needs its own place.",
+        "Yalnız server datası üçündür; tətbiqin öz state-i üçün başqa yer lazımdır.",
+        "Только для серверных данных; состоянию приложения нужно своё место.",
+        "Yalnızca sunucu verisi için; uygulamanın kendi state'i başka bir yer ister.",
+      ),
+    ],
+  },
+  "tanstack-form": {
+    pros: [
+      l(
+        "Type-safe fields and values, in React, Vue, Solid, Svelte and Angular alike.",
+        "Tip-təhlükəsiz sahələr və dəyərlər; React, Vue, Solid, Svelte və Angular-da eyni.",
+        "Типобезопасные поля и значения — одинаково в React, Vue, Solid, Svelte и Angular.",
+        "Tip güvenli alanlar ve değerler; React, Vue, Solid, Svelte ve Angular'da aynı.",
+      ),
+      l(
+        "Validates with any Standard Schema library, such as Zod or Yup.",
+        "İstənilən Standard Schema kitabxanası ilə yoxlayır, məsələn Zod və ya Yup.",
+        "Валидирует любой библиотекой Standard Schema, например Zod или Yup.",
+        "Zod veya Yup gibi herhangi bir Standard Schema kütüphanesiyle doğrular.",
+      ),
+    ],
+    cons: [
+      l(
+        "Younger, with fewer examples than React Hook Form.",
+        "Daha gəncdir, React Hook Form-dan az nümunəsi var.",
+        "Моложе, примеров меньше, чем у React Hook Form.",
+        "Daha genç, React Hook Form'dan daha az örneği var.",
+      ),
+    ],
+  },
+  "react-hook-form": {
+    pros: [
+      l(
+        "Uncontrolled inputs mean few re-renders, even in large forms.",
+        "Kontrolsuz input-lar sayəsində böyük formalarda belə az yenidən render olur.",
+        "Неконтролируемые поля — мало перерисовок даже в больших формах.",
+        "Kontrolsüz input'lar sayesinde büyük formlarda bile az yeniden render olur.",
+      ),
+      l(
+        "Mature, with many examples and resolvers for Zod and Yup.",
+        "Yetkindir; çoxlu nümunə, Zod və Yup üçün resolver-lər var.",
+        "Зрелая, много примеров и резолверы для Zod и Yup.",
+        "Olgun; bol örnek, Zod ve Yup için resolver'lar var.",
+      ),
+    ],
+    cons: [
+      l(
+        "React only; controlled UI-kit inputs need a Controller wrapper.",
+        "Yalnız React üçündür; UI kitlərin kontrollu input-ları Controller ilə bükülməlidir.",
+        "Только React; контролируемые поля UI-китов нужно оборачивать в Controller.",
+        "Yalnızca React; UI kit'lerin kontrollü input'ları Controller ile sarılmalı.",
+      ),
+    ],
+  },
+  zod: {
+    pros: [
+      l(
+        "Types are inferred from the schema, so you write the shape once.",
+        "Tiplər sxemdən çıxarılır, strukturu bir dəfə yazırsan.",
+        "Типы выводятся из схемы: структуру пишете один раз.",
+        "Tipler şemadan çıkarılır, yapıyı bir kez yazarsın.",
+      ),
+      l(
+        "The most used schema library, with integrations everywhere.",
+        "Ən çox istifadə olunan sxem kitabxanası, hər yerdə inteqrasiyası var.",
+        "Самая популярная библиотека схем, интеграции повсюду.",
+        "En çok kullanılan şema kütüphanesi, her yerde entegrasyonu var.",
+      ),
+    ],
+    cons: [
+      l(
+        "More JavaScript than minimal validators such as Valibot.",
+        "Valibot kimi minimal validator-lardan daha çox JavaScript.",
+        "Больше JavaScript, чем у минималистичных валидаторов вроде Valibot.",
+        "Valibot gibi minimal doğrulayıcılardan daha fazla JavaScript.",
+      ),
+    ],
+  },
+  yup: {
+    pros: [
+      l(
+        "A chainable API many developers already know.",
+        "Bir çox developerin artıq tanıdığı zəncirvari API.",
+        "Цепочечный API, знакомый многим разработчикам.",
+        "Birçok geliştiricinin zaten bildiği zincirleme API.",
+      ),
+      l(
+        "A Standard Schema since 1.7, so forms take it directly.",
+        "1.7-dən Standard Schema-dır, formalar onu birbaşa qəbul edir.",
+        "С версии 1.7 это Standard Schema, формы принимают её напрямую.",
+        "1.7'den beri Standard Schema; formlar onu doğrudan kabul eder.",
+      ),
+    ],
+    cons: [
+      l(
+        "Weaker TypeScript inference than Zod.",
+        "TypeScript tip çıxarışı Zod-dan zəifdir.",
+        "Вывод типов TypeScript слабее, чем у Zod.",
+        "TypeScript tip çıkarımı Zod'dan zayıf.",
+      ),
+    ],
+  },
+  "react-i18next": {
+    pros: [
+      l(
+        "Built on i18next: plurals, interpolation, namespaces and lazy-loaded translations.",
+        "i18next üzərində qurulub: cəm formaları, interpolyasiya, namespace-lər və lazy yüklənən tərcümələr.",
+        "На базе i18next: множественные числа, интерполяция, неймспейсы и ленивая загрузка переводов.",
+        "i18next üzerine kurulu: çoğul biçimler, interpolasyon, namespace'ler ve lazy yüklenen çeviriler.",
+      ),
+      l(
+        "Very widely used, with many plugins.",
+        "Çox geniş istifadə olunur, plugin-i çoxdur.",
+        "Очень популярна, много плагинов.",
+        "Çok yaygın kullanılır, çok sayıda eklentisi var.",
+      ),
+    ],
+    cons: [
+      l(
+        "Translation keys aren't type-checked without extra setup.",
+        "Əlavə quraşdırma olmadan tərcümə açarları tip yoxlamasından keçmir.",
+        "Без дополнительной настройки ключи переводов не проверяются типами.",
+        "Ek kurulum olmadan çeviri anahtarları tip kontrolünden geçmez.",
+      ),
+    ],
+  },
+  "vue-i18n": {
+    pros: [
+      l(
+        "The standard i18n library for Vue, with Composition API support.",
+        "Vue üçün standart i18n kitabxanası, Composition API dəstəyi ilə.",
+        "Стандартная i18n-библиотека для Vue с поддержкой Composition API.",
+        "Vue için standart i18n kütüphanesi, Composition API desteğiyle.",
+      ),
+      l(
+        "Plurals, and number and date formatting.",
+        "Cəm formaları, rəqəm və tarix formatlama.",
+        "Множественные числа, форматирование чисел и дат.",
+        "Çoğul biçimler, sayı ve tarih biçimlendirme.",
+      ),
+    ],
+    cons: [
+      l(
+        "Translation keys aren't type-checked without extra setup.",
+        "Əlavə quraşdırma olmadan tərcümə açarları tip yoxlamasından keçmir.",
+        "Без дополнительной настройки ключи переводов не проверяются типами.",
+        "Ek kurulum olmadan çeviri anahtarları tip kontrolünden geçmez.",
+      ),
+    ],
+  },
+  vitest: {
+    pros: [
+      l(
+        "Uses your Vite config, so tests see the same aliases and plugins; fast watch mode.",
+        "Vite config-ini istifadə edir, testlər eyni alias və plugin-ləri görür; sürətli watch rejimi.",
+        "Использует ваш конфиг Vite: те же алиасы и плагины; быстрый watch-режим.",
+        "Vite config'ini kullanır, testler aynı alias ve eklentileri görür; hızlı watch modu.",
+      ),
+      l(
+        "A Jest-compatible API.",
+        "Jest ilə uyğun API.",
+        "API, совместимый с Jest.",
+        "Jest uyumlu API.",
+      ),
+    ],
+    cons: [
+      l(
+        "Runs in Node with a simulated DOM; a real browser needs Playwright or browser mode.",
+        "Node-da simulyasiya edilmiş DOM ilə işləyir; real brauzer üçün Playwright və ya browser mode lazımdır.",
+        "Работает в Node с эмуляцией DOM; для настоящего браузера нужен Playwright или browser mode.",
+        "Node'da simüle edilmiş DOM ile çalışır; gerçek tarayıcı için Playwright veya browser mode gerekir.",
+      ),
+    ],
+  },
+  "testing-library": {
+    pros: [
+      l(
+        "Tests what users see and do, not implementation details.",
+        "İstifadəçinin gördüyünü və etdiyini yoxlayır, daxili detalları yox.",
+        "Проверяет то, что видит и делает пользователь, а не детали реализации.",
+        "Kullanıcının gördüğünü ve yaptığını test eder, iç detayları değil.",
+      ),
+      l(
+        "The same approach in every framework.",
+        "Hər framework-da eyni yanaşma.",
+        "Один и тот же подход во всех фреймворках.",
+        "Her framework'te aynı yaklaşım.",
+      ),
+    ],
+    cons: [
+      l(
+        "Finding elements by role and text takes some getting used to.",
+        "Elementləri rol və mətnə görə tapmağa öyrəşmək vaxt aparır.",
+        "К поиску элементов по роли и тексту нужно привыкнуть.",
+        "Öğeleri role ve metne göre bulmaya alışmak zaman alır.",
+      ),
+    ],
+  },
+  playwright: {
+    pros: [
+      l(
+        "Tests in real browsers (Chromium, Firefox, WebKit), waiting for elements by itself.",
+        "Real brauzerlərdə (Chromium, Firefox, WebKit) test edir, elementləri özü gözləyir.",
+        "Тесты в настоящих браузерах (Chromium, Firefox, WebKit), элементы ждёт сам.",
+        "Gerçek tarayıcılarda (Chromium, Firefox, WebKit) test eder, öğeleri kendisi bekler.",
+      ),
+      l(
+        "A trace viewer and codegen help you write and debug tests.",
+        "Trace viewer və codegen testləri yazmağa və debug etməyə kömək edir.",
+        "Trace viewer и codegen помогают писать и отлаживать тесты.",
+        "Trace viewer ve codegen test yazmaya ve hata ayıklamaya yardım eder.",
+      ),
+    ],
+    cons: [
+      l(
+        "Slower than unit tests, and CI has to install the browsers.",
+        "Unit testlərdən yavaşdır, CI brauzerləri quraşdırmalıdır.",
+        "Медленнее юнит-тестов, а CI должен устанавливать браузеры.",
+        "Birim testlerden yavaş ve CI'ın tarayıcıları kurması gerekir.",
+      ),
+    ],
+  },
+  eslint: {
+    pros: [
+      l(
+        "The standard linter, with plugins for every framework.",
+        "Standart linter, hər framework üçün plugin-i var.",
+        "Стандартный линтер с плагинами для любого фреймворка.",
+        "Standart linter, her framework için eklentisi var.",
+      ),
+      l(
+        "Catches bugs, not just style.",
+        "Yalnız stili yox, bug-ları da tutur.",
+        "Ловит баги, а не только стиль.",
+        "Yalnızca stili değil, hataları da yakalar.",
+      ),
+    ],
+    cons: [
+      l(
+        "Config and plugins need upkeep, and it is slower than Biome on big projects.",
+        "Config və plugin-lər qayğı tələb edir; böyük layihələrdə Biome-dan yavaşdır.",
+        "Конфиг и плагины требуют поддержки; на больших проектах медленнее Biome.",
+        "Config ve eklentiler bakım ister; büyük projelerde Biome'dan yavaştır.",
+      ),
+    ],
+  },
+  prettier: {
+    pros: [
+      l(
+        "One formatting style for everyone: no debates in code review.",
+        "Hamı üçün bir format stili: code review-da mübahisə yoxdur.",
+        "Один стиль форматирования для всех: никаких споров на ревью.",
+        "Herkes için tek bir biçim stili: code review'da tartışma yok.",
+      ),
+      l(
+        "Formats JS, TS, CSS, HTML, Markdown and more.",
+        "JS, TS, CSS, HTML, Markdown və digərlərini formatlayır.",
+        "Форматирует JS, TS, CSS, HTML, Markdown и не только.",
+        "JS, TS, CSS, HTML, Markdown ve daha fazlasını biçimlendirir.",
+      ),
+    ],
+    cons: [
+      l(
+        "Few options by design: you take its style.",
+        "Qəsdən az seçim var: onun stilini qəbul edirsən.",
+        "Мало настроек намеренно: принимаете его стиль.",
+        "Bilerek az seçenek var: onun stilini kabul edersin.",
+      ),
+    ],
+  },
+  biome: {
+    pros: [
+      l(
+        "Linter and formatter in one fast tool, with one config.",
+        "Linter və formatter bir sürətli alətdə, bir config ilə.",
+        "Линтер и форматтер в одном быстром инструменте с одним конфигом.",
+        "Linter ve formatter tek hızlı araçta, tek config ile.",
+      ),
+      l(
+        "Formatting compatible with Prettier.",
+        "Prettier ilə uyğun formatlama.",
+        "Форматирование, совместимое с Prettier.",
+        "Prettier ile uyumlu biçimlendirme.",
+      ),
+    ],
+    cons: [
+      l(
+        "Fewer rules and framework plugins than ESLint.",
+        "ESLint-dən az qayda və framework plugin-i.",
+        "Меньше правил и плагинов для фреймворков, чем у ESLint.",
+        "ESLint'ten daha az kural ve framework eklentisi.",
+      ),
+    ],
+  },
+  "husky-lint-staged": {
+    pros: [
+      l(
+        "Lints and formats your changes before each commit.",
+        "Hər commit-dən əvvəl dəyişikliklərini lint edir və formatlayır.",
+        "Линтит и форматирует изменения перед каждым коммитом.",
+        "Her commit'ten önce değişikliklerini lint'ler ve biçimlendirir.",
+      ),
+      l(
+        "Checks only the staged files, so it stays fast.",
+        "Yalnız stage olunmuş faylları yoxlayır, ona görə sürətli qalır.",
+        "Проверяет только застейдженные файлы, поэтому быстро.",
+        "Yalnızca stage'lenmiş dosyaları kontrol eder, bu yüzden hızlı kalır.",
+      ),
+    ],
+    cons: [
+      l(
+        "Hooks can be skipped with --no-verify, so CI still needs the checks.",
+        "Hook-lar --no-verify ilə ötürülə bilər, ona görə yoxlamalar CI-da da lazımdır.",
+        "Хуки можно пропустить через --no-verify, так что проверки всё равно нужны в CI.",
+        "Hook'lar --no-verify ile atlanabilir, bu yüzden kontroller CI'da da gerekir.",
+      ),
+    ],
+  },
+  seo: {
+    pros: [
+      l(
+        "Meta and Open Graph tags, canonical URL, JSON-LD, robots.txt and sitemap.xml ready.",
+        "Meta və Open Graph teqləri, canonical URL, JSON-LD, robots.txt və sitemap.xml hazırdır.",
+        "Готовы мета- и Open Graph-теги, canonical URL, JSON-LD, robots.txt и sitemap.xml.",
+        "Meta ve Open Graph etiketleri, canonical URL, JSON-LD, robots.txt ve sitemap.xml hazır.",
+      ),
+      l(
+        "Shared links get a proper title, description and preview.",
+        "Paylaşılan linklər düzgün başlıq, təsvir və önizləmə alır.",
+        "Ссылки при шеринге получают нормальный заголовок, описание и превью.",
+        "Paylaşılan linkler düzgün başlık, açıklama ve önizleme alır.",
+      ),
+    ],
+    cons: [
+      l(
+        "Set your real site URL and page texts before launch.",
+        "Yayımdan əvvəl saytın real URL-ini və səhifə mətnlərini yaz.",
+        "Перед запуском укажите настоящий URL сайта и тексты страниц.",
+        "Yayından önce sitenin gerçek URL'ini ve sayfa metinlerini gir.",
+      ),
+      l(
+        "In an SPA, crawlers that don't run JavaScript see only the static HTML.",
+        "SPA-da JavaScript işlətməyən crawler-lər yalnız statik HTML-i görür.",
+        "В SPA краулеры без JavaScript видят только статический HTML.",
+        "SPA'da JavaScript çalıştırmayan tarayıcı botları yalnızca statik HTML'i görür.",
+      ),
+    ],
+  },
+  aio: {
+    pros: [
+      l(
+        "llms.txt gives AI assistants a summary of your site.",
+        "llms.txt AI assistentlərə saytının xülasəsini verir.",
+        "llms.txt даёт ИИ-ассистентам краткое описание сайта.",
+        "llms.txt yapay zekâ asistanlarına sitenin özetini verir.",
+      ),
+      l(
+        "Lets AI search crawlers in while opting out of training crawlers.",
+        "AI axtarış crawler-lərinə icazə verir, təlim crawler-lərindən imtina edir.",
+        "Пускает краулеры ИИ-поиска и отказывает краулерам для обучения.",
+        "Yapay zekâ arama botlarına izin verir, eğitim botlarını reddeder.",
+      ),
+    ],
+    cons: [
+      l(
+        "New conventions: not every AI service follows llms.txt or robots rules.",
+        "Yeni qaydalardır: hər AI xidməti llms.txt və ya robots qaydalarına əməl etmir.",
+        "Новые соглашения: не каждый ИИ-сервис соблюдает llms.txt или правила robots.",
+        "Yeni kurallar: her yapay zekâ hizmeti llms.txt veya robots kurallarına uymaz.",
+      ),
+    ],
+  },
 };
 
 /** The module's pros and cons, or undefined when it has none yet. */
