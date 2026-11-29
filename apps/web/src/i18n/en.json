@@ -222,5 +222,7 @@
   "compare.use": "Switch to the other stack",
   "info.pros": "Why pick it",
   "info.cons": "What it costs",
-  "download.short": "ZIP"
+  "download.short": "ZIP",
+  "mobile.picked": "{count} picked",
+  "mobile.viewFiles": "View files"
 }

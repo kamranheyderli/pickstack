@@ -222,5 +222,7 @@
   "compare.use": "Перейти на другой стек",
   "info.pros": "Почему выбрать",
   "info.cons": "Чем придётся платить",
-  "download.short": "ZIP"
+  "download.short": "ZIP",
+  "mobile.picked": "Выбрано: {count}",
+  "mobile.viewFiles": "Файлы"
 }

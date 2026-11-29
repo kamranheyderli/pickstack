@@ -136,6 +136,17 @@ export default function App() {
   // The whole "Create on GitHub" flow runs in its dialog, which reopens after GitHub's consent screen.
   // Phones show the options or the files, not one under the other (the options run ~3 screens).
   const [mobileView, setMobileView] = useState<"options" | "files">("options");
+  // On phones, a bar at the bottom offers the files and the ZIP while the options are on screen.
+  const [optionsInView, setOptionsInView] = useState(false);
+  useEffect(() => {
+    const panel = document.getElementById("configure-panel");
+    if (!panel) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setOptionsInView(entry?.isIntersecting ?? false),
+    );
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, []);
   const [githubOpen, setGithubOpen] = useState(githubReturn !== null);
   const [githubStep, setGithubStep] = useState<GitHubStep>(() => {
     if (!githubReturn) return { step: "form" };
@@ -1061,6 +1072,43 @@ export default function App() {
             </a>
           </nav>
         </footer>
+        {/* Room for the bar below, so it never covers the end of the page. */}
+        {mobileView === "options" && (
+          <div aria-hidden="true" className="h-16 lg:hidden" />
+        )}
+        {mobileView === "options" && optionsInView && files && (
+          <>
+            <div className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-2 border-t border-line/70 bg-bg/90 px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
+              <span className="min-w-0 flex-1 truncate text-sm text-muted">
+                {t("mobile.picked", { count: selection.modules.length })}
+                {" · "}
+                {t("preview.files", { count: files.size })}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileView("files");
+                  document
+                    .getElementById("framework-heading")
+                    ?.scrollIntoView({ block: "start" });
+                }}
+                className="cursor-pointer rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm font-semibold text-ink/85 focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                {t("mobile.viewFiles")}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={onDownload}
+                aria-label={t("download.button")}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-progress disabled:opacity-50"
+              >
+                <UiIcon name="download" />
+                {t("download.short")}
+              </button>
+            </div>
+          </>
+        )}
       </main>
     </LocaleProvider>
   );

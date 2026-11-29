@@ -222,5 +222,7 @@
   "compare.use": "Digər stack-ə keç",
   "info.pros": "Niyə seçməli",
   "info.cons": "Nəyə başa gəlir",
-  "download.short": "ZIP"
+  "download.short": "ZIP",
+  "mobile.picked": "{count} seçilib",
+  "mobile.viewFiles": "Fayllara bax"
 }
