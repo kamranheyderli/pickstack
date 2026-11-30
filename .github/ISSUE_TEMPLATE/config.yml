@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Try it on the site
+    url: https://pickstack.online
+    about: Pick a stack and see the files before you report.

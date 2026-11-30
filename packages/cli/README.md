@@ -1,6 +1,14 @@
 # create-pickstack
 
-Create a web project with the stack you pick: framework, UI kit, state, routing, data fetching, forms with Zod or Yup, error monitoring with Sentry, analytics (Matomo, Plausible, Umami), testing, linting, SEO, AI agent configs, and optionally a Node.js API (Express or NestJS) with a database (PostgreSQL with Drizzle, or MongoDB) and sign-in with Better Auth. Every combination it offers is checked with a real install, build, lint and test.
+**Pick a framework and tools, get a ready-to-run, tested web project — from the terminal, the web or your AI agent.**
+
+[Website](https://pickstack.online) · [GitHub](https://github.com/kamranheyderli/pickstack) · [Starter templates](https://pickstack.online/stacks/) · [Changelog](https://github.com/kamranheyderli/pickstack/blob/master/CHANGELOG.md)
+
+[![pickstack in action: picking modules on the site, the files changing, and the architecture diagram](https://raw.githubusercontent.com/kamranheyderli/pickstack/master/.github/assets/demo.gif)](https://github.com/kamranheyderli/pickstack/blob/master/.github/assets/demo.mp4)
+
+**10 frameworks** (React, Vue, Angular, Svelte, SolidJS, Preact, Next.js, Nuxt, SvelteKit, Astro) and **62 modules**: Tailwind and shadcn/ui, state, routing, data fetching, forms with Zod or Yup, Vitest and Playwright, ESLint or Biome, Sentry, analytics, SEO, AI agent configs, an AI chat page on the Vercel AI SDK, deploy configs, and optionally an Express or NestJS API with PostgreSQL or MongoDB and Better Auth sign-in. Every combination it offers is checked with a real install, build, lint and test.
+
+Already have a project? [Add modules later](#add-modules-later) with `npx create-pickstack add`.
 
 ```bash
 npm create pickstack@latest

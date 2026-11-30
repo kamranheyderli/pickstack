@@ -210,7 +210,7 @@ pnpm lint
 pnpm smoke --quick    # builds the 355 curated stacks
 ```
 
-The plan and the support matrix live in [docs/SPEC.md](docs/SPEC.md). Ideas and bug reports are welcome in [issues](https://github.com/kamranheyderli/pickstack/issues).
+The plan and the support matrix live in [docs/SPEC.md](docs/SPEC.md), and what each release changed in [CHANGELOG.md](CHANGELOG.md). Ideas, module requests and bug reports are welcome in [issues](https://github.com/kamranheyderli/pickstack/issues/new/choose).
 
 ## License
 

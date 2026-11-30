@@ -1,0 +1,31 @@
+name: Bug report
+description: A generated project doesn't install, build, lint or run, or the site or CLI misbehaves.
+labels: [bug]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command or share link
+      description: The create-pickstack command, or the site's share link for your stack.
+      placeholder: npm create pickstack@latest my-app -- --framework react --modules tailwind,vitest --yes
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran in the project and its output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: create-pickstack 0.8.1, Node 22.12, pnpm 10, macOS
+    validations:
+      required: true
