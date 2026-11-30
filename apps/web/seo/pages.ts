@@ -11,6 +11,7 @@ import {
   type Selection,
 } from "@stackforge/core";
 import { lineDiff, type DiffLine } from "../src/lib/diff";
+import { comparisonsFor, modulePairs } from "./pairs";
 
 /** One prerendered landing page for a stack people search for ("react tanstack query starter"). */
 export interface StackPage {
@@ -31,6 +32,8 @@ export interface StackPage {
   changed: { path: string; diff: DiffLine[] }[];
   files: string[];
   related: { label: string; path: string }[];
+  /** Module pages: the comparisons with its alternatives on this framework. */
+  comparisons: { label: string; path: string }[];
   breadcrumb: { label: string; path: string }[];
 }
 
@@ -119,6 +122,7 @@ function changes(base: Map<string, string>, files: Map<string, string>) {
  */
 export async function stackPages(): Promise<StackPage[]> {
   const pages: StackPage[] = [];
+  const pairs = modulePairs();
   const stacks = { label: "Starter templates", path: "/stacks/" };
 
   for (const fw of available) {
@@ -155,6 +159,7 @@ export async function stackPages(): Promise<StackPage[]> {
         label: `${fw.name} + ${m.name}`,
         path: `${fwPath}${m.id}/`,
       })),
+      comparisons: [],
       breadcrumb: [stacks, { label: fw.name, path: fwPath }],
     });
 
@@ -200,6 +205,7 @@ export async function stackPages(): Promise<StackPage[]> {
               path: `/stacks/${other.id}/${mod.id}/`,
             })),
         ],
+        comparisons: comparisonsFor(mod, fw, pairs),
         breadcrumb: [
           stacks,
           { label: fw.name, path: fwPath },
@@ -237,6 +243,7 @@ export async function stackPages(): Promise<StackPage[]> {
       related: presets
         .filter((p) => p.id !== preset.id)
         .map((p) => ({ label: p.name, path: `/stacks/presets/${p.id}/` })),
+      comparisons: [],
       breadcrumb: [stacks, { label: preset.name, path }],
     });
   }

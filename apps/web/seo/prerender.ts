@@ -9,6 +9,7 @@ import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { highlight } from "../src/lib/highlight";
+import { comparePages, renderCompare, renderCompareIndex } from "./compare";
 import { stackPages } from "./pages";
 import {
   homeJsonLd,
@@ -40,13 +41,25 @@ for (const page of pages) {
   );
 }
 await write("stacks/index.html", renderIndex(pages, site));
+const comparisons = comparePages(pages);
+for (const page of comparisons) {
+  await write(`${page.path}index.html`, renderCompare(page, site));
+}
+await write("compare/index.html", renderCompareIndex(comparisons, site));
 await write("stacks/style.css", STYLE);
 await write(
   "versions/index.html",
   renderVersions(site, new Date().toISOString().slice(0, 10)),
 );
 
-const paths = ["/", "/stacks/", "/versions/", ...pages.map((p) => p.path)];
+const paths = [
+  "/",
+  "/stacks/",
+  "/compare/",
+  "/versions/",
+  ...pages.map((p) => p.path),
+  ...comparisons.map((p) => p.path),
+];
 await write(
   "sitemap.xml",
   sitemap(paths, site, new Date().toISOString().slice(0, 10)),
@@ -66,4 +79,6 @@ await writeFile(
     ),
 );
 
-console.log(`Prerendered ${pages.length + 1} pages for ${site}`);
+console.log(
+  `Prerendered ${pages.length + comparisons.length + 3} pages for ${site}`,
+);

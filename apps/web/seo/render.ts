@@ -173,7 +173,7 @@ export function layout(opts: {
 ${opts.jsonLd ? `<script type="application/ld+json">${opts.jsonLd}</script>` : ""}
 </head>
 <body>
-<header><a class="brand" href="/">${LOGO}<span>pickstack</span></a><nav><a href="/stacks/">Templates</a><a href="/versions/">Versions</a><a href="/">Configurator</a><a href="https://www.npmjs.com/package/create-pickstack">npm</a></nav></header>
+<header><a class="brand" href="/">${LOGO}<span>pickstack</span></a><nav><a href="/stacks/">Templates</a><a href="/compare/">Compare</a><a href="/versions/">Versions</a><a href="/">Configurator</a><a href="https://www.npmjs.com/package/create-pickstack">npm</a></nav></header>
 <main>${opts.body}</main>
 <footer>pickstack: pick a framework and tools, get a ready-to-run frontend project. <a href="/">Open the configurator</a></footer>
 </body>
@@ -227,11 +227,18 @@ export async function renderPage(
         .join("")}</ul>`
     : "";
 
+  const comparisons = page.comparisons.length
+    ? `<h2>Compare ${escape(page.module?.name ?? "")} with</h2><ul class="related">${page.comparisons
+        .map((r) => `<li><a href="${r.path}">${escape(r.label)}</a></li>`)
+        .join("")}</ul>`
+    : "";
+
   const body = `<nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
 <h1>${escape(page.heading)}</h1>
 <p class="lead">${escape(page.intro)}</p>
 <div class="cta"><pre class="command"><b>$</b> ${escape(page.command)}</pre><a class="button" href="${page.configurator}">Customize in the configurator</a></div>
 ${tradeoffsSection(page)}
+${comparisons}
 ${packages}
 ${added}
 ${changed}
@@ -348,6 +355,7 @@ a{color:var(--accent)}header,main,footer{max-width:960px;margin:0 auto;padding:0
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;letter-spacing:-.03em;text-decoration:none;font-size:18px}
 header nav{display:flex;gap:18px;font-size:14px}header nav a{color:var(--muted);text-decoration:none}header nav a:hover{color:var(--ink)}
+@media (max-width:600px){header{gap:10px}.brand span{display:none}header nav{gap:12px;font-size:13px}header nav a[href^="https:"]{display:none}}
 .crumbs{margin:28px 0 8px;font-size:13px;color:var(--muted)}.crumbs a{color:var(--muted)}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
 h2{font-size:20px;letter-spacing:-.02em;margin:40px 0 12px}
@@ -364,7 +372,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .diff span{display:block}.diff i{display:inline-block;width:18px;font-style:normal;color:#ffffff4d;user-select:none}
 .diff .add{background:#10b98126}.diff .add i{color:#34d399}.diff .del{background:#ef444426;color:#e6e6ef99}.diff .del i{color:#f87171}
 .diff .skip{color:#9b9ba8;font-size:12px;padding:2px 0}
-.tradeoffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.tradeoffs>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}.tradeoffs h3{margin:0 0 6px;font-size:15px}.tradeoffs ul{margin:0;padding-left:18px}
+.tradeoffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.tradeoffs>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}.tradeoffs h3{margin:0 0 6px;font-size:15px}.tradeoffs ul{margin:0;padding-left:18px}.tradeoffs h4{margin:10px 0 4px;font-size:13px;color:var(--muted);font-weight:500}.tradeoffs table{margin-bottom:8px}.tradeoffs .command{margin:12px 0 6px}.tradeoffs p{margin:6px 0 0;font-size:14px}.paths{padding-left:18px;font-size:13px;margin:0}
 .files{columns:2 220px;padding-left:18px;font-size:14px}
 .related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink)}
 .related a:hover{border-color:var(--accent)}
