@@ -5,9 +5,11 @@ interface FileTreeProps {
   paths: string[];
   current: string;
   changed: Set<string>;
+  /** Of the changed files, the ones that are new: their rows slide in. */
+  added: Set<string>;
   /** Files the user edited; marked so it's clear they no longer follow generation. */
   edited: Set<string>;
-  /** Bumped on every generation so the "changed" flash animation restarts. */
+  /** Bumped on every generation so the flash animations restart. */
   generation: number;
   label: string;
   editedLabel: string;
@@ -89,6 +91,7 @@ export function FileTree({
   paths,
   current,
   changed,
+  added,
   edited,
   generation,
   label,
@@ -135,7 +138,7 @@ export function FileTree({
         tabIndex={isCurrent ? 0 : -1}
         onClick={() => onSelect(path)}
         style={indentFor(depth)}
-        className="flex w-full cursor-pointer items-center gap-2 rounded-lg py-1 pr-2 text-left whitespace-nowrap text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-[current=true]:bg-accent-soft aria-[current=true]:font-semibold aria-[current=true]:text-ink"
+        className={`${added.has(path) ? "animate-file-new " : ""}flex w-full cursor-pointer items-center gap-2 rounded-lg py-1 pr-2 text-left whitespace-nowrap text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-[current=true]:bg-accent-soft aria-[current=true]:font-semibold aria-[current=true]:text-ink`}
       >
         <span
           aria-hidden="true"
@@ -145,7 +148,7 @@ export function FileTree({
         {/* Keyed span restarts the flash without remounting the focusable button. */}
         <span
           key={changed.has(path) ? generation : "static"}
-          className={`-mx-1 rounded px-1 ${changed.has(path) ? "animate-flash" : ""}`}
+          className={`-mx-1 rounded px-1 ${changed.has(path) && !added.has(path) ? "animate-flash" : ""}`}
         >
           {baseOf(path)}
         </span>

@@ -1,4 +1,5 @@
 import {
+  MANIFEST_PATH,
   toProjectName,
   type GenerateResult,
   type Selection,
@@ -39,6 +40,8 @@ export function useGenerated(selection: Selection): Generated {
       const changed = new Set<string>();
       if (result.ok && previous.current) {
         for (const [path, content] of result.files) {
+          // pickstack.json changes with every pick; flagging it would only add noise.
+          if (path === MANIFEST_PATH) continue;
           if (previous.current.get(path) !== content) changed.add(path);
         }
       }

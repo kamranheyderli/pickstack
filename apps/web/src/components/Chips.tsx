@@ -127,15 +127,16 @@ export function Chips({
                   onChange={() => onChange(item.value)}
                   className="peer absolute opacity-0"
                 />
-                <span className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1 text-[0.8rem] font-medium shadow-xs transition select-none hover:border-ink/25 peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-40 motion-reduce:transition-none [&_.chip-check]:hidden peer-checked:[&_.chip-check]:inline-flex">
+                <span className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1 text-[0.8rem] font-medium shadow-xs transition select-none hover:border-ink/25 peer-checked:animate-pop peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-40 motion-reduce:transition-none [&_.chip-check]:hidden peer-checked:[&_.chip-check]:inline-flex">
                   {item.icon}
                   {item.label}
                   {item.badge && (
-                    <span className="rounded-md bg-accent px-1.5 py-px text-[0.65rem] font-semibold tracking-wide text-accent-ink uppercase">
+                    <span className="animate-pop rounded-md bg-accent px-1.5 py-px text-[0.65rem] font-semibold tracking-wide text-accent-ink uppercase">
                       {item.badge}
                     </span>
                   )}
-                  <span className="chip-check text-accent">
+                  {/* Shown only when picked; the animation plays as it appears. */}
+                  <span className="chip-check animate-check text-accent">
                     <UiIcon name="check" size={12} />
                   </span>
                   {item.disabled && (

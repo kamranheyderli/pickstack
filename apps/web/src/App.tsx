@@ -220,6 +220,9 @@ export default function App() {
 
   // What the last module pick did to the files, once that generation has finished.
   const before = generated.before;
+  const addedFiles = new Set(
+    before ? [...generated.changed].filter((p) => !before.has(p)) : [],
+  );
   const summary =
     lastPick && before && generatedFiles && !generated.pending
       ? {
@@ -235,7 +238,7 @@ export default function App() {
           ]
             .filter(Boolean)
             .join(" · "),
-          added: [...generated.changed].filter((p) => !before.has(p)),
+          added: [...addedFiles],
           changed: [...generated.changed].filter((p) => before.has(p)),
           removed: [...before.keys()].filter((p) => !generatedFiles.has(p))
             .length,
@@ -935,6 +938,7 @@ export default function App() {
                   paths={[...files.keys()]}
                   current={activePath}
                   changed={generated.changed}
+                  added={addedFiles}
                   edited={edited}
                   generation={generation}
                   label={t("preview.tree")}
