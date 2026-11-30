@@ -9,6 +9,7 @@ export {
 export { getModule, modules } from "./modules";
 export { generate, createCtx, type GenerateOptions } from "./engine/generate";
 export {
+  mergePackageJson,
   planAdd,
   type AddPlan,
   type FileAction,

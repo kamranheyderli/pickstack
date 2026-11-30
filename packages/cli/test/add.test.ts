@@ -7,14 +7,27 @@ describe("parseAddArgs", () => {
       modules: ["zustand", "vitest", "eslint"],
       dir: ".",
       dryRun: false,
+      install: true,
+      yes: false,
     });
   });
 
-  it("reads the project folder and --dry-run", () => {
-    expect(parseAddArgs(["tailwind", "--dir", "my-app", "--dry-run"])).toEqual({
+  it("reads the project folder, --dry-run, --no-install and --yes", () => {
+    expect(
+      parseAddArgs([
+        "tailwind",
+        "--dir",
+        "my-app",
+        "--dry-run",
+        "--no-install",
+        "-y",
+      ]),
+    ).toEqual({
       modules: ["tailwind"],
       dir: "my-app",
       dryRun: true,
+      install: false,
+      yes: true,
     });
   });
 

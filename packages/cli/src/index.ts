@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createRequire } from "node:module";
+import { join } from "node:path";
 import * as p from "@clack/prompts";
 import {
   blockerFor,
@@ -33,7 +34,13 @@ import {
   realHost,
   type EditorId,
 } from "./editors";
-import { describePlan, parseAddArgs, planFor } from "./add";
+import {
+  applyPlan,
+  conflictPath,
+  describePlan,
+  parseAddArgs,
+  planFor,
+} from "./add";
 import { isFreeTarget, packageDirs, run, writeProject } from "./project";
 
 const categoryLabels: Record<Category, string> = {
@@ -274,11 +281,45 @@ async function add(argv: string[]): Promise<void> {
   for (const w of plan.warnings) p.log.warn(w);
   const lines = describePlan(plan);
   p.note(lines.length ? lines.join("\n") : "Nothing changes.", "Files");
-  if (!args.dryRun)
-    throw new Error(
-      "Writing these changes isn't available yet: run with --dry-run to see the plan.",
+  if (args.dryRun) return p.outro("Dry run: nothing was written.");
+  if (!lines.length) return p.outro("Nothing to do.");
+  if (!args.yes && process.stdin.isTTY === true) {
+    const go = answer(await p.confirm({ message: "Apply these changes?" }));
+    if (!go) return p.outro("Nothing was written.");
+  }
+
+  const applied = await applyPlan(args.dir, plan);
+  p.log.success(`Added ${args.modules.join(", ")}`);
+
+  const pm = plan.selection.packageManager;
+  if (args.install)
+    for (const project of applied.packageDirs) {
+      const path = project === "." ? args.dir : join(args.dir, project);
+      const where = path === "." ? "the project" : path;
+      const spin = p.spinner();
+      spin.start(`Installing dependencies in ${where} with ${pm}`);
+      try {
+        await run(installCommand(pm), path, true);
+        spin.stop(`Installed dependencies in ${where}`);
+      } catch (e) {
+        spin.error(`Install failed in ${where}`);
+        p.log.message((e as Error).message);
+      }
+    }
+  else if (applied.packageDirs.length)
+    p.log.info(`Run \`${installCommand(pm)}\` to install the new packages.`);
+
+  if (applied.conflicts.length)
+    p.note(
+      [
+        "You had edited these, so they stay as they are. Each new version is beside it:",
+        "compare them, keep what you need, then delete the .pickstack file.",
+        "",
+        ...applied.conflicts.map((path) => `${path}  ←  ${conflictPath(path)}`),
+      ].join("\n"),
+      "Review",
     );
-  p.outro("Dry run: nothing was written.");
+  p.outro("Done.");
 }
 
 async function main(): Promise<void> {

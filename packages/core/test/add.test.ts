@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   generate,
+  mergePackageJson,
   MANIFEST_PATH,
   parseManifest,
   planAdd,
@@ -113,5 +114,36 @@ describe("planAdd", () => {
     const kept = await planAdd(withOld, (p) => files.get(p), ["zustand"]);
     if (!kept.ok) throw new Error(kept.errors.join());
     expect(actions(kept.files)["old.txt"]).toBe("keep");
+  });
+});
+
+describe("mergePackageJson", () => {
+  it("keeps the user's edits and adds what the new stack needs", async () => {
+    const mine = JSON.stringify({
+      name: "my-app",
+      author: "me",
+      scripts: { dev: "vite --open", deploy: "./deploy.sh" },
+      dependencies: { react: "^19.0.0", lodash: "^4.17.21" },
+    });
+    const generated = JSON.stringify({
+      name: "my-app",
+      scripts: { dev: "vite", test: "vitest" },
+      dependencies: { react: "^19.3.1", zustand: "^5.0.0" },
+      devDependencies: { vitest: "^4.0.0" },
+    });
+    const merged = JSON.parse(await mergePackageJson(mine, generated));
+    expect(merged.author).toBe("me");
+    expect(merged.scripts).toEqual({
+      dev: "vite --open",
+      deploy: "./deploy.sh",
+      test: "vitest",
+    });
+    expect(Object.keys(merged.dependencies)).toEqual([
+      "lodash",
+      "react",
+      "zustand",
+    ]);
+    expect(merged.dependencies.react).toBe("^19.0.0");
+    expect(merged.devDependencies).toEqual({ vitest: "^4.0.0" });
   });
 });

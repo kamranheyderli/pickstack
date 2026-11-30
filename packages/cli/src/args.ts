@@ -104,7 +104,7 @@ export function detectPackageManager(
 }
 
 export const helpText = `Usage: create-pickstack [name] [options]
-       create-pickstack add <modules...> [--dir <path>] [--dry-run]
+       create-pickstack add <modules...> [--dir <path>] [--dry-run] [--yes]
 
 Options:
   -f, --framework <id>   react, vue, angular, svelte, solid, preact, next, nuxt, sveltekit, astro
@@ -126,6 +126,8 @@ Add modules to a project created with create-pickstack:
   add <modules...>       e.g. add zustand vitest (reads pickstack.json)
   -d, --dir <path>       the project (default: the current directory)
       --dry-run          show what would change, write nothing
+  -y, --yes              write without asking
+      --no-install       skip installing the new packages
 
 Examples:
   npm create pickstack@latest

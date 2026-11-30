@@ -1,4 +1,5 @@
 import type { Selection } from "../types";
+import { formatFiles } from "./format";
 import { generate } from "./generate";
 import { sha256 } from "./hash";
 import { MANIFEST_PATH, type Manifest } from "./manifest";
@@ -29,7 +30,10 @@ export type FileAction =
 export interface PlannedFile {
   path: string;
   action: FileAction;
-  /** The regenerated content, for every action but `remove` and `keep`. */
+  /**
+   * What to write, for every action but `remove` and `keep`: the regenerated file, or for
+   * `merge` the user's package.json with the new parts added.
+   */
   content?: string;
 }
 
@@ -45,6 +49,50 @@ export type AddPlan =
       manifest: string;
     }
   | { ok: false; errors: string[] };
+
+type Json = Record<string, unknown>;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Sections npm keeps sorted by name. */
+const sortedSections = new Set([
+  "dependencies",
+  "devDependencies",
+  "peerDependencies",
+  "optionalDependencies",
+]);
+
+const sortKeys = (record: Json): Json =>
+  Object.fromEntries(
+    Object.entries(record).sort(([a], [b]) => a.localeCompare(b)),
+  );
+
+/**
+ * A package.json the user edited, with what the regenerated one adds: missing dependencies
+ * (kept sorted, as npm keeps them), scripts and top-level fields. Everything the user wrote
+ * stays, including versions they changed. Formatted like the generated one.
+ */
+export async function mergePackageJson(
+  mine: string,
+  generated: string,
+): Promise<string> {
+  const user = JSON.parse(mine) as Json;
+  const next = JSON.parse(generated) as Json;
+  const merged: Json = { ...user };
+  for (const [key, value] of Object.entries(next)) {
+    const own = merged[key];
+    if (own === undefined) merged[key] = value;
+    else if (isRecord(own) && isRecord(value)) {
+      const combined = { ...value, ...own };
+      merged[key] = sortedSections.has(key) ? sortKeys(combined) : combined;
+    }
+  }
+  const formatted = await formatFiles(
+    new Map([["package.json", JSON.stringify(merged, null, 2) + "\n"]]),
+  );
+  return formatted.get("package.json") ?? "";
+}
 
 const isPackageJson = (path: string) =>
   path === "package.json" || path.endsWith("/package.json");
@@ -107,7 +155,14 @@ export async function planAdd(
             : isPackageJson(path)
               ? "merge"
               : "conflict";
-    files.push({ path, action, content });
+    files.push({
+      path,
+      action,
+      content:
+        action === "merge" && now !== undefined
+          ? await mergePackageJson(now, content)
+          : content,
+    });
   }
   for (const [path, recorded] of Object.entries(manifest.files)) {
     if (result.files.has(path)) continue;
