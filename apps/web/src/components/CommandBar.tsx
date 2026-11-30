@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useT } from "../i18n";
 import { UiIcon } from "../lib/icons";
+import { useRetyped } from "../lib/useRetyped";
 
 interface CommandBarProps {
   /** The terminal command that creates the same project. */
@@ -14,6 +15,7 @@ interface CommandBarProps {
 export function CommandBar({ command, hasEdits, onCopy }: CommandBarProps) {
   const t = useT();
   const [copied, setCopied] = useState(false);
+  const { shown, typing } = useRetyped(command);
 
   // A new selection gives a new command; the "copied" tick belongs to the old one.
   useEffect(() => setCopied(false), [command]);
@@ -39,8 +41,18 @@ export function CommandBar({ command, hasEdits, onCopy }: CommandBarProps) {
         {hasEdits && <span>{t("command.edits")}</span>}
       </div>
       <div className="flex items-center gap-2 rounded-lg bg-code py-1.5 pr-1.5 pl-3">
-        <code className="min-w-0 flex-1 overflow-x-auto font-mono text-[0.78rem] whitespace-nowrap text-code-ink select-all">
-          {command}
+        {/* Screen readers get the whole command at once; the typing is for the eyes. */}
+        <code
+          aria-label={command}
+          className="min-w-0 flex-1 overflow-x-auto font-mono text-[0.78rem] whitespace-nowrap text-code-ink select-all"
+        >
+          {shown}
+          {typing && (
+            <span
+              aria-hidden="true"
+              className="ml-px inline-block h-[1.1em] w-[0.5em] translate-y-[0.2em] bg-code-ink/80"
+            />
+          )}
         </code>
         <button
           type="button"

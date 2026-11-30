@@ -30,14 +30,20 @@ function NodeIcon({ node, size }: { node: ArchNode; size: number }) {
 function Box({
   caption,
   node,
+  step = 0,
   children,
 }: {
   caption: string;
   node: ArchNode;
+  /** Its place in the flow: boxes appear one after another. */
+  step?: number;
   children?: ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-line bg-panel-2 p-3 md:min-w-44">
+    <div
+      style={{ animationDelay: `${step * 140}ms` }}
+      className="flex min-w-0 animate-rise flex-col gap-2 rounded-xl border border-line bg-panel-2 p-3 md:min-w-44"
+    >
       <span className="text-[0.65rem] font-medium tracking-wider text-muted uppercase">
         {caption}
       </span>
@@ -51,11 +57,12 @@ function Box({
 }
 
 /** An arrow between boxes with what travels along it: across on wide screens, down on narrow. */
-function Arrow({ label }: { label: string }) {
+function Arrow({ label, step }: { label: string; step: number }) {
   return (
     <div
       aria-hidden="true"
-      className="flex shrink-0 flex-col items-center justify-center gap-1 py-1 text-[0.7rem] text-muted md:px-1 md:py-0"
+      style={{ animationDelay: `${step * 140 - 70}ms` }}
+      className="flex shrink-0 animate-draw flex-col items-center justify-center gap-1 py-1 text-[0.7rem] text-muted md:px-1 md:py-0"
     >
       <span className="font-mono">{label}</span>
       <span className="text-base leading-none text-accent">
@@ -95,25 +102,29 @@ export function ArchitectureView({ arch, className }: ArchitectureViewProps) {
         {arch.api && (
           <>
             <Arrow
+              step={1}
               label={
                 arch.api.kind === "proxied" ? "/api" : t("arch.serverRoutes")
               }
             />
             <div className="flex flex-col gap-2">
               <Box
+                step={1}
                 caption={
                   arch.api.kind === "proxied" ? t("arch.api") : t("arch.server")
                 }
                 node={arch.api}
               />
-              {arch.auth && <Box caption={t("arch.auth")} node={arch.auth} />}
+              {arch.auth && (
+                <Box step={1} caption={t("arch.auth")} node={arch.auth} />
+              )}
             </div>
           </>
         )}
         {arch.database && (
           <>
-            <Arrow label={t("arch.queries")} />
-            <Box caption={t("arch.database")} node={arch.database} />
+            <Arrow step={2} label={t("arch.queries")} />
+            <Box step={2} caption={t("arch.database")} node={arch.database} />
           </>
         )}
       </div>

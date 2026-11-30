@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { UiIcon } from "../lib/icons";
 
 export interface ChipItem {
@@ -44,6 +44,10 @@ export function Chips({
   infoLabel,
 }: ChipsProps) {
   const id = useId();
+  // A locked chip shakes when clicked; the count restarts the animation on every click.
+  const [shake, setShake] = useState<{ value: string; count: number } | null>(
+    null,
+  );
   const open = collapse?.open ?? true;
   const picked = items.filter((i) => i.checked);
   return (
@@ -114,6 +118,13 @@ export function Chips({
               <label
                 className="relative"
                 title={item.disabled ? item.reason : item.description}
+                onClick={() => {
+                  if (item.disabled)
+                    setShake((s) => ({
+                      value: item.value,
+                      count: (s?.count ?? 0) + 1,
+                    }));
+                }}
               >
                 <input
                   type={type}
@@ -127,7 +138,14 @@ export function Chips({
                   onChange={() => onChange(item.value)}
                   className="peer absolute opacity-0"
                 />
-                <span className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1 text-[0.8rem] font-medium shadow-xs transition select-none hover:border-ink/25 peer-checked:animate-pop peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-40 motion-reduce:transition-none [&_.chip-check]:hidden peer-checked:[&_.chip-check]:inline-flex">
+                <span
+                  key={
+                    shake?.value === item.value
+                      ? `shake-${shake.count}`
+                      : "chip"
+                  }
+                  className={`${shake?.value === item.value ? "animate-shake " : ""}inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-panel px-2.5 py-1 text-[0.8rem] font-medium shadow-xs transition select-none hover:border-ink/25 peer-checked:animate-pop peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-40 motion-reduce:transition-none [&_.chip-check]:hidden peer-checked:[&_.chip-check]:inline-flex`}
+                >
                   {item.icon}
                   {item.label}
                   {item.badge && (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "../i18n";
+import { useRetyped } from "../lib/useRetyped";
 
 interface TerminalDemoProps {
   /** The `create` command for the current selection. */
@@ -17,7 +18,7 @@ const reducedMotion = () =>
 
 /**
  * A terminal window that types the command once, then prints the output line by line. Later
- * selection changes update it in place, so it shows the current command without replaying.
+ * selection changes retype only the part of the command that changed.
  */
 export function TerminalDemo({ command, output }: TerminalDemoProps) {
   const t = useT();
@@ -47,7 +48,10 @@ export function TerminalDemo({ command, output }: TerminalDemoProps) {
     // Plays once, with the command of the first render.
   }, []);
 
-  const typing = typed < command.length;
+  // After the first run, a new selection retypes only the part of the command that changed.
+  const retyped = useRetyped(command);
+  const intro = typed < command.length;
+  const typing = intro || retyped.typing;
   return (
     <figure
       aria-label={t("terminal.label")}
@@ -65,14 +69,14 @@ export function TerminalDemo({ command, output }: TerminalDemoProps) {
       </figcaption>
       <pre className="m-0 min-h-56 overflow-x-auto p-4 font-mono text-[0.78rem] leading-[1.75] whitespace-pre-wrap text-code-ink">
         <span className="text-emerald-400">$ </span>
-        {command.slice(0, typed)}
+        {intro ? command.slice(0, typed) : retyped.shown}
         {typing && (
           <span
             aria-hidden="true"
             className="ml-px inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] animate-pulse bg-code-ink/80"
           />
         )}
-        {!typing &&
+        {!intro &&
           output.slice(0, shown).map((line, index) => (
             <span
               key={index}

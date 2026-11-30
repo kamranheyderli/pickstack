@@ -27,6 +27,12 @@
     file-in 0.35s cubic-bezier(0.2, 0.7, 0.3, 1), file-glow 1.6s ease-out;
   /* A module chip as it's picked. */
   --animate-pop: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  /* Architecture boxes, one after another (delay set inline). */
+  --animate-rise: rise 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  /* The arrow between them, drawn from where the data comes from. */
+  --animate-draw: draw 0.35s ease-out both;
+  /* A locked chip, clicked: it can't be picked yet (the reason is beside it). */
+  --animate-shake: shake 0.35s ease-in-out;
   /* The check mark on a picked chip. */
   --animate-check: check-in 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 
@@ -52,6 +58,31 @@
     }
     to {
       background: transparent;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-3px);
+    }
+    40%,
+    80% {
+      transform: translateX(3px);
     }
   }
 
@@ -271,7 +302,10 @@ body::before {
   .animate-flash,
   .animate-file-new,
   .animate-pop,
-  .animate-check {
+  .animate-check,
+  .animate-rise,
+  .animate-draw,
+  .animate-shake {
     animation: none;
   }
 }
