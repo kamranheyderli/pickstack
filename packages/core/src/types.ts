@@ -27,6 +27,7 @@ export type Category =
   | "auth"
   | "monitoring"
   | "analytics"
+  | "llm"
   | "testing"
   | "quality"
   | "seo"

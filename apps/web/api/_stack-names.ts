@@ -70,6 +70,7 @@ export const moduleNames: Record<string, string> = {
   "testing-library": "Testing Library",
   turborepo: "Turborepo",
   umami: "Umami",
+  "ai-chat": "AI chat",
   vercel: "Vercel",
   vitest: "Vitest",
   "vue-i18n": "Vue I18n",

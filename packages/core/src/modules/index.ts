@@ -47,6 +47,7 @@ import { drizzle } from "./backend/drizzle";
 import { mongodb } from "./backend/mongodb";
 import { betterAuth } from "./auth/better-auth";
 import { sentry } from "./monitoring/sentry";
+import { aiChat } from "./llm/ai-chat";
 import { matomo, plausible, umami } from "./analytics/analytics";
 import { editorconfig } from "./tooling/editorconfig";
 import { pwa } from "./tooling/pwa";
@@ -112,6 +113,7 @@ export const modules: readonly Module[] = [
   matomo,
   plausible,
   umami,
+  aiChat,
   vercel,
   netlify,
   cloudflare,

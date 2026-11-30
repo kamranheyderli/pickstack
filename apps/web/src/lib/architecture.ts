@@ -24,7 +24,7 @@ export interface Architecture {
   api?: ArchNode & { kind: "proxied" | "routes" };
   database?: ArchNode;
   auth?: ArchNode;
-  /** Error monitoring and analytics, which the app sends to. */
+  /** Error monitoring, analytics and AI models, which the app sends to. */
   services: ArchNode[];
   deploy?: ArchNode;
   /** Build-time tools: tests, linting, CI, AI agent files and the like. */
@@ -76,11 +76,13 @@ export function architecture(
   const database = one("database");
   const auth = one("auth");
   const deploy = one("deploy");
+  // A chat route or database queries run in a meta framework's own server routes.
+  const serverRoutes = (database || one("llm")) && framework?.kind === "meta";
   const frameworkName = framework?.name ?? selection.framework;
 
   const api: Architecture["api"] = server
     ? { id: server.id, name: server.name, parts: [], kind: "proxied" }
-    : database && framework?.kind === "meta"
+    : serverRoutes
       ? {
           id: selection.framework,
           name: frameworkName,
@@ -99,7 +101,7 @@ export function architecture(
     ...(database && { database: node(database) }),
     ...(auth && { auth: node(auth) }),
     services: picked
-      .filter((m) => m.category === "monitoring" || m.category === "analytics")
+      .filter((m) => ["monitoring", "analytics", "llm"].includes(m.category))
       .map(node),
     ...(deploy && { deploy: node(deploy) }),
     tooling: named(TOOLING),

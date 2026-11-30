@@ -109,6 +109,14 @@ describe("drizzle snapshot", () => {
   });
 });
 
+describe("ai-chat snapshot", () => {
+  it("adds a streaming chat page to Next.js (ts)", async () => {
+    expect(
+      await files("ts", ["ai-chat", "tailwind"], "next"),
+    ).toMatchSnapshot();
+  });
+});
+
 describe("biome snapshots", () => {
   // Biome replaces ESLint + Prettier, so the "everything" snapshots leave it out.
   for (const framework of ["react", "vue", "astro"] as const) {

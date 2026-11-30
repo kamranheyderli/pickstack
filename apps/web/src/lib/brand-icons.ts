@@ -81,6 +81,7 @@ export const moduleIcons: Partial<Record<string, SimpleIcon>> = {
   "chakra-ui": siChakraui,
   mantine: siMantine,
   "claude-code": siClaude,
+  "ai-chat": siClaude,
   cursor: siCursor,
   copilot: siGithubcopilot,
   "github-actions": siGithubactions,

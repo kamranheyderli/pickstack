@@ -1120,6 +1120,12 @@ function backendCombos(): Combo[] {
       modules: ["drizzle", "axios", "biome"],
     },
     {
+      framework: "next",
+      language: "ts",
+      modules: ["ai-chat", "tailwind", "eslint", "prettier"],
+    },
+    { framework: "next", language: "js", modules: ["ai-chat", "biome"] },
+    {
       framework: "nuxt",
       language: "ts",
       modules: ["drizzle", "tailwind", "eslint", "prettier", "seo"],

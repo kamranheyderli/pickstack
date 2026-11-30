@@ -120,6 +120,7 @@
   "category.database": "Database",
   "category.auth": "Authentication",
   "category.monitoring": "Error monitoring",
+  "category.llm": "AI features",
   "category.analytics": "Analytics",
   "ways.title": "Four ways, one project",
   "ways.intro": "Pick whichever suits you: you get the same ready-to-run project.",

@@ -2262,3 +2262,52 @@ describe("mongodb", () => {
     expect(files.get("docker-compose.yml")).toContain("image: mongo:8");
   });
 });
+
+describe("ai-chat", () => {
+  async function project(language: "js" | "ts", modules = ["ai-chat"]) {
+    const result = await generate({
+      name: "acme",
+      framework: "next",
+      language,
+      packageManager: "pnpm",
+      modules,
+    });
+    if (!result.ok) throw new Error(JSON.stringify(result.errors));
+    return result.files;
+  }
+
+  it("streams Claude from a route and renders it with useChat", async () => {
+    const files = await project("ts");
+    const pkg = JSON.parse(files.get("package.json") ?? "");
+    for (const name of ["ai", "@ai-sdk/react", "@ai-sdk/anthropic", "zod"])
+      expect(pkg.dependencies[name]).toBe(knownGoodVersion(name, "next"));
+    const route = files.get("app/api/chat/route.ts") ?? "";
+    expect(route).toContain('model: anthropic("claude-opus-5-5")');
+    expect(route).toContain("toUIMessageStream({ stream: result.stream })");
+    expect(route).toContain("messages: UIMessage[]");
+    const page = files.get("app/chat/page.tsx") ?? "";
+    expect(page.startsWith('"use client";')).toBe(true);
+    expect(page).toContain("useChat()");
+    expect(files.get(".env.example")).toContain("ANTHROPIC_API_KEY=");
+    expect(files.get("README.md")).toContain("## AI chat");
+  });
+
+  it("writes plain JavaScript without types", async () => {
+    const files = await project("js");
+    const route = files.get("app/api/chat/route.js") ?? "";
+    expect(route).not.toContain("type UIMessage");
+    expect(route).toContain("export async function POST(req) {");
+    expect(files.get("app/chat/page.jsx")).toContain("function send(event) {");
+  });
+
+  it("is offered on Next.js only for now", async () => {
+    const result = await generate({
+      name: "acme",
+      framework: "react",
+      language: "ts",
+      packageManager: "pnpm",
+      modules: ["ai-chat"],
+    });
+    expect(result.ok).toBe(false);
+  });
+});

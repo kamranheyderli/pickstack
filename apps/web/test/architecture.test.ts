@@ -56,6 +56,13 @@ describe("architecture", () => {
     expect(arch.database?.name).toBe("PostgreSQL (Drizzle)");
   });
 
+  it("streams an AI chat through server routes to the model", () => {
+    const arch = architecture(selection("next", ["ai-chat"]), ["ai-chat"]);
+    expect(arch.api?.kind).toBe("routes");
+    expect(arch.database).toBeUndefined();
+    expect(arch.services.map((s) => s.name)).toEqual(["AI chat"]);
+  });
+
   it("counts modules pulled in automatically, once", () => {
     const arch = architecture(selection("react", ["shadcn"]), [
       "shadcn",

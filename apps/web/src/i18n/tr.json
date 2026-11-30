@@ -120,6 +120,7 @@
   "category.database": "Veritabanı",
   "category.auth": "Kimlik doğrulama",
   "category.monitoring": "Hata izleme",
+  "category.llm": "Yapay zekâ özellikleri",
   "category.analytics": "Analitik",
   "ways.title": "Dört yol, tek proje",
   "ways.intro": "Hangisi size uygunsa onu seçin: aynı, çalışmaya hazır projeyi alırsınız.",

@@ -120,6 +120,7 @@
   "category.database": "База данных",
   "category.auth": "Аутентификация",
   "category.monitoring": "Мониторинг ошибок",
+  "category.llm": "AI-функции",
   "category.analytics": "Аналитика",
   "ways.title": "Четыре способа, один проект",
   "ways.intro": "Выберите удобный: вы получите один и тот же готовый к запуску проект.",

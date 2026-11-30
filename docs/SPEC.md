@@ -279,6 +279,19 @@ Qeydlər (2026-11, yoxlanılıb):
 - Brauzerdə yoxlanılıb (sorğular ələ keçirilib): ayarlarsız heç nə; Matomo-da ilk baxış və React Router ilə `/about`-a keçid ayrıca `trackPageView` göndərir; Umami-də skript düzgün atributlarla qoşulur.
 - **İmport sırası:** `renderImports` yol seqmentlərini indi adlar kimi müqayisə edir (ilk fərqli hərf yalnız böyük-kiçiklikdə fərqlənirsə böyük əvvəl), Biome 2.6 kimi: `./App.vue`, `./analytics`, `./Banana`. Əvvəl `./analytics` `./App.vue`-dan qabağa düşürdü və `biome check` səhv verirdi.
 
+### 5.6.6 AI funksiyaları
+
+| Modul | Uyğun |
+|---|---|
+| `ai-chat` | Next (Nuxt, SvelteKit və SPA-lar Express ilə növbəti addımdır) |
+
+- **Vercel AI SDK 7** ([Next.js App Router quickstart](https://ai-sdk.dev/docs/getting-started/nextjs-app-router)): `ai` 7, `@ai-sdk/react` 4, `@ai-sdk/anthropic` 4, peer olaraq `zod`.
+- `app/api/chat/route`: `streamText({ model: anthropic("claude-opus-5-5"), system, messages: await convertToModelMessages(messages) })`, cavab `createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) })` ilə axınla qayıdır. `maxDuration = 60`.
+- `app/chat/page`: `"use client"`, `useChat()` (default transport `/api/chat`), `sendMessage({ text })`, `status` göndərmə düyməsini bağlayır. Mesajın mətn hissələri birləşdirilib göstərilir (Biome massiv indeksini `key` kimi qəbul etmir).
+- Açar `ANTHROPIC_API_KEY`: `.env.example`-də boş, yalnız serverdə oxunur. Açar yoxdursa provider `AI_LoadAPIKeyError` atır, stream `error` hissəsi göndərir və səhifə "Is ANTHROPIC_API_KEY set in .env?" deyir (brauzerdə yoxlanılıb).
+- Nav-a `/chat` linki əlavə olunur. Arxitektura görünüşündə Next-in server route-ları API, AI chat xidmət kimi görünür.
+- Yeni `llm` kateqoriyası: mövcud `ai` kateqoriyası agent konfiqləri üçündür və müqayisə səhifələri onu alternativlər kimi cütləşdirir.
+
 ### 5.7 Test
 
 | Modul | Uyğun |

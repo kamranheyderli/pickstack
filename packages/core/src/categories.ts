@@ -29,6 +29,7 @@ export const categoryOrder: readonly Category[] = [
   "auth",
   "monitoring",
   "analytics",
+  "llm",
   "testing",
   "quality",
   "seo",

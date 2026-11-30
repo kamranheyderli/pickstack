@@ -1307,6 +1307,36 @@ export const tradeoffs: Readonly<Record<string, Tradeoffs>> = {
       ),
     ],
   },
+  "ai-chat": {
+    pros: [
+      l(
+        "Streaming chat in two files: a route on the server and a page with useChat.",
+        "İki faylda axınlı chat: serverdə route, useChat ilə səhifə.",
+        "Потоковый чат в двух файлах: route на сервере и страница с useChat.",
+        "İki dosyada akışlı sohbet: sunucuda route, useChat ile sayfa.",
+      ),
+      l(
+        "The AI SDK swaps models or providers in one line; the key stays on the server.",
+        "AI SDK modeli və ya provayderi bir sətirdə dəyişir; açar serverdə qalır.",
+        "AI SDK меняет модель или провайдера одной строкой; ключ остаётся на сервере.",
+        "AI SDK modeli veya sağlayıcıyı tek satırda değiştirir; anahtar sunucuda kalır.",
+      ),
+    ],
+    cons: [
+      l(
+        "Needs an Anthropic API key, and every answer is billed per token.",
+        "Anthropic API açarı lazımdır və hər cavab token üzrə ödənilir.",
+        "Нужен API-ключ Anthropic, и каждый ответ оплачивается по токенам.",
+        "Anthropic API anahtarı gerekir ve her yanıt token başına ücretlenir.",
+      ),
+      l(
+        "No sign-in or rate limit: add them before you put it online.",
+        "Giriş və limit yoxdur: saytı yayımlamazdan əvvəl əlavə et.",
+        "Нет входа и лимитов: добавьте их до публикации.",
+        "Giriş veya hız sınırı yok: yayına almadan önce ekleyin.",
+      ),
+    ],
+  },
   vercel: {
     pros: [
       l(

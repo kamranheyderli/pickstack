@@ -68,6 +68,10 @@ const shared: VersionSet = {
   // Better Auth's MongoDB adapter takes the driver's `Db`; mongoose 9.13 bundles the same 7.9 line.
   mongodb: "^7.9.1",
   "better-auth": "^1.7.28",
+  // AI SDK 7: `ai` streams on the server, the framework hook renders it, one provider package.
+  ai: "^7.0.185",
+  "@ai-sdk/react": "^4.0.190",
+  "@ai-sdk/anthropic": "^4.0.112",
   // Sentry's browser SDKs move in lockstep; one version for every framework package.
   "@sentry/react": "^11.19.0",
   "@sentry/vue": "^11.19.0",
