@@ -136,4 +136,19 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 `;

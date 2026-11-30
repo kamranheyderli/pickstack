@@ -18,7 +18,9 @@ export type ClassKey =
   | "heading"
   | "chips"
   | "chip"
-  | "steps";
+  | "steps"
+  | "demos"
+  | "demo";
 
 export type DemoClasses = Record<ClassKey, string>;
 
@@ -38,6 +40,8 @@ const tailwindClasses: DemoClasses = {
   chips: "flex flex-wrap gap-2",
   chip: "inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400",
   steps: "list-decimal space-y-1 pl-5 text-slate-600",
+  demos: "grid w-full max-w-4xl gap-10 md:grid-cols-2",
+  demo: "flex flex-col items-center gap-3",
 };
 
 /** Class names matching `templates/plain-css.ts`. */
@@ -57,6 +61,8 @@ const plainClasses: DemoClasses = {
   chips: "chips",
   chip: "chip",
   steps: "steps",
+  demos: "demos",
+  demo: "demo",
 };
 
 export function demoClasses(model: ProjectModel): DemoClasses {

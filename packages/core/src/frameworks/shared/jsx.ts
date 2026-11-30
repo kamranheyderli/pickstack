@@ -9,7 +9,7 @@ import type {
 } from "../../types";
 import { aboutText, type DemoClasses } from "./demo";
 import { jsxGuideImports, jsxSyntax, stackConst, stackGuide } from "./guide";
-import { widgetElements, widgetImports } from "./widgets";
+import { demoSection, widgetImports } from "./widgets";
 import { writeFileRoutes } from "./tanstack";
 
 /** JSX demo components shared by React, Preact and Solid; they differ in the class attribute. */
@@ -111,8 +111,10 @@ export function jsxSingleApp(
       ),
       3,
     ),
-    "      <Counter />",
-    ...widgetElements(model, 3),
+    ...indent(
+      demoSection(model, ctx, "Counter", (c) => `<${c} />`, attr),
+      3,
+    ),
     ...indent(remote.element, 3),
     "    </main>",
     "  );",
@@ -193,8 +195,10 @@ export function jsxPage(
         ),
         3,
       ),
-      "      <Counter />",
-      ...widgetElements(model, 3),
+      ...indent(
+        demoSection(model, ctx, "Counter", (c) => `<${c} />`, attr),
+        3,
+      ),
       ...indent(remote.element, 3),
       "    </section>",
       "  );",

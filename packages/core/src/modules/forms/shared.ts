@@ -69,6 +69,12 @@ const yupValidator: Validator = {
 };
 
 /** Yup when the `yup` module is picked; Zod otherwise (also when `zod` is picked explicitly). */
+/** The form demo's heading: the form library and, if picked, the schema library. */
+export function formTitle(library: string, ctx: Ctx): string {
+  const schema = ctx.has("zod") ? " + Zod" : ctx.has("yup") ? " + Yup" : "";
+  return `Form · ${library}${schema}`;
+}
+
 export function validator(ctx: Ctx): Validator {
   return ctx.has("yup") ? yupValidator : zodValidator;
 }

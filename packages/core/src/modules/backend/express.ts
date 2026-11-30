@@ -64,7 +64,7 @@ export function connectApi(model: ProjectModel, ctx: Ctx, name: string): void {
   model.apiProxy = `http://localhost:${SERVER_PORT}`;
   for (const [path, content] of apiWidget(model, ctx))
     model.files.set(path, content);
-  model.demo.widgets.push(API_WIDGET);
+  model.demo.widgets.push({ component: API_WIDGET, title: `API · ${name}` });
   model.readme.stack.push(name);
   model.readme.sections.push({
     title: "API",

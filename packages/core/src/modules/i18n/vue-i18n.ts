@@ -69,7 +69,10 @@ export const vueI18n: Module = {
         "</template>",
       ]),
     );
-    model.demo.widgets.push(I18N_WIDGET);
+    model.demo.widgets.push({
+      component: I18N_WIDGET,
+      title: "Translations · vue-i18n",
+    });
     model.readme.stack.push("Vue I18n");
   },
 };

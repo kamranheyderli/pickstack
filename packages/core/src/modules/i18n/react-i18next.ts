@@ -80,7 +80,10 @@ export const reactI18next: Module = {
         "}",
       ]),
     );
-    model.demo.widgets.push(I18N_WIDGET);
+    model.demo.widgets.push({
+      component: I18N_WIDGET,
+      title: "Translations · react-i18next",
+    });
     model.readme.stack.push("i18next");
   },
 };

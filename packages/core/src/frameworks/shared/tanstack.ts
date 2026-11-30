@@ -3,7 +3,7 @@ import type { Ctx, ProjectModel, RouteSpec } from "../../types";
 import { aboutText, type DemoClasses } from "./demo";
 import type { ClassAttr } from "./jsx";
 import { jsxGuideImports, jsxSyntax, stackConst, stackGuide } from "./guide";
-import { widgetElements, widgetImports } from "./widgets";
+import { demoSection, widgetImports } from "./widgets";
 
 /**
  * TanStack Router file-based routes: `src/routes/` plus the route tree its Vite plugin
@@ -189,8 +189,10 @@ export function writeFileRoutes(
                 ),
                 3,
               ),
-              "      <Counter />",
-              ...widgetElements(model, 3),
+              ...indent(
+                demoSection(model, ctx, "Counter", (c) => `<${c} />`, attr),
+                3,
+              ),
             ]
           : [
               `      <h1 ${attr}="${cls.title}">${route.label}</h1>`,

@@ -4,6 +4,7 @@ import {
   FORM_WIDGET,
   copy,
   formClasses,
+  formTitle,
   type FormClasses,
   type Validator,
   validator,
@@ -371,7 +372,10 @@ export const tanstackForm: Module = {
               ? [[`src/lib/${FORM_WIDGET}.svelte`, svelteFile(ctx, pkg, c, v)]]
               : angularFiles(pkg, c, v);
     for (const [path, content] of files) model.files.set(path, content);
-    model.demo.widgets.push(FORM_WIDGET);
+    model.demo.widgets.push({
+      component: FORM_WIDGET,
+      title: formTitle("TanStack Form", ctx),
+    });
     model.readme.stack.push("TanStack Form", v.name);
   },
 };

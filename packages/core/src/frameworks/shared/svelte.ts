@@ -74,6 +74,8 @@ export interface SvelteHomeExtras {
   setup?: string[];
   /** Markup under the title, before the counter (the stack guide). */
   guide?: string[];
+  /** The counter and widgets with their headings (`demoSection`); just `<Counter />` without. */
+  demos?: string[];
 }
 
 export function svelteHome(
@@ -93,8 +95,7 @@ export function svelteHome(
     `<${tag} class="${tag === "main" ? cls.main : cls.page}">`,
     `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
     ...indent(extras.guide ?? []),
-    "  <Counter />",
-    ...widgets.map((name) => `  <${name} />`),
+    ...indent(extras.demos ?? ["<Counter />"]),
     `</${tag}>`,
   ];
   for (const provider of [...providers].reverse()) {

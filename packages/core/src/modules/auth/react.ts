@@ -118,5 +118,8 @@ export function reactAuth(model: ProjectModel, ctx: Ctx): void {
       "}",
     ]),
   );
-  model.demo.widgets.push(AUTH_WIDGET);
+  model.demo.widgets.push({
+    component: AUTH_WIDGET,
+    title: "Sign-in · Better Auth",
+  });
 }

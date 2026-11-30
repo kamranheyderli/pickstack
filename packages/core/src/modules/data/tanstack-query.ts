@@ -261,7 +261,10 @@ export const tanstackQuery: Module = {
     )) {
       model.files.set(path, content);
     }
-    model.demo.widgets.push(WIDGET);
+    model.demo.widgets.push({
+      component: WIDGET,
+      title: "Data fetching · TanStack Query",
+    });
     model.demo.stackJson = "public/stack.json";
     model.readme.stack.push("TanStack Query");
   },

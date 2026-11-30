@@ -10,6 +10,7 @@ import {
   svelteHome,
 } from "../shared/svelte";
 import { stackConst, stackGuide } from "../shared/guide";
+import { demoSection } from "../shared/widgets";
 import { svelteCounterTest } from "../shared/testing";
 import { plainViteConfig } from "../shared/vite";
 
@@ -131,7 +132,8 @@ export const svelteAdapter: FrameworkAdapter = {
     model.files.set(
       "src/App.svelte",
       svelteHome(ctx, cls, "./lib/Counter.svelte", "main", undefined, {
-        widgets: model.demo.widgets,
+        widgets: model.demo.widgets.map((w) => w.component),
+        demos: demoSection(model, ctx, "Counter", (c) => `<${c} />`),
         providers: model.entry.providers,
         setup: [
           ...model.entry.setup,

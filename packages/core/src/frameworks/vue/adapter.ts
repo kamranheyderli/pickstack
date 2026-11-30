@@ -1,5 +1,6 @@
 import { file, indent, json, renderImports } from "../../engine/code";
 import { stackConst, stackGuide } from "../shared/guide";
+import { demoSection } from "../shared/widgets";
 import { createModel } from "../../engine/model";
 import type {
   Ctx,
@@ -142,7 +143,10 @@ export const vueAdapter: FrameworkAdapter = {
           [
             // Sorted like the formatters sort them (Biome's organizeImports checks it).
             ...renderImports(
-              ["CounterCard", ...model.demo.widgets].map((name) => ({
+              [
+                "CounterCard",
+                ...model.demo.widgets.map((w) => w.component),
+              ].map((name) => ({
                 from: `./components/${name}.vue`,
                 default: name,
               })),
@@ -154,8 +158,9 @@ export const vueAdapter: FrameworkAdapter = {
             `<main class="${cls.main}">`,
             `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
             ...indent(stackGuide(model, ctx, "vue", "src/App.vue")),
-            "  <CounterCard />",
-            ...model.demo.widgets.map((name) => `  <${name} />`),
+            ...indent(
+              demoSection(model, ctx, "CounterCard", (c) => `<${c} />`),
+            ),
             "</main>",
           ]),
         ),
@@ -339,10 +344,12 @@ function view(
       [
         // Sorted like the formatters sort them (Biome's organizeImports checks it).
         ...renderImports(
-          ["CounterCard", ...model.demo.widgets].map((name) => ({
-            from: `../components/${name}.vue`,
-            default: name,
-          })),
+          ["CounterCard", ...model.demo.widgets.map((w) => w.component)].map(
+            (name) => ({
+              from: `../components/${name}.vue`,
+              default: name,
+            }),
+          ),
         ),
         "",
         ...stackConst(ctx),
@@ -353,8 +360,7 @@ function view(
         ...indent(
           stackGuide(model, ctx, "vue", `src/views/${route.component}.vue`),
         ),
-        "  <CounterCard />",
-        ...model.demo.widgets.map((name) => `  <${name} />`),
+        ...indent(demoSection(model, ctx, "CounterCard", (c) => `<${c} />`)),
         "</section>",
       ],
     );

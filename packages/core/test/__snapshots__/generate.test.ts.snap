@@ -1309,9 +1309,26 @@ export class About {}
       <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
     </ol>
   </div>
-  <app-counter />
-  <app-stack-list />
-  <app-signup-form />
+  <div class="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+    <section class="flex flex-col items-center gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Counter
+      </h2>
+      <app-counter />
+    </section>
+    <section class="flex flex-col items-center gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Data fetching · TanStack Query
+      </h2>
+      <app-stack-list />
+    </section>
+    <section class="flex flex-col items-center gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Form · TanStack Form + Zod
+      </h2>
+      <app-signup-form />
+    </section>
+  </div>
 </section>
 ",
   "src/app/pages/home/home.ts": "import { Component } from "@angular/core";
@@ -1958,6 +1975,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "tsconfig.app.json": "{
@@ -4243,6 +4275,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "tsconfig.json": "{
   "extends": "astro/tsconfigs/base",
@@ -4579,6 +4626,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "tsconfig.json": "{
@@ -4950,9 +5012,20 @@ export default function App() {
           </li>
         </ol>
       </div>
-      <Counter />
-      <ApiGreeting />
-      <AuthPanel />
+      <div className="demos">
+        <section className="demo">
+          <h2 className="heading">Counter</h2>
+          <Counter />
+        </section>
+        <section className="demo">
+          <h2 className="heading">API · Express</h2>
+          <ApiGreeting />
+        </section>
+        <section className="demo">
+          <h2 className="heading">Sign-in · Better Auth</h2>
+          <AuthPanel />
+        </section>
+      </div>
     </main>
   );
 }
@@ -5255,6 +5328,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .form {
@@ -6775,8 +6863,16 @@ export default function App() {
           </li>
         </ol>
       </div>
-      <Counter />
-      <ApiGreeting />
+      <div className="demos">
+        <section className="demo">
+          <h2 className="heading">Counter</h2>
+          <Counter />
+        </section>
+        <section className="demo">
+          <h2 className="heading">API · Express</h2>
+          <ApiGreeting />
+        </section>
+      </div>
     </main>
   );
 }
@@ -6964,6 +7060,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "web/src/main.tsx" => "import { StrictMode } from "react";
@@ -7325,6 +7436,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "host/src/main.tsx": "import { StrictMode } from "react";
@@ -7804,8 +7930,16 @@ export default function App() {
           </li>
         </ol>
       </div>
-      <Counter />
-      <ApiGreeting />
+      <div className="demos">
+        <section className="demo">
+          <h2 className="heading">Counter</h2>
+          <Counter />
+        </section>
+        <section className="demo">
+          <h2 className="heading">API · NestJS</h2>
+          <ApiGreeting />
+        </section>
+      </div>
     </main>
   );
 }
@@ -7993,6 +8127,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "web/src/main.tsx" => "import { StrictMode } from "react";
@@ -10861,6 +11010,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "app/layout.jsx": "import Link from "next/link";
 import "./globals.css";
@@ -11183,6 +11347,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "app/layout.tsx": "import type { Metadata } from "next";
@@ -13942,6 +14121,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "app/components/CounterCard.vue": "<script setup>
 import { ref } from "vue";
@@ -14225,6 +14419,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "app/components/CounterCard.vue": "<script setup lang="ts">
@@ -16585,6 +16794,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "src/main.jsx": "import { render } from "preact";
 import App from "./App";
@@ -16882,6 +17106,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "src/main.tsx": "import { render } from "preact";
@@ -18430,10 +18669,32 @@ export default function Home() {
           </li>
         </ol>
       </div>
-      <Counter />
-      <StackList />
-      <SignupForm />
-      <LanguageSwitcher />
+      <div className="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Counter · Redux Toolkit
+          </h2>
+          <Counter />
+        </section>
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Data fetching · TanStack Query
+          </h2>
+          <StackList />
+        </section>
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Form · TanStack Form + Zod
+          </h2>
+          <SignupForm />
+        </section>
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Translations · react-i18next
+          </h2>
+          <LanguageSwitcher />
+        </section>
+      </div>
     </section>
   );
 }
@@ -20021,10 +20282,32 @@ export default function Home() {
           </li>
         </ol>
       </div>
-      <Counter />
-      <StackList />
-      <SignupForm />
-      <LanguageSwitcher />
+      <div className="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Counter · Redux Toolkit
+          </h2>
+          <Counter />
+        </section>
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Data fetching · TanStack Query
+          </h2>
+          <StackList />
+        </section>
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Form · TanStack Form + Zod
+          </h2>
+          <SignupForm />
+        </section>
+        <section className="flex flex-col items-center gap-3">
+          <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Translations · react-i18next
+          </h2>
+          <LanguageSwitcher />
+        </section>
+      </div>
     </section>
   );
 }
@@ -20454,6 +20737,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "src/main.jsx": "import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -20758,6 +21056,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "src/main.tsx": "import { StrictMode } from "react";
@@ -21234,6 +21547,21 @@ a.chip:hover {
   color: $muted;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "tsconfig.app.json": "{
   "extends": "./tsconfig.json",
@@ -21566,6 +21894,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: $muted;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "src/main.tsx": "import { StrictMode } from "react";
@@ -22548,9 +22891,26 @@ export default function Home() {
           </li>
         </ol>
       </div>
-      <Counter />
-      <StackList />
-      <SignupForm />
+      <div class="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+        <section class="flex flex-col items-center gap-3">
+          <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Counter
+          </h2>
+          <Counter />
+        </section>
+        <section class="flex flex-col items-center gap-3">
+          <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Data fetching · TanStack Query
+          </h2>
+          <StackList />
+        </section>
+        <section class="flex flex-col items-center gap-3">
+          <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Form · TanStack Form + Zod
+          </h2>
+          <SignupForm />
+        </section>
+      </div>
     </section>
   );
 }
@@ -23616,9 +23976,26 @@ export default function Home() {
           </li>
         </ol>
       </div>
-      <Counter />
-      <StackList />
-      <SignupForm />
+      <div class="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+        <section class="flex flex-col items-center gap-3">
+          <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Counter
+          </h2>
+          <Counter />
+        </section>
+        <section class="flex flex-col items-center gap-3">
+          <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Data fetching · TanStack Query
+          </h2>
+          <StackList />
+        </section>
+        <section class="flex flex-col items-center gap-3">
+          <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+            Form · TanStack Form + Zod
+          </h2>
+          <SignupForm />
+        </section>
+      </div>
     </section>
   );
 }
@@ -24057,6 +24434,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "src/index.jsx": "/* @refresh reload */
 import { render } from "solid-js/web";
@@ -24360,6 +24752,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "src/index.tsx": "/* @refresh reload */
@@ -25222,9 +25629,32 @@ Sitemap: https://example.com/sitemap.xml
         <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
       </ol>
     </div>
-    <Counter />
-    <StackList />
-    <SignupForm />
+    <div class="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Counter
+        </h2>
+        <Counter />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Data fetching · TanStack Query
+        </h2>
+        <StackList />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Form · TanStack Form + Zod
+        </h2>
+        <SignupForm />
+      </section>
+    </div>
   </main>
 </QueryClientProvider>
 ",
@@ -26649,9 +27079,32 @@ Sitemap: https://example.com/sitemap.xml
         <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
       </ol>
     </div>
-    <Counter />
-    <StackList />
-    <SignupForm />
+    <div class="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Counter
+        </h2>
+        <Counter />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Data fetching · TanStack Query
+        </h2>
+        <StackList />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Form · TanStack Form + Zod
+        </h2>
+        <SignupForm />
+      </section>
+    </div>
   </main>
 </QueryClientProvider>
 ",
@@ -27633,6 +28086,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "src/lib/Counter.svelte": "<script>
   let count = $state(0);
@@ -27915,6 +28383,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "src/lib/Counter.svelte": "<script lang="ts">
@@ -30977,6 +31460,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "static/robots.txt": "# allow crawling everything by default
 User-agent: *
@@ -31308,6 +31806,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "static/robots.txt": "# allow crawling everything by default
 User-agent: *
@@ -31587,6 +32100,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "src/main.tsx": "import { createRouter, RouterProvider } from "@tanstack/react-router";
@@ -32050,6 +32578,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "src/index.tsx": "/* @refresh reload */
 import { createRouter, RouterProvider } from "@tanstack/solid-router";
@@ -32506,6 +33049,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "apps/web/app/layout.tsx": "import type { Metadata } from "next";
@@ -33077,6 +33635,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "apps/web/src/main.tsx": "import { StrictMode } from "react";
@@ -34679,10 +35252,40 @@ const stack = [
         <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
       </ol>
     </div>
-    <CounterCard />
-    <StackList />
-    <SignupForm />
-    <LanguageSwitcher />
+    <div class="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Counter · Pinia
+        </h2>
+        <CounterCard />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Data fetching · TanStack Query
+        </h2>
+        <StackList />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Form · TanStack Form + Zod
+        </h2>
+        <SignupForm />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Translations · vue-i18n
+        </h2>
+        <LanguageSwitcher />
+      </section>
+    </div>
   </section>
 </template>
 ",
@@ -36296,10 +36899,40 @@ const stack = [
         <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
       </ol>
     </div>
-    <CounterCard />
-    <StackList />
-    <SignupForm />
-    <LanguageSwitcher />
+    <div class="grid w-full max-w-4xl gap-10 md:grid-cols-2">
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Counter · Pinia
+        </h2>
+        <CounterCard />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Data fetching · TanStack Query
+        </h2>
+        <StackList />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Form · TanStack Form + Zod
+        </h2>
+        <SignupForm />
+      </section>
+      <section class="flex flex-col items-center gap-3">
+        <h2
+          class="text-xs font-semibold tracking-wider text-slate-500 uppercase"
+        >
+          Translations · vue-i18n
+        </h2>
+        <LanguageSwitcher />
+      </section>
+    </div>
   </section>
 </template>
 ",
@@ -36692,6 +37325,21 @@ a.chip:hover {
   color: #475569;
   line-height: 1.75;
 }
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
 ",
   "src/components/CounterCard.vue": "<script setup>
 import { ref } from "vue";
@@ -36982,6 +37630,21 @@ a.chip:hover {
   padding-left: 1.25rem;
   color: #475569;
   line-height: 1.75;
+}
+
+.demos {
+  width: 100%;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2.5rem;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
 }
 ",
   "src/components/CounterCard.vue": "<script setup lang="ts">

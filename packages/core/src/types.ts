@@ -259,6 +259,13 @@ export interface ServerSpec {
   setup: string[];
 }
 
+/** A component on the home page that shows one module at work, with what it shows. */
+export interface DemoWidget {
+  component: string;
+  /** Heading above it, e.g. "Sign-in · Better Auth". */
+  title: string;
+}
+
 export interface ProjectModel {
   files: Map<string, string>;
   pkg: {
@@ -318,7 +325,7 @@ export interface ProjectModel {
      * components: `components/<Name>` (JSX, Vue), `lib/<Name>.svelte`, Angular
      * `app/components/<kebab-name>/`.
      */
-    widgets: string[];
+    widgets: DemoWidget[];
     /** Pages a module adds (e.g. `/todos`), linked from the nav after the built-in ones. */
     links: { path: string; label: string }[];
     /** Where `finalize` serves the stack list as JSON (a data-fetching demo reads it). */

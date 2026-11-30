@@ -1,6 +1,6 @@
 import { file, renderImports } from "../../engine/code";
 import type { Module } from "../../types";
-import { FORM_WIDGET, copy, formClasses, validator } from "./shared";
+import { FORM_WIDGET, copy, formClasses, formTitle, validator } from "./shared";
 
 /**
  * React Hook Form with the Zod or Yup resolver: a `SignupForm` under the counter with one
@@ -75,7 +75,10 @@ export const reactHookForm: Module = {
         "}",
       ]),
     );
-    model.demo.widgets.push(FORM_WIDGET);
+    model.demo.widgets.push({
+      component: FORM_WIDGET,
+      title: formTitle("React Hook Form", ctx),
+    });
     model.readme.stack.push("React Hook Form", v.name);
   },
 };

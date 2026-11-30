@@ -1,5 +1,6 @@
 import { file, indent, json, kebab, renderImports } from "../../engine/code";
 import { stackConst, stackGuide } from "../shared/guide";
+import { demoSection } from "../shared/widgets";
 import { createModel } from "../../engine/model";
 import { staticHeadTags } from "../shared/seo";
 import type {
@@ -176,10 +177,10 @@ export const angularAdapter: FrameworkAdapter = {
       component(
         "app-home",
         "Home",
-        ["Counter", ...model.demo.widgets],
+        ["Counter", ...model.demo.widgets.map((w) => w.component)],
         [
           { from: "../../components/counter/counter", named: ["Counter"] },
-          ...model.demo.widgets.map((name) => ({
+          ...model.demo.widgets.map(({ component: name }) => ({
             from: `../../components/${kebab(name)}/${kebab(name)}`,
             named: [name],
           })),
@@ -195,8 +196,9 @@ export const angularAdapter: FrameworkAdapter = {
         ...indent(
           stackGuide(model, ctx, "angular", "src/app/pages/home/home.html"),
         ),
-        "  <app-counter />",
-        ...model.demo.widgets.map((name) => `  <app-${kebab(name)} />`),
+        ...indent(
+          demoSection(model, ctx, "Counter", (c) => `<app-${kebab(c)} />`),
+        ),
         "</section>",
       ]),
     );
