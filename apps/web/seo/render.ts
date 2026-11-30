@@ -1,5 +1,6 @@
 import {
   frameworkCatalog,
+  getTradeoffs,
   knownGoodRanges,
   type FrameworkId,
 } from "@stackforge/core";
@@ -180,6 +181,16 @@ ${opts.jsonLd ? `<script type="application/ld+json">${opts.jsonLd}</script>` : "
 `;
 }
 
+/** A module page's "Why pick it" section: its pros and cons from core's tradeoffs. */
+function tradeoffsSection(page: StackPage): string {
+  const tradeoffs = page.module && getTradeoffs(page.module.id);
+  if (!page.module || !tradeoffs) return "";
+  const list = (points: { en: string }[]) =>
+    `<ul>${points.map((p) => `<li>${escape(p.en)}</li>`).join("")}</ul>`;
+  return `<h2>Why pick ${escape(page.module.name)}</h2>
+<div class="tradeoffs"><div><h3>Pros</h3>${list(tradeoffs.pros)}</div><div><h3>Cons</h3>${list(tradeoffs.cons)}</div></div>`;
+}
+
 export async function renderPage(
   page: StackPage,
   site: string,
@@ -220,6 +231,7 @@ export async function renderPage(
 <h1>${escape(page.heading)}</h1>
 <p class="lead">${escape(page.intro)}</p>
 <div class="cta"><pre class="command"><b>$</b> ${escape(page.command)}</pre><a class="button" href="${page.configurator}">Customize in the configurator</a></div>
+${tradeoffsSection(page)}
 ${packages}
 ${added}
 ${changed}
@@ -352,6 +364,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .diff span{display:block}.diff i{display:inline-block;width:18px;font-style:normal;color:#ffffff4d;user-select:none}
 .diff .add{background:#10b98126}.diff .add i{color:#34d399}.diff .del{background:#ef444426;color:#e6e6ef99}.diff .del i{color:#f87171}
 .diff .skip{color:#9b9ba8;font-size:12px;padding:2px 0}
+.tradeoffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.tradeoffs>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}.tradeoffs h3{margin:0 0 6px;font-size:15px}.tradeoffs ul{margin:0;padding-left:18px}
 .files{columns:2 220px;padding-left:18px;font-size:14px}
 .related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink)}
 .related a:hover{border-color:var(--accent)}

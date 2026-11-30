@@ -13,6 +13,22 @@ const pages = await stackPages();
 const fakeHighlight = async () => null;
 
 describe("SEO pages", () => {
+  it("say why to pick a module, and not on framework pages", async () => {
+    const zustand = pages.find((p) => p.path === "/stacks/react/zustand/");
+    const react = pages.find((p) => p.path === "/stacks/react/");
+    if (!zustand || !react) throw new Error("pages missing");
+    const html = await renderPage(
+      zustand,
+      "https://example.dev",
+      fakeHighlight,
+    );
+    expect(html).toContain("<h2>Why pick Zustand</h2>");
+    expect(html).toContain("Tiny and simple: a hook, no Provider.");
+    expect(
+      await renderPage(react, "https://example.dev", fakeHighlight),
+    ).not.toContain("Why pick");
+  });
+
   it("list every pinned version, grouped by framework", () => {
     const html = renderVersions("https://example.dev", "2026-11-30");
     expect(html).toContain(
