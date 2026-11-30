@@ -24,6 +24,7 @@ describe("SEO pages", () => {
     );
     expect(html).toContain("<h2>Why pick Zustand</h2>");
     expect(html).toContain("Tiny and simple: a hook, no Provider.");
+    expect(html).toContain("npx create-pickstack@latest add zustand");
     expect(
       await renderPage(react, "https://example.dev", fakeHighlight),
     ).not.toContain("Why pick");

@@ -217,6 +217,8 @@
   "compare.use": "Diğer stack'e geç",
   "info.pros": "Neden seçmeli",
   "info.cons": "Bedeli ne",
+  "info.addLater": "pickstack ile oluşturulmuş bir projen var mı?",
+  "info.addLaterHint": "Projenin içinde çalıştır. Değiştirdiğin dosyaların üzerine asla yazılmaz.",
   "download.short": "ZIP",
   "mobile.picked": "{count} seçili",
   "mobile.viewFiles": "Dosyalara bak",

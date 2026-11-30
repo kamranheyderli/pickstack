@@ -235,8 +235,49 @@ export function ModuleInfoDialog({
               )}
             </>
           )}
+          <AddCommand id={mod.id} />
         </div>
       )}
     </dialog>
+  );
+}
+
+/** The command that adds this module to a project pickstack created earlier. */
+function AddCommand({ id }: { id: string }) {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  const command = `npx create-pickstack@latest add ${id}`;
+  return (
+    <section className="flex flex-col gap-1.5 border-t border-line pt-4">
+      <h3 className="m-0 text-xs font-medium tracking-wider text-muted uppercase">
+        {t("info.addLater")}
+      </h3>
+      <div className="flex min-w-0 items-center gap-1 rounded-lg border border-white/10 bg-code py-1 pr-1 pl-3">
+        <code
+          className="min-w-0 flex-1 truncate font-mono text-xs text-code-ink"
+          title={command}
+        >
+          <span className="text-emerald-400 select-none">$ </span>
+          {command}
+        </code>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(command);
+              setCopied(true);
+            } catch {
+              setCopied(false);
+            }
+          }}
+          aria-label={t("command.copy")}
+          title={t("command.copy")}
+          className="cursor-pointer rounded-md p-1.5 text-code-ink/70 hover:text-code-ink focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <UiIcon name={copied ? "check" : "copy"} size={14} />
+        </button>
+      </div>
+      <p className="m-0 text-xs text-muted">{t("info.addLaterHint")}</p>
+    </section>
   );
 }

@@ -217,6 +217,8 @@
   "compare.use": "Digər stack-ə keç",
   "info.pros": "Niyə seçməli",
   "info.cons": "Nəyə başa gəlir",
+  "info.addLater": "pickstack ilə yaradılmış layihən artıq var?",
+  "info.addLaterHint": "Layihənin içində işlət. Dəyişdirdiyin fayllar heç vaxt üzərinə yazılmır.",
   "download.short": "ZIP",
   "mobile.picked": "{count} seçilib",
   "mobile.viewFiles": "Fayllara bax",

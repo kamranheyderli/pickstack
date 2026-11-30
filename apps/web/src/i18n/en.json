@@ -217,6 +217,8 @@
   "compare.use": "Switch to the other stack",
   "info.pros": "Why pick it",
   "info.cons": "What it costs",
+  "info.addLater": "Already have a project from pickstack?",
+  "info.addLaterHint": "Run it inside the project. Files you edited are never overwritten.",
   "download.short": "ZIP",
   "mobile.picked": "{count} picked",
   "mobile.viewFiles": "View files",

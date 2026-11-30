@@ -181,6 +181,12 @@ ${opts.jsonLd ? `<script type="application/ld+json">${opts.jsonLd}</script>` : "
 `;
 }
 
+/** A module page: how to add it to a project pickstack created earlier. */
+function addLater(page: StackPage): string {
+  if (!page.module) return "";
+  return `<p class="add-later">Already have a project from pickstack? Add ${escape(page.module.name)} to it from inside the project: <code>npx create-pickstack@latest add ${escape(page.module.id)}</code>. Files you edited are never overwritten.</p>`;
+}
+
 /** A module page's "Why pick it" section: its pros and cons from core's tradeoffs. */
 function tradeoffsSection(page: StackPage): string {
   const tradeoffs = page.module && getTradeoffs(page.module.id);
@@ -237,6 +243,7 @@ export async function renderPage(
 <h1>${escape(page.heading)}</h1>
 <p class="lead">${escape(page.intro)}</p>
 <div class="cta"><pre class="command"><b>$</b> ${escape(page.command)}</pre><a class="button" href="${page.configurator}">Customize in the configurator</a></div>
+${addLater(page)}
 ${tradeoffsSection(page)}
 ${comparisons}
 ${packages}
@@ -373,6 +380,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .diff .add{background:#10b98126}.diff .add i{color:#34d399}.diff .del{background:#ef444426;color:#e6e6ef99}.diff .del i{color:#f87171}
 .diff .skip{color:#9b9ba8;font-size:12px;padding:2px 0}
 .tradeoffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.tradeoffs>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}.tradeoffs h3{margin:0 0 6px;font-size:15px}.tradeoffs ul{margin:0;padding-left:18px}.tradeoffs h4{margin:10px 0 4px;font-size:13px;color:var(--muted);font-weight:500}.tradeoffs table{margin-bottom:8px}.tradeoffs .command{margin:12px 0 6px}.tradeoffs p{margin:6px 0 0;font-size:14px}.paths{padding-left:18px;font-size:13px;margin:0}
+.add-later{margin:-8px 0 8px;font-size:14px;color:var(--muted)}.add-later code{color:var(--ink)}
 .files{columns:2 220px;padding-left:18px;font-size:14px}
 .related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none;color:var(--ink)}
 .related a:hover{border-color:var(--accent)}

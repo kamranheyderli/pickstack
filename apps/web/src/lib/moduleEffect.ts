@@ -1,5 +1,6 @@
 import {
   getModule,
+  MANIFEST_PATH,
   singleSelectCategories,
   type Selection,
   type ValidationError,
@@ -66,6 +67,8 @@ export async function moduleEffect(
   const changed: string[] = [];
   const packages = new Set<string>();
   for (const [path, content] of withIt.files) {
+    // The manifest changes with every pick; it says nothing about the module.
+    if (path === MANIFEST_PATH) continue;
     const old = before.get(path);
     if (old === undefined) added.push(path);
     else if (old !== content) changed.push(path);

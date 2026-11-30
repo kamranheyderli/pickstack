@@ -57,13 +57,32 @@ The web configurator shows the exact command for any selection.
 | `--no-git`             | skip `git init`                                                                              |
 | `--list`               | list frameworks and modules                                                                  |
 
+## Add modules later
+
+Every project has a `pickstack.json` that records what it was created with. Inside the project, add modules at any time:
+
+```bash
+npx create-pickstack@latest add zustand vitest
+npx create-pickstack@latest add tailwind --dry-run   # show what would change, write nothing
+```
+
+New files are written and generated files you never edited are updated. An edited `package.json` keeps your changes and gets the new dependencies and scripts. A file you edited is left as it is: its new version is saved beside it as `<file>.pickstack`, for you to merge. Modules that move the app into a folder (`express`, `nestjs`, `turborepo`, `module-federation`) need a new project.
+
+| Option             |                                              |
+| ------------------ | -------------------------------------------- |
+| `-d, --dir <path>` | the project (default: the current directory) |
+| `--dry-run`        | show the plan, write nothing                 |
+| `-y, --yes`        | write without asking                         |
+| `--no-install`     | skip installing the new packages             |
+
 ## For AI agents (MCP)
 
-`create-pickstack --mcp` runs an MCP server over stdio, so Claude Code, Cursor or any MCP client can create projects for you. It has three tools:
+`create-pickstack --mcp` runs an MCP server over stdio, so Claude Code, Cursor or any MCP client can create projects for you. It has four tools:
 
 - `list_options`: the frameworks, presets and modules, with what each supports and conflicts with.
 - `preview_project`: the files a selection produces, without writing anything.
 - `create_project`: writes the project to a folder, with optional `git init` and install.
+- `add_modules`: adds modules to a project it created, or returns the plan with `dryRun`.
 
 Claude Code:
 
@@ -84,7 +103,7 @@ Cursor (`.cursor/mcp.json`) or VS Code (`.vscode/mcp.json`, under `"servers"`):
 }
 ```
 
-Then ask, for example: "Create a Vue app with Pinia, Vue Router and Vitest in ~/projects".
+Then ask, for example: "Create a Vue app with Pinia, Vue Router and Vitest in ~/projects", or later "Add Vitest to this project".
 
 Requires Node.js 22.12 or later.
 

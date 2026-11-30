@@ -30,6 +30,14 @@
 
 `pnpm create pickstack`, `yarn create pickstack` and `bun create pickstack` work too.
 
+Later, add modules to the project you created, from inside it:
+
+```bash
+npx create-pickstack@latest add zustand vitest
+```
+
+Files you edited are never overwritten: their new version is saved beside them as `<file>.pickstack`.
+
 ## What you can pick
 
 **10 frameworks:** React, Vue, Angular, Svelte, SolidJS, Preact, Next.js, Nuxt, SvelteKit, Astro, in TypeScript or JavaScript, with npm, pnpm, yarn or bun.
@@ -63,7 +71,7 @@ The generated code is meant to be yours to keep: plain, idiomatic files, written
 
 ## For AI agents
 
-`create-pickstack --mcp` runs an MCP server, so agents such as Claude Code or Cursor can list the options, preview a project and create it:
+`create-pickstack --mcp` runs an MCP server, so agents such as Claude Code or Cursor can list the options, preview a project, create it and later add modules to it:
 
 ```json
 {

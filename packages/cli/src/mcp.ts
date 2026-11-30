@@ -1,4 +1,5 @@
 import { isAbsolute, resolve } from "node:path";
+import { applyPlan, conflictPath, planFor } from "./add";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -245,6 +246,79 @@ export async function startMcpServer(version: string): Promise<void> {
             runCommand(pm, "dev"),
           ].join(" && "),
         ),
+      });
+    },
+  );
+
+  server.registerTool(
+    "add_modules",
+    {
+      title: "Add modules to a project",
+      description:
+        "Adds modules to a project created by pickstack (it reads the project's pickstack.json). With dryRun it only returns the plan: what happens to each file. Otherwise it writes it: new and untouched generated files are written, an edited package.json gets the new dependencies merged in, and a file the user edited is kept, with the new version saved beside it as <file>.pickstack for you to merge. Modules that move the app into a folder (express, nestjs, turborepo, module-federation) are refused.",
+      inputSchema: {
+        directory: z
+          .string()
+          .describe(
+            "Absolute path of the project (the folder with pickstack.json).",
+          ),
+        modules: z.array(z.string()).min(1).describe("Module ids to add."),
+        dryRun: z
+          .boolean()
+          .optional()
+          .describe("Only return the plan (default false)."),
+        install: z
+          .boolean()
+          .optional()
+          .describe(
+            "Install the new packages (default false; it can take a while).",
+          ),
+      },
+      annotations: { destructiveHint: false, idempotentHint: false },
+    },
+    async ({ directory, modules, dryRun = false, install = false }) => {
+      if (!isAbsolute(directory))
+        return failure("directory must be an absolute path.");
+      const plan = await planFor({
+        modules,
+        dir: directory,
+        dryRun,
+        install,
+        yes: true,
+      }).catch((e: unknown) => String(e instanceof Error ? e.message : e));
+      if (typeof plan === "string") return failure(plan);
+      if (!plan.ok) return failure(plan.errors.join("\n"));
+      const files = plan.files
+        .filter((f) => f.action !== "unchanged")
+        .map(({ path, action }) => ({ path, action }));
+      if (dryRun)
+        return text({
+          files,
+          autoAdded: plan.autoAdded,
+          warnings: plan.warnings,
+        });
+
+      const applied = await applyPlan(directory, plan);
+      const notes: string[] = [];
+      if (install)
+        for (const project of applied.packageDirs)
+          await run(
+            installCommand(plan.selection.packageManager),
+            resolve(directory, project),
+            true,
+          ).catch((e: unknown) =>
+            notes.push(`Install failed in ${project}: ${String(e)}`),
+          );
+      return text({
+        files,
+        autoAdded: plan.autoAdded,
+        warnings: plan.warnings,
+        toReview: applied.conflicts.map((path) => ({
+          yours: path,
+          new: conflictPath(path),
+        })),
+        installNeeded: install ? [] : applied.packageDirs,
+        notes,
       });
     },
   );

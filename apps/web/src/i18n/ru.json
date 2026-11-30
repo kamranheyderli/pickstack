@@ -217,6 +217,8 @@
   "compare.use": "Перейти на другой стек",
   "info.pros": "Почему выбрать",
   "info.cons": "Чем придётся платить",
+  "info.addLater": "Уже есть проект из pickstack?",
+  "info.addLaterHint": "Запустите внутри проекта. Файлы, которые вы изменили, не перезаписываются.",
   "download.short": "ZIP",
   "mobile.picked": "Выбрано: {count}",
   "mobile.viewFiles": "Файлы",
