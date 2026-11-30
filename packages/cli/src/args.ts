@@ -104,6 +104,7 @@ export function detectPackageManager(
 }
 
 export const helpText = `Usage: create-pickstack [name] [options]
+       create-pickstack add <modules...> [--dir <path>] [--dry-run]
 
 Options:
   -f, --framework <id>   react, vue, angular, svelte, solid, preact, next, nuxt, sveltekit, astro
@@ -120,6 +121,11 @@ Options:
       --mcp              run as an MCP server over stdio (for AI agents)
   -h, --help             show this help
   -v, --version          show the version
+
+Add modules to a project created with create-pickstack:
+  add <modules...>       e.g. add zustand vitest (reads pickstack.json)
+  -d, --dir <path>       the project (default: the current directory)
+      --dry-run          show what would change, write nothing
 
 Examples:
   npm create pickstack@latest

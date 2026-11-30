@@ -9,6 +9,14 @@ export {
 export { getModule, modules } from "./modules";
 export { generate, createCtx, type GenerateOptions } from "./engine/generate";
 export {
+  planAdd,
+  type AddPlan,
+  type FileAction,
+  type PlannedFile,
+} from "./engine/add";
+export { MANIFEST_PATH, parseManifest, type Manifest } from "./engine/manifest";
+export { sha256 } from "./engine/hash";
+export {
   validate,
   blockerFor,
   requiredOneOf,

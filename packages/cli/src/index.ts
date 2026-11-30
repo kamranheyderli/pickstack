@@ -33,6 +33,7 @@ import {
   realHost,
   type EditorId,
 } from "./editors";
+import { describePlan, parseAddArgs, planFor } from "./add";
 import { isFreeTarget, packageDirs, run, writeProject } from "./project";
 
 const categoryLabels: Record<Category, string> = {
@@ -262,8 +263,28 @@ async function pickEditor(): Promise<EditorId | undefined> {
   return choice === "none" ? undefined : choice;
 }
 
+/** `create-pickstack add <modules...>`: adds modules to a project this CLI created. */
+async function add(argv: string[]): Promise<void> {
+  const args = parseAddArgs(argv);
+  p.intro(`create-pickstack ${version()} add`);
+  const plan = await planFor(args);
+  if (!plan.ok) throw new Error(plan.errors.join("\n"));
+  if (plan.autoAdded.length)
+    p.log.info(`Also adds: ${plan.autoAdded.join(", ")}`);
+  for (const w of plan.warnings) p.log.warn(w);
+  const lines = describePlan(plan);
+  p.note(lines.length ? lines.join("\n") : "Nothing changes.", "Files");
+  if (!args.dryRun)
+    throw new Error(
+      "Writing these changes isn't available yet: run with --dry-run to see the plan.",
+    );
+  p.outro("Dry run: nothing was written.");
+}
+
 async function main(): Promise<void> {
-  const args = parseCliArgs(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv[0] === "add") return add(argv.slice(1));
+  const args = parseCliArgs(argv);
   if (args.help) return console.log(helpText);
   if (args.version) return console.log(version());
   if (args.list) return printList();

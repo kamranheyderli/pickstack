@@ -257,6 +257,34 @@ export default nextConfig;
   }
 }
 ",
+  "pickstack.json" => "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "next",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["ai-chat", "tailwind"],
+    "year": 2026
+  },
+  "files": {
+    ".env.example": "5918a714392dbdb9ce84042d14daa178ca1026e6cf4c9af8297b44b4b68c1d63",
+    ".gitignore": "b9714b83221c8b3651630c9d723a5099b6f0eefb92fb03661085a46919057a61",
+    "app/about/page.tsx": "78df0a5f19fd452ca6eccf7d667586b6b38c85bef61acfe2913722aa767bc587",
+    "app/api/chat/route.ts": "308d6a1bf4c4aa9a3667c48d11395b84f2a12b05b8494eeab4dcc0b2d18282df",
+    "app/chat/page.tsx": "153f475cf505dc93565eb95698f9e54017efdd45fd7bbf0af1d40986ae508d49",
+    "app/globals.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "app/layout.tsx": "b1475288c7c177d8337dd2bd1c35f1ba7781dd43206e0278d9c9158c81ee3ef0",
+    "app/page.tsx": "814e03f2e419a5aff73d0a05e331903e72d0285de9729d0655f25f0b0a0b6c6a",
+    "components/Counter.tsx": "223f9af1742b7bde3da1c0cde4100485bd36afa2061706cea84559f3cbd93158",
+    "next.config.ts": "ab4c61f6ee100ae43610a18512f1ebcec842bb2405431e1009266173f21cf772",
+    "package.json": "3bb6208373c7c7c28cf5b74adb620a0c79fca2d6d311a9fce185946e6df75279",
+    "postcss.config.mjs": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+    "README.md": "de0acd51e371174376012563c6f326a5ba810a2e99dabafbecf76f649b0a3225",
+    "tsconfig.json": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3"
+  }
+}
+",
   "postcss.config.mjs" => "const config = {
   plugins: {
     "@tailwindcss/postcss": {},
@@ -971,6 +999,107 @@ export default defineConfig([
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "angular",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "angular-material",
+      "axios",
+      "builtin",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "sass",
+      "seo",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "9dea4d7d7a33c68864da7159852c202205c379469e19dd10fac635efa186b9c8",
+    ".cursor/mcp.json": "634bf2c51d3f2ce8e5c778362951e2b1f469cb25cbb3ffd26ace6dac15718860",
+    ".cursor/rules/angular.mdc": "99a410cd2fb1f4076f50c55ba271559697ad05506ae769bf2a2d6dd02016d725",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "b54e5139f4dc5a358a250896f952f374a9bef653b3af92adf8396991d864d76c",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "634bf2c51d3f2ce8e5c778362951e2b1f469cb25cbb3ffd26ace6dac15718860",
+    ".postcssrc.json": "6c96a7becce80948b52897a8968a815644d70dbe647227ae627a9cca0edcbabb",
+    ".prettierignore": "a22d6ab4e26148ff1a83d813c66e1adc3fa15525417938da5f4eac9d634c6839",
+    ".prettierrc": "9de485e937d64d6976b0f435111cb6b0864bbe55e58b9c1a3e5223a70d4f49bd",
+    ".vscode/mcp.json": "35c712a2357a45be79d3d64e0ca109875de53310ad19795307a57da717615632",
+    "AGENTS.md": "616cce101cbf65128c3bb1e67a534a016a2b47fab53b198f75776456eb3ea781",
+    "angular.json": "31816ceb46d4baa09812de1d73942c0b9bfb4588f4822715a49ffbdb7e59341c",
+    "CLAUDE.md": "da0566ba9aab76fe8b0b245d7552be8a973c8dba256df3615dcab1d5d336937f",
+    "Dockerfile": "3ac2dddcbeef82668f04f18a11b9ba0a495817584b2d302f392bb7fd129cb1a3",
+    "e2e/app.e2e.ts": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "cc6c5021b8b91a8521e2b54748423afb2891ea79219ea612073e79a4ae7066ec",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "51532e656898600200077baa92d990b84b3dc357465cf87410658957369bf841",
+    "nginx.conf": "43417e7c7a0dbe2750af823a56999acf114dd0c520bd45c653f26cec74fc112a",
+    "package.json": "58f26bd6a4b6e7772f728b8bf02ec3ed77acaa1f8540190272c42964980c5a46",
+    "playwright.config.ts": "7b2ff36ccfde8aa3e3b608d1535eb845e7ee4178d0b94cc928476a98590a17f4",
+    "public/llms.txt": "a2e24a49e14a1001571b38ffebf4e75206828c0fe6be865887fb0e142be327c7",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "6ca9f1788f1b2ee8ca4dbb90c7c859f1753ecfa66640dba90f15653ae843a1a8",
+    "public/stack.json": "f8a51f9f49e2985a8e23744401846b7d16dd46ab202bdb183f7c216fd97e608c",
+    "README.md": "70632bc3939457583b6d5711666bb5928a8773fbfee48c5781693e60152036d7",
+    "src/app/api/client.ts": "eb52cc698752581512a5a768acd53ff56ebfb891c0972bb1772e8e7ff695a061",
+    "src/app/api/stack.ts": "69839ff3c969aeab47d316765c6adc500c4ec6e846bf1cf16125a9c1cc21f40c",
+    "src/app/app.config.ts": "388c52391ab22690174c83bd3ec54adea43f2aa5ea61c73bc91a9edb1e5d39e9",
+    "src/app/app.html": "b76b487f6e2f5562141014088ea03a90b104249b48bf61aa31d6a4997742ea5f",
+    "src/app/app.routes.ts": "897bb6bd711867e2c1486d1c39f38b60fb471cff2f217d1433aac84d471f6380",
+    "src/app/app.ts": "0a779ce304647e070c7da1502644d50e8de1b806f794961b46ffb1139a8b288d",
+    "src/app/components/counter/counter.html": "10ce780dac9fb526dc211106ab6bb363871e3777629c3d25c69c5ead06b67819",
+    "src/app/components/counter/counter.spec.ts": "0addd755ad2728eea792f116e50aec2263144779822e22d64f204f20e3452b35",
+    "src/app/components/counter/counter.ts": "63991a80087d33709730c8d8098846acc3975818da3900ad1b2880845a08d7dd",
+    "src/app/components/signup-form/signup-form.html": "d117415370e9c2d6e999a521b16a3b3fcd92a3025c4b4a52d3b62ab85af42018",
+    "src/app/components/signup-form/signup-form.ts": "7266549320bebab3674d8ffe51a08f450d0c6374dbd8bdc2735c4b7943deebae",
+    "src/app/components/stack-list/stack-list.html": "e1c08735dd9b50e136b422968a4792a886f32ab428a8e0f0892f40f3bfe1eeee",
+    "src/app/components/stack-list/stack-list.ts": "1fd205565b0de77f0654997a6ceeb60622b724464459a7944c972a0bba9522d1",
+    "src/app/pages/about/about.html": "81533aa19c4a324bed1a299a5efb80f8d860255286d4a1e9e77d686b3d5140c0",
+    "src/app/pages/about/about.ts": "8eadcef58b9c5aaa99b6e8229e9ea5859ed430547d0727817a9f8facf73a1b7f",
+    "src/app/pages/home/home.html": "25dfed303fe7bb7aad48cf40e3bb7875ee50d2b2f9b5b85d5df2110b188eda27",
+    "src/app/pages/home/home.ts": "b533080515e2b44fa29c4b53732bdd35ca3d2dd778d00ea695362d95640e1376",
+    "src/app/services/counter.service.ts": "33a13f52057fa60a4a1fdbd045e8472dd41f5446da8ed2a9f6df972a51c1e106",
+    "src/environments/environment.ts": "9e00a3e3e265c7ffd2a8cf5a0a61edfe983e3f59314bbf0cfecb9490ede17b0d",
+    "src/index.html": "256e0c5989583f4a391a7a56d6955b781a1974740dce2becab8cbf60cc66fd37",
+    "src/main.ts": "0a073e22fc2fd9ad72f3dad6944fcf7f0d56038771d21f108b4bd2b8968af3cd",
+    "src/material-theme.scss": "fac450139369f81757b1961bc9f6030b58d52e7151a62e7d2beddc9805c87640",
+    "src/styles.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/test-setup.ts": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+    "tsconfig.app.json": "a6d8d04116b8b8628848d049708355176711ce024b8a02ce1aeb3837fec2938a",
+    "tsconfig.json": "47bee87ff370befb43d07d8ec5282dd8c539fcb9bdaa7060dcd52a6da5266b29",
+    "tsconfig.spec.json": "fa680eeb2a4b1de9e52c296db10b2b8b423f342aa7beef13fa6a69b531a496bd",
+    "wrangler.json": "500f3e2141ee9972bd6c8badf8d51dd0d156cb6757e16c60d9a913e96f297f9c"
   }
 }
 ",
@@ -1701,6 +1830,40 @@ Created with [pickstack](https://pickstack.online).
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "typescript": "~6.0.3"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "angular",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "0ca08a17e21a2347a3e6499e3463873541d8385e344c707ca14c01a126dc6a36",
+    "angular.json": "f50a3707e608bec352e9e49d125a03d43a1492638f0fa79f0978a1f01bdeb29a",
+    "package.json": "53fd37d41e1c73a8fc05812eb6916b37d04385e90f8625cd0cda0030b3c587d9",
+    "public/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+    "README.md": "f770d4de6331c27489b2143ca671a1f5a4e432a2b1d4751bedd61ab11085df27",
+    "src/app/app.config.ts": "6a345160f1496ce9a9646d41dc97ebf73ecc2a10c8bc7acaba5b9313d1b9a211",
+    "src/app/app.html": "c35233ca18b1920d2f35a2caeda28567c92b2dd273328c08a1d5c6f74e9b0d9e",
+    "src/app/app.routes.ts": "57dc611a5b1a562fd7cc496958446f4aaeb0a8fa186b37f6a16c5a3d1b0ab632",
+    "src/app/app.ts": "0a779ce304647e070c7da1502644d50e8de1b806f794961b46ffb1139a8b288d",
+    "src/app/components/counter/counter.html": "fb890087f157e7df326eb5735a3f5a8ec6a49ae94cb33fdcde9ad1b2aadec098",
+    "src/app/components/counter/counter.ts": "53a88764b2f04166a08a4d54370d4fb58ac6f467178023f3ac4c0dd0e750b213",
+    "src/app/pages/about/about.html": "8d686d499ff4a37ccac06113d852fc34a33887c043358d54c2367e337b87be55",
+    "src/app/pages/about/about.ts": "8eadcef58b9c5aaa99b6e8229e9ea5859ed430547d0727817a9f8facf73a1b7f",
+    "src/app/pages/home/home.html": "bf99d73907c8a3c3dd6a81ebc8bbda0135782d8dde000ef252817842774a3fa3",
+    "src/app/pages/home/home.ts": "952b5d93fd419a0ea4497d49cf5b9b90c118b314c61b0761a0021aa18149f8b4",
+    "src/index.html": "8ed27cc4c3e6c9de94716fc72292532446fa8c6f92587240d5d61b6b6f2f6d45",
+    "src/main.ts": "0a073e22fc2fd9ad72f3dad6944fcf7f0d56038771d21f108b4bd2b8968af3cd",
+    "src/styles.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "tsconfig.app.json": "8f21e47f48ae0b6be2c9615768421c05188cf91298640af8892eb76485c60f9e",
+    "tsconfig.json": "2ca6fb8277e4834a60428dd938708cff8ad3ee798207c0bdbde1135bc43cd468"
   }
 }
 ",
@@ -2549,6 +2712,81 @@ export default defineConfig([
     "tailwindcss": "^4.3.5",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "astro",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "sass",
+      "seo",
+      "tailwind",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "a274cb4ed0bdc0060dc42c370baa8c1da32b7f12e630c53173abb1c2bdbbdfba",
+    ".cursor/mcp.json": "5786acf463eab7e3f3454791334c601687389829392b713c3ce729d512de99ff",
+    ".cursor/rules/astro.mdc": "ec020395ecaec62086c7d23ca383d23bab7af89c4730e7284c99d4d7ebb09daa",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "dfb2c219952a8433a43d9dc3a760b72222fc2361880c232f10e865afe84a7edc",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "173c868fb1a642a9108dc532dc1a3510dc3db28d121120e3cc8433062fc1f127",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "5786acf463eab7e3f3454791334c601687389829392b713c3ce729d512de99ff",
+    ".prettierignore": "12422a0adf48ee3c8e8bf72095cd1518af5f7b6a24a14cd9580a44e40f1a9ee9",
+    ".prettierrc": "4d92ae8f8353f4f8d583c328ca386e00870ca74f09dd03829be4d6009929e3ea",
+    ".vscode/mcp.json": "227987e75f43661917b78e4e93abfe554fbdab63fb17b983c6a34ca12f21afca",
+    "AGENTS.md": "991dfd7ce1995fc3998fc8c3b6db545eb1ea492e160f485f57bfaf1a87d16503",
+    "astro.config.mjs": "160022fb1491463de37aed00f40fec382a64a27369ee89130ecef2cafd5b74b8",
+    "CLAUDE.md": "7bd2be524cc792e5b3ac00f49320b57085a036c85697dcf5db4670a5c0b7155e",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.js": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.js": "8ca0911726e49b81193dc1af921fbe1f9c231c3e88a163088978baaad3a3c1ab",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "06a1bfd9f426d1d5ff35d06034b4ee691a6d7e1f13a439382a4797c2c70816c0",
+    "nginx.conf": "874fb182b5f679cacab9294e34079b73deff16676a8470cee09020e1c19999f8",
+    "package.json": "1d45c1f49fe325199b22cc968d05282f232bda8fd6004275df74b8cc8feb843c",
+    "playwright.config.js": "ccd117fb7e704e048729f9d4ea768a2202709e65e33890dd0b3572c613ee289c",
+    "README.md": "2cbc505e6df7b872c86ea4c7a8404d0330df7767af846179e9208a35bb77eb52",
+    "src/api/client.js": "f454347141e047b272c66bc318adba58a91bb6138e50fb2cf4b3d60768e9cfba",
+    "src/components/Counter.astro": "657016c60b4199182e3e507da492ec2804e7be96aec17ec2bd452a72d2b02bec",
+    "src/components/Counter.test.js": "7266bcadde5a18f448a6b781da9f7831ae170c48868e0c3fce87990a26529a99",
+    "src/layouts/Layout.astro": "b780f639cd8da110f1c46fea5266a4e2ae07106524c46f3bff8a7e4419a4db23",
+    "src/pages/about.astro": "3b7d4a155e4658e0863ec0d2fbd27c9c552651e200f46ea65b27ed0b766ce23b",
+    "src/pages/index.astro": "6d5da5e8177381a74dd944a02c5cfb46fc6ebe0e1afda18353942344889f5497",
+    "src/pages/llms.txt.js": "87e9a76d0a6c11fa6b327b0ca4b9f973852337e9dca75c81fb5fb198f4467ec9",
+    "src/pages/robots.txt.js": "c90529800ab0abf722f630c67b5bf45e4262d0af1f676818216c1cd5d689c375",
+    "src/styles/global.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "tsconfig.json": "177858db86fd922531b9993c061e456474930c764342309fa25ed087e2ca3a24",
+    "vitest.config.js": "006690f939aaf5f20873bb991753c4df16c46261e05f55c4ca7cd9e0325ecf12",
+    "wrangler.json": "ca83bea04a8f677de2f3eeff0348766b80a382645f3ae4f6c7936f99e74e1efd"
   }
 }
 ",
@@ -3519,6 +3757,81 @@ export default defineConfig([
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "astro",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "sass",
+      "seo",
+      "tailwind",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "87bc92160b2aa7cd62cae3a765c3da8a1412eab3dfc40d41d3a4cff685504185",
+    ".cursor/mcp.json": "5786acf463eab7e3f3454791334c601687389829392b713c3ce729d512de99ff",
+    ".cursor/rules/astro.mdc": "ec020395ecaec62086c7d23ca383d23bab7af89c4730e7284c99d4d7ebb09daa",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "dfb2c219952a8433a43d9dc3a760b72222fc2361880c232f10e865afe84a7edc",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "173c868fb1a642a9108dc532dc1a3510dc3db28d121120e3cc8433062fc1f127",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "5786acf463eab7e3f3454791334c601687389829392b713c3ce729d512de99ff",
+    ".prettierignore": "12422a0adf48ee3c8e8bf72095cd1518af5f7b6a24a14cd9580a44e40f1a9ee9",
+    ".prettierrc": "4d92ae8f8353f4f8d583c328ca386e00870ca74f09dd03829be4d6009929e3ea",
+    ".vscode/mcp.json": "227987e75f43661917b78e4e93abfe554fbdab63fb17b983c6a34ca12f21afca",
+    "AGENTS.md": "e971ad4c8295d62cd2f885702b7247fef7830a62ec41b04d9fd6f1bbc084a421",
+    "astro.config.mjs": "160022fb1491463de37aed00f40fec382a64a27369ee89130ecef2cafd5b74b8",
+    "CLAUDE.md": "8fc8f5940e08d7f1322495773b34468632c79693625e85a1d5df4679f85fe96b",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.ts": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.js": "b09439a1c6d7f623dfce3e1b4a42342f5fcfc21ca826d73925263f6ed5f74617",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "06a1bfd9f426d1d5ff35d06034b4ee691a6d7e1f13a439382a4797c2c70816c0",
+    "nginx.conf": "874fb182b5f679cacab9294e34079b73deff16676a8470cee09020e1c19999f8",
+    "package.json": "dc1821fc8e15d789588122fbb864d2991557ba03300b8a2565329afe900e551c",
+    "playwright.config.ts": "ccd117fb7e704e048729f9d4ea768a2202709e65e33890dd0b3572c613ee289c",
+    "README.md": "61805f232d6d01c7b5214d7be39368970c94c3419104c2f67345de165a990610",
+    "src/api/client.ts": "f454347141e047b272c66bc318adba58a91bb6138e50fb2cf4b3d60768e9cfba",
+    "src/components/Counter.astro": "657016c60b4199182e3e507da492ec2804e7be96aec17ec2bd452a72d2b02bec",
+    "src/components/Counter.test.ts": "7266bcadde5a18f448a6b781da9f7831ae170c48868e0c3fce87990a26529a99",
+    "src/layouts/Layout.astro": "57a856c3101fb45b911571941d4575a90de062963d479dea77d10af5e1afe5b4",
+    "src/pages/about.astro": "28f95d3f19592108a1bcf6b56855b07b8e8c42228f6b42d1c7d8d971bd0ae620",
+    "src/pages/index.astro": "6b8bd08db42b4385e39844f8347f5e5d4ea19f8af3556cd9a000a76f02623c6b",
+    "src/pages/llms.txt.ts": "530d610e7928d4643d1ce8dc8badb0d65ae2cf19cd2ce0c4aca73dc9b073fac8",
+    "src/pages/robots.txt.ts": "e354100c5376d11d68a8ab0a9a03af05fb3eee0aea8f8816417393f8f66e9057",
+    "src/styles/global.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "tsconfig.json": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9",
+    "vitest.config.ts": "3f9b7688b4cbc3efb45fc39dffbd2cd90ca7d72b967b3a03c56339733276c669",
+    "wrangler.json": "ca83bea04a8f677de2f3eeff0348766b80a382645f3ae4f6c7936f99e74e1efd"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -4053,6 +4366,30 @@ export default defineConfig({});
   "devDependencies": {}
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "astro",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "deeab951f8940d484091179cad20681e4b01ac11cd4935ca232e1a295e52aa8d",
+    "astro.config.mjs": "21245c15f4a733e4b4c347551b5393f4061ad90fda7d2f27bb686fad106e740c",
+    "package.json": "ed321f45dd6af949ceae1275a59b8db588f13c17eaa114f90f8fd0e7fb08428f",
+    "README.md": "b3674f649ef325cc8aeebde6d196a57d92069f04c555d35ddc855a9a13d44376",
+    "src/components/Counter.astro": "d02a55bf416c5747ea213d7694d475a37d277498a65fd946f0186c79e9be9f39",
+    "src/layouts/Layout.astro": "a820acd7ebe06162b067dd012d9c82dca8e4222c8aaf2336f07e4a0b233ccdfb",
+    "src/pages/about.astro": "7df7efc2d74621f0deec1d5f0b81f995a8ff22705993fc8f1ea47bcee44509bb",
+    "src/pages/index.astro": "6ef733ac922ea30ff3bdda3d9cafc3193f43b36357585d4d557aa980ebb8d79e",
+    "src/styles/global.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "tsconfig.json": "177858db86fd922531b9993c061e456474930c764342309fa25ed087e2ca3a24"
+  }
+}
+",
   "src/components/Counter.astro": "<counter-card>
   <div class="card">
     <p class="count" data-count>
@@ -4395,6 +4732,30 @@ export default defineConfig({});
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "astro",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "deeab951f8940d484091179cad20681e4b01ac11cd4935ca232e1a295e52aa8d",
+    "astro.config.mjs": "21245c15f4a733e4b4c347551b5393f4061ad90fda7d2f27bb686fad106e740c",
+    "package.json": "4d70939d838876db5f52a3b73e5513019ec351c6a983df2ea2207b93d7d0eeaf",
+    "README.md": "57edadbd31d46943c4bd785e2c8311373708b530e3023a03a339f06a9eb6c501",
+    "src/components/Counter.astro": "d02a55bf416c5747ea213d7694d475a37d277498a65fd946f0186c79e9be9f39",
+    "src/layouts/Layout.astro": "4d261bd9ab74e324cc3ce43b497dadb8c2cdd3d625ddc51714722c1317171fe7",
+    "src/pages/about.astro": "8db9b782b0bed5d508ae32e3a05dca5eb23b9ef1b5d038fa7c8834fd3346146b",
+    "src/pages/index.astro": "0a97d358b0b9b878fb494c5162c95a2ea04bb8f386a73cce3e3c95bdb158171c",
+    "src/styles/global.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "tsconfig.json": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9"
+  }
+}
+",
   "src/components/Counter.astro": "<counter-card>
   <div class="card">
     <p class="count" data-count>
@@ -4693,6 +5054,45 @@ services:
 
 volumes:
   mongo-data:
+",
+  "pickstack.json" => "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["better-auth", "express", "mongodb"],
+    "year": 2026
+  },
+  "files": {
+    "docker-compose.yml": "bed4fb88ddb17ec3317c64f3148cb7958c390e5013d45d839f40bcaad6749373",
+    "README.md": "0fb35a720fa59eca9f2a0551f5e611d92b05096280929b442ebf0437d1429c39",
+    "server/.env.example": "2453eb34fb0fd759804a69ee92e5745f7a99f2c9231b0b92e214a61e7c82de0a",
+    "server/.gitignore": "51b683467baace87247effed923b8aaecc559168ba0efbb43fd4714a8dc19362",
+    "server/package.json": "dd543eb8e8cd817d0907bd3578f438d66dc659dc818ca79e2baac228fb65d1fa",
+    "server/README.md": "1cdf79416d071f7b6c23a328241d016a21f00bffda75b27bc5174770e81b5d90",
+    "server/src/app.ts": "1fb2073d328b9cfedba3bdd5d6dc41f01448db4364adb81318675d2772604347",
+    "server/src/auth.ts": "49a4dad9a62893c2de94d7d2ca682e56c72cc3ebffc873a47d0b0d8cb13c06ac",
+    "server/src/db.ts": "29a965b726ed07885d2be07df163b89addda5cabb3441ebc600b9c98a830998f",
+    "server/src/index.ts": "06b477bb514a5870d5ec37b7fc4322acb5fb724528989d5a73c9098644216cf6",
+    "server/src/models/todo.ts": "f133511813ec70ef1661ad3879276fdc5fab681365f7142a1892c5c4c8f6ebbc",
+    "server/tsconfig.json": "38d9c2dc6901eaea2f482eeaff7badace410e948fdcf0c520eb3efecc0dd21cf",
+    "web/.gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "web/index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "web/package.json": "c2ba569635767cf60937fea345b25e7a55f43f1461283b6302e298114a0305eb",
+    "web/README.md": "1e60253b1f3b2e16403a1ace7c859bfe1d9f2211a9a96dddb4e11a04f9f73826",
+    "web/src/App.tsx": "8ee1440222e9342ed8f817979760a1adc9963e8c4c6cd7b6d1b120f3915d8262",
+    "web/src/components/ApiGreeting.tsx": "c04556e670ab976bc8f18b19cfde89866a7fb7152396bc9e32f6b154b25af2a8",
+    "web/src/components/AuthPanel.tsx": "c5c793ccfa455b01f184b7936e372a0316d047125b565b1b9495e470eafd569d",
+    "web/src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "web/src/index.css": "160787c0bd327675c59f2749d4ea7e760fd3ed789f67c0235197122e4fd643b5",
+    "web/src/lib/auth-client.ts": "9a7ffb52e634263a640c2ca6a189cb5261328df86413c237c1d42b41cd03519b",
+    "web/src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+    "web/tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "web/vite.config.ts": "6f6d2757f5d588000ebf9eb7259c464d8908b482c6464e31a1d827c586fc6e0d"
+  }
+}
 ",
   "README.md" => "# my-app
 
@@ -5605,6 +6005,31 @@ export default defineConfig({
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "astro",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["biome", "tailwind"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "deeab951f8940d484091179cad20681e4b01ac11cd4935ca232e1a295e52aa8d",
+    "astro.config.mjs": "a1aa8ff676d13e58aa15bc23b312070f76374e25223a9f31ba675452143657d5",
+    "biome.json": "eab8dd6ccc21762b67364a9af0a394b18f28d06843911baed13edc4b68418a36",
+    "package.json": "352096dfb93f38ca979a7f5ec6fb8eccec0fc2716735b9d9fe30320c7cb8fea9",
+    "README.md": "0f738901929f33d682a16a563e88b518328ac306a1686dce288f867286c83676",
+    "src/components/Counter.astro": "fe54056ecfb2d204dbbc85c8195fad827d0ba491c3d22e7852e6f4ee888a0576",
+    "src/layouts/Layout.astro": "a41ee3495168e3f352470f10b9dabb4adeaa91ab00279579ed4e0fda205348d8",
+    "src/pages/about.astro": "b431b5768ba185d137aaae723ded7bb5c7eb2131b866df151f083bdd2db5c23e",
+    "src/pages/index.astro": "91f840fe2665453741db71740c1a261a0d0916705f125650503c3bce688fd9bf",
+    "src/styles/global.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "tsconfig.json": "b5b0a5b04a14cddd7713c5e1c82e86c79c17c2f86b170e26e9b170b3d5e01cd9"
+  }
+}
+",
   "src/components/Counter.astro": "<counter-card>
   <div
     class="rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200"
@@ -5899,6 +6324,31 @@ Created with [pickstack](https://pickstack.online).
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["biome", "tailwind"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "biome.json": "ae150341266aee2cecba9704ab0d43ae6cda68627af2c42ad0968e2981ec2fad",
+    "index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "package.json": "4a22ee933512fa347533528f0c80cccdfc4c680f85f9c6a7db6894397c6b81cc",
+    "README.md": "0a13331dfb468458c27d92a92004931ea10639b8adff7bc7253e9d6b33c218de",
+    "src/App.tsx": "42c7681dfa0b97713aaa9de465eb1d94dac4e10a6b94e81d6599081c001adb95",
+    "src/components/Counter.tsx": "dbfe74063773162f295b589fc7907cd0e7da1e86d23a2db4274a83f10861b1d5",
+    "src/index.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+    "tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "vite.config.ts": "bb86efeb11e83afcc5bf8a83127418024746b107a60ba6c7ccc187dca9cd1b5d"
+  }
+}
+",
   "src/App.tsx": "import Counter from "./components/Counter";
 
 const stack = [
@@ -6156,6 +6606,34 @@ Created with [pickstack](https://pickstack.online).
     "typescript": "~6.0.3",
     "vite": "^8.3.8",
     "vue-tsc": "^3.3.14"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "vue",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["biome", "tailwind"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "biome.json": "284d3b47df3674ec9a6c04b60511362ad5f6df50097224e6178997e06245b1e2",
+    "env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "index.html": "fbc0f6e3de7c3943140307e4a6d55f4dd1adab743c81bd93711d791a43fc0662",
+    "package.json": "ce4e215bc6bc76172fe1cbb2a9a53c035482a6e2927bebb46faab10d9abe749e",
+    "README.md": "a3ef0f27c5f8373d49c0693033aeea7186fc3dc369a834726c9afebcd35b8eb3",
+    "src/App.vue": "654e0d51e79de9656a2c255a38b42e461bcc195d9846c39513f2a1e75f63cf82",
+    "src/assets/main.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/components/CounterCard.vue": "fd5512f056b8eef6741a66a1e7c1593bd1cf741edaeeb62a0fcf3227a7876e69",
+    "src/main.ts": "09799f5fe4231b3f748cb9361db60900ad1b8eb048f333576e602d05fe8aac30",
+    "tsconfig.app.json": "00b5ece4f573b589489d721537b5cd5e28500c8b9c530227941318a91eebb538",
+    "tsconfig.json": "3dd280df663fb5fbe9e85e5981289d27a7120b97a852827dd16e0ac296836d1b",
+    "tsconfig.node.json": "7eec5140134d571218c021a299aaf1fa781bd8a1073d852e5cc5c7e15d464923",
+    "vite.config.ts": "d49078ce26ddc46fbc4216f1c10864f13ebc8ecb04dbe971f2bcf9d2966acceb"
   }
 }
 ",
@@ -6599,6 +7077,37 @@ export default nextConfig;
   }
 }
 ",
+  "pickstack.json" => "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "next",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["drizzle", "tailwind"],
+    "year": 2026
+  },
+  "files": {
+    ".env.example": "75bd4b6a3bf4b99d67e7ec5b17e6dacb86d4478889ed82eb3da7d135b849632a",
+    ".gitignore": "b9714b83221c8b3651630c9d723a5099b6f0eefb92fb03661085a46919057a61",
+    "app/about/page.tsx": "b5cb1f0633a83136052c468e95d2619379a0d1ccc71f1e5e792b9e6945c20241",
+    "app/globals.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "app/layout.tsx": "0e06c35f16d3a4e4426d5e55c1b8fdc3792db9a991a6918ff2b34c8be56bd1b8",
+    "app/page.tsx": "5ed1da7a2c27ac39f59114baaabf740af3273846fe206f5df6ba3868385832ab",
+    "app/todos/page.tsx": "92953d22b866ff7946e346948568d7edaceff0929da0101768e5210c5ecff7de",
+    "components/Counter.tsx": "223f9af1742b7bde3da1c0cde4100485bd36afa2061706cea84559f3cbd93158",
+    "db/index.ts": "1072faa5210f39803159eea451046bc4a496726a011317c32e8c0382bc7c4a72",
+    "db/schema.ts": "da29d6ee841038288b1678d6aec8197a458a85fbac15cf239865ba84831f2420",
+    "docker-compose.yml": "533c064f780feb44bbe4ccbc15bd929053fa19eb9aeb4808596a709fd9c1e057",
+    "drizzle.config.ts": "9c284ea7d6606e1e498c331b7266d702d37ac9d780e509d71d585cf33336fcfd",
+    "next.config.ts": "ab4c61f6ee100ae43610a18512f1ebcec842bb2405431e1009266173f21cf772",
+    "package.json": "c804318e00f9c89959db55aaad3fd570bcde8b12727511e1daf78b6bafa4e44b",
+    "postcss.config.mjs": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+    "README.md": "dcf8b38217c7df59a13afbf19fb32d02a03a380b7d962cc7c7ee4310d4115d96",
+    "tsconfig.json": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3"
+  }
+}
+",
   "postcss.config.mjs" => "const config = {
   plugins: {
     "@tailwindcss/postcss": {},
@@ -6696,6 +7205,39 @@ Created with [pickstack](https://pickstack.online).
 
 exports[`express snapshot > puts the app in web/ and the API in server/ (ts) 1`] = `
 Map {
+  "pickstack.json" => "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["express"],
+    "year": 2026
+  },
+  "files": {
+    "README.md": "7b9e2b226bc579075e31fcb670cdc4f458cf4d9623bc83135aca687d2b962627",
+    "server/.env.example": "99efd42c4cde3f801ab0bc7285a3181aad97215e05249d65f49a27e5d4545cd1",
+    "server/.gitignore": "51b683467baace87247effed923b8aaecc559168ba0efbb43fd4714a8dc19362",
+    "server/package.json": "cad81f2e7df4cd73d999272fe2db03ca4b4e8d2025694695a20a159316c2d81f",
+    "server/README.md": "aba09cfe9039eeb32627d66f541cca1648e5388f944f20a7951e850dd860612c",
+    "server/src/app.ts": "31bd537f9d054f4d2231ea53b3bebb0c2f2a586b1827e18079c459e80760bb34",
+    "server/src/index.ts": "e06e6e765ed3bdee152c1f5da68c928415ef2f5c68c5cd77895cfb2b1ad6a742",
+    "server/tsconfig.json": "38d9c2dc6901eaea2f482eeaff7badace410e948fdcf0c520eb3efecc0dd21cf",
+    "web/.gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "web/index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "web/package.json": "70e4f89b221f08b4d2046f2c08bff8310effc211c6b17b9926d6c60f8930a660",
+    "web/README.md": "76a2e610554fb170e8cd8ca990b28ffccb82d6e9882d4f341c5457717e6c17da",
+    "web/src/App.tsx": "55a61995bff7e5156d3d45acf95d9c4e0e7c9651bb5e80755f745d7e3dc4aad4",
+    "web/src/components/ApiGreeting.tsx": "c04556e670ab976bc8f18b19cfde89866a7fb7152396bc9e32f6b154b25af2a8",
+    "web/src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "web/src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "web/src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+    "web/tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "web/vite.config.ts": "6f6d2757f5d588000ebf9eb7259c464d8908b482c6464e31a1d827c586fc6e0d"
+  }
+}
+",
   "README.md" => "# my-app
 
 A web app and its API, as two projects:
@@ -7571,6 +8113,40 @@ export default defineConfig({
   preview: { port: 5173, strictPort: true },
 });
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["module-federation"],
+    "year": 2026
+  },
+  "files": {
+    "host/.gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "host/index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "host/package.json": "61521a47d4445b3013aa7c2a943989d6bad443b344a4a44298fc8a1ea8e82905",
+    "host/README.md": "2f731be8758fe341a9bc8c7d7a5a79b8ba3af019b3321d0be34a83b5e69e6632",
+    "host/src/App.tsx": "9c39219ebb5ad2fee278267ee43de0f2c48f5d72b2c4dda7e814f28805b535c7",
+    "host/src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "host/src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "host/src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+    "host/src/remotes.d.ts": "a27652d4fe10435722bfc3a4be418d23de6e07495f044ce4810e4c411a876416",
+    "host/tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "host/vite.config.ts": "204c4fca9ac1a21c0d06dbd1fc1c0da58e17a5024bd2ce3ed6edbaa569d4d6b7",
+    "README.md": "b98289373cb70d0734812bd63f08d63981ea52407b98dc2aa397554fcf5d1a2e",
+    "remote/.gitignore": "c8015948b6eaefde5eaa3862f2fe5ce0245fcde4d6e66f7441dcdcbbed46e652",
+    "remote/index.html": "8aab7b75a83161848608739351587308edc9f86cf887d7762e7b1d3706600b88",
+    "remote/package.json": "a9016f5343b3530a147a8185b27e2d0bd2b7d2dd818ae6467d0ee664f4580a60",
+    "remote/README.md": "a58fbbefa68a7efb931aec6c7bd145a79e07d16a91beef62494e3092181d6b6b",
+    "remote/src/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "remote/src/main.tsx": "41e56e9f29854faef85ffebd0a9d8106fc9e260983ca10219e32369a05791349",
+    "remote/tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "remote/vite.config.ts": "5b5f2484df0581b1ffa6d1868a13b74ecd4e590fa70bc0d1557a4138b2fad142"
+  }
+}
+",
   "remote/.gitignore": "node_modules
 dist
 ",
@@ -7714,6 +8290,43 @@ export default defineConfig({
 
 exports[`nestjs snapshot > puts a NestJS API in server/ (ts) 1`] = `
 Map {
+  "pickstack.json" => "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["nestjs"],
+    "year": 2026
+  },
+  "files": {
+    "README.md": "2cb7de3973045c290650b4e5578e92a0c18880f53b2d1fa6597626769793a577",
+    "server/.env.example": "99efd42c4cde3f801ab0bc7285a3181aad97215e05249d65f49a27e5d4545cd1",
+    "server/.gitignore": "51b683467baace87247effed923b8aaecc559168ba0efbb43fd4714a8dc19362",
+    "server/nest-cli.json": "bcb15e3049ff5d131762d2bfe3a6f917c3c64c83ac772467a4073975cd423b5b",
+    "server/package.json": "0060968f2cacf5a92b4b0eedc83ff33e9625a985ee63be2597217e5b0c14e86e",
+    "server/README.md": "91a22d40917bf0df64a1c451829e588a8d3fafaf2381ff71219a10e52fccf088",
+    "server/src/app.controller.ts": "25fd21facf6315ba7d4f7c6755486256200b1aa5408e4494e3967c940f9e1d13",
+    "server/src/app.module.ts": "b40f1b54b9dc63f3ed119d721e873bc17617dae5f09e925c0686b1521a1c59de",
+    "server/src/app.service.ts": "0fc6c6e1451d950aae09365c0955b5ec8edf44c05b3b74c60026efbdf38e59ed",
+    "server/src/main.ts": "54d8289c83274f626e3a4b085a5b03e4d41f60ca2dcdc21ddc46b7139c744e1c",
+    "server/tsconfig.build.json": "4d3e73204cf9fbad4e5396f70aab7aa88cb1e93f0ab307123c3265b9c74e1504",
+    "server/tsconfig.json": "d09b78e7895571bc38ba7abac700099df7a63c029749824228ebec1d00218402",
+    "web/.gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "web/index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "web/package.json": "70e4f89b221f08b4d2046f2c08bff8310effc211c6b17b9926d6c60f8930a660",
+    "web/README.md": "e73ae5073ec81a1047356cdbdd603ce0dcacb449ebceb526215a7a579a69b241",
+    "web/src/App.tsx": "af1ba33ebdb97e8ab0e49e825589dd38b1f8df9776c1b8e01e1bad041912c617",
+    "web/src/components/ApiGreeting.tsx": "c04556e670ab976bc8f18b19cfde89866a7fb7152396bc9e32f6b154b25af2a8",
+    "web/src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "web/src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "web/src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+    "web/tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "web/vite.config.ts": "6f6d2757f5d588000ebf9eb7259c464d8908b482c6464e31a1d827c586fc6e0d"
+  }
+}
+",
   "README.md" => "# my-app
 
 A web app and its API, as two projects:
@@ -9478,6 +10091,94 @@ export default nextConfig;
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "next",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "ai-chat",
+      "aio",
+      "axios",
+      "claude-code",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "redux-toolkit",
+      "sass",
+      "seo",
+      "shadcn",
+      "tailwind",
+      "testing-library",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "188897364ee6abf6024f56fea1468ea818fdf4f7c40ec58307284d9d515bee27",
+    ".cursor/mcp.json": "19ad109e5ecfb307f8268afdf93b9dfd4be79928200642d0b07fae11459d24ec",
+    ".cursor/rules/next.mdc": "903ea5666b4efe03686e70b47bb82901778bff06e4478581f21008acda4e4c61",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "b68a15914bfbf27f085943bf0b6daebc86ee1d0951f5f5c517711cfe9cac453a",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "90d15793593f6df99922f700b109e4e39a13098afff52445e3c309c341225529",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "19ad109e5ecfb307f8268afdf93b9dfd4be79928200642d0b07fae11459d24ec",
+    ".prettierignore": "290a4318132c1a30f4a0c166e8acac8eff20f3dc90bd92d8e20375e82dbafee5",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".vscode/mcp.json": "b2f4ea85259f720715e1247d32e15d6fbccdc8343e04fb8a17c4a71e44fbf4fe",
+    "AGENTS.md": "251707fe67d88f80f7720506e44dd4e6bda555558958fc3857830d7d749fce93",
+    "api/client.js": "154548d5b58ef527941c193bd5fc2dae91e63ddddd63086c1d589f655b6adccc",
+    "app/about/page.jsx": "ddbad739470440b19dcb42ace6e4212760e39befa85bd30a5d1cb3bdfab55393",
+    "app/api/chat/route.js": "9647974fda8dcbbb82c5a3a15d6231ea39bc1c9f91534479d0fe163afc321645",
+    "app/chat/page.jsx": "f3fec3b9b2eee993c0f0caa8e235f9108a5046b69647b47804c2c17567055b97",
+    "app/globals.css": "ddb791ed2673331c7381d00e36df57233cb0e1140cf6b9517e7efffcfda403d5",
+    "app/layout.jsx": "5e65a55fad29c0f1f28f7bd62996f7fa3e62e567dc04fdff9de4bf185fa51560",
+    "app/llms.txt/route.js": "456938ca86a8fc134a75ac411ccd4cf5b55fc3dcf342923d9b73f392e7e88424",
+    "app/page.jsx": "897a5bba94982e1549fc9ab2f961ddd181e4d1a02237724cc9aa8428f34cde10",
+    "app/robots.js": "d3c238078f2a6d81976019a0a65a432dddd38864a004250d98912963685a917e",
+    "app/sitemap.js": "bbb6ca11ac9852096b0a494b5a7d38cc841b68073da0c7cdd3ad72e7e35f9aa9",
+    "app/StoreProvider.jsx": "d0af9129194fcff0b62e069ab4f7596f161d6b4d46ce9eb881e3fb151d401383",
+    "CLAUDE.md": "498fe1ef935dcf70cc36b68a899a3609946cc9b1a7d3d543e7797131f2eb3b72",
+    "components.json": "b03bbfa63e10cca1bad6ae4bd4391f90c90fbf21c3906901d979fb3265a2a6b8",
+    "components/Counter.jsx": "a45d37cf38f2d00169140abc2c717a3d9cb333154d1ca308a68c711ce6a650f1",
+    "components/Counter.test.jsx": "51514b65b36e94be02e34a68870d88dde158dd578888c9fbd1229e4c25538eb3",
+    "components/ui/button.jsx": "9d4c1085e02f6597ae48749c610c25999ce69e3f20a85a04b9fa36d4970cf07e",
+    "components/ui/card.jsx": "8dde7eade47a2e37b4506d7e1851dfdae9d0d9e50fbdffa35f98330465d2afc2",
+    "Dockerfile": "85a45d2120eb88072b9f471d5a58c293b1d9fcf495dfab739fc7caa4231718d3",
+    "e2e/app.e2e.js": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.mjs": "40a2ca0fb7f60797e7e8c0b365b4605559d4f7f3645d9e2f571d2c05269a4191",
+    "jsconfig.json": "9c9b5e733ed51575e8d9910dc65bd9e7b994b42b3c93237b7ae4489ebfecacfc",
+    "lib/counterSlice.js": "b46a0fd366d08d976f38dc4593af842f56c8aa547cabd9c3754d1790549b3c8f",
+    "lib/site.js": "0fecc846bd2112f63a07efa4edfe55d8c82e76fd3f6cf46b46236b68c719fb37",
+    "lib/store.js": "09656bb57c2c9c55f1aaf10f319ab4c1043f421ee0e6663f80bacdd3a9c39c01",
+    "lib/utils.js": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "next.config.mjs": "e9c7fcc944a5bed4779995262f82d8aa41e99da8f937fc13056255293c4f3286",
+    "package.json": "5c7c5d980fc7b5bd9fba1057c3bc633d46ef957471e6d627b766baf906f8331e",
+    "playwright.config.js": "8a5173d60b381e14d3ea7a032143aa30334a5b3e943a2f95e72db1b4f1c845a8",
+    "postcss.config.mjs": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+    "README.md": "522e1a1f1eaf2b151d1dff738f815f8a894b4de71192bf75c2d5813bde126101",
+    "vitest.config.mjs": "c9a40e87755c563447c67544033c6a3a385f72cb5d0a3c4fb03230c1038cee36",
+    "vitest.setup.js": "f6dacd0c48caa5c15c870a23f157a9801eea0c792f9c6e4d9a29374fa10b3e39"
+  }
+}
+",
   "playwright.config.js": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -10803,6 +11504,95 @@ export default nextConfig;
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "next",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "ai-chat",
+      "aio",
+      "axios",
+      "claude-code",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "redux-toolkit",
+      "sass",
+      "seo",
+      "shadcn",
+      "tailwind",
+      "testing-library",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "1ffeab823331fbf2c336888a7bb921fa75a59419a6deb26e9f2bd360aa455f15",
+    ".cursor/mcp.json": "19ad109e5ecfb307f8268afdf93b9dfd4be79928200642d0b07fae11459d24ec",
+    ".cursor/rules/next.mdc": "903ea5666b4efe03686e70b47bb82901778bff06e4478581f21008acda4e4c61",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "b68a15914bfbf27f085943bf0b6daebc86ee1d0951f5f5c517711cfe9cac453a",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "90d15793593f6df99922f700b109e4e39a13098afff52445e3c309c341225529",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "19ad109e5ecfb307f8268afdf93b9dfd4be79928200642d0b07fae11459d24ec",
+    ".prettierignore": "290a4318132c1a30f4a0c166e8acac8eff20f3dc90bd92d8e20375e82dbafee5",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".vscode/mcp.json": "b2f4ea85259f720715e1247d32e15d6fbccdc8343e04fb8a17c4a71e44fbf4fe",
+    "AGENTS.md": "b339a1cf4cea85c03352aaa76f65a490da2daa42dbf0532ad1ab2632650c5c4b",
+    "api/client.ts": "154548d5b58ef527941c193bd5fc2dae91e63ddddd63086c1d589f655b6adccc",
+    "app/about/page.tsx": "51fcb6e920b72be8e9c57f3eb8c692c0461edc118ea162dd7e0916de4c67a5d7",
+    "app/api/chat/route.ts": "308d6a1bf4c4aa9a3667c48d11395b84f2a12b05b8494eeab4dcc0b2d18282df",
+    "app/chat/page.tsx": "153f475cf505dc93565eb95698f9e54017efdd45fd7bbf0af1d40986ae508d49",
+    "app/globals.css": "ddb791ed2673331c7381d00e36df57233cb0e1140cf6b9517e7efffcfda403d5",
+    "app/layout.tsx": "022f1d1768a0c8c4f194e25743c7dee3b043a96cf6dd997e58e004432d024eeb",
+    "app/llms.txt/route.ts": "456938ca86a8fc134a75ac411ccd4cf5b55fc3dcf342923d9b73f392e7e88424",
+    "app/page.tsx": "203c61d807a5ba1f0129d8a14875827e566bf1d07a9b610d8c9769be0435def5",
+    "app/robots.ts": "3a80788459a0d962721600d3ce34c084bc79d8884d6eb27cb566a19d69ac0dfe",
+    "app/sitemap.ts": "5925196265cb559995ef8e88c81dfb9f864584cb72b2bb6b0c83f1d5e8a7e2f9",
+    "app/StoreProvider.tsx": "106892edaaae8eae62de422e6c0fc1fb3b686235ab53cb1a44c6243e0a0d18ab",
+    "CLAUDE.md": "83d6c095cfca983f42e8bb0e9fee678d08dd76ef6faf0d7c724547a9d3e0458c",
+    "components.json": "20c8a041ea3d63d647982ac95684226780fdb93e84bcc0c97f5abe4ecbf7b396",
+    "components/Counter.test.tsx": "51514b65b36e94be02e34a68870d88dde158dd578888c9fbd1229e4c25538eb3",
+    "components/Counter.tsx": "67bd5364ac67be7b291db1ad81660e428e04bb8350231d4b853b8daf5ec799bf",
+    "components/ui/button.tsx": "14c5842755d27a37f93448cfd2f7cb3c37ec43d85d6009bec97396dcc12a2e23",
+    "components/ui/card.tsx": "5ed168f97ce3261db73f1de40c9d735632bbc421dc5ea272c04f671775a2fdfc",
+    "Dockerfile": "85a45d2120eb88072b9f471d5a58c293b1d9fcf495dfab739fc7caa4231718d3",
+    "e2e/app.e2e.ts": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.mjs": "9f20e1604e30147da6cd86c3fc130bb655d430bc695bf4d55616d53e6fccc0f8",
+    "lib/counterSlice.ts": "c501657910eeea70b0582ac8cb77a509b077688295b5100bf0c969a09f15f4f8",
+    "lib/hooks.ts": "55338f1562540466a703181d653409f00c505df34ed411e7e182b5d763bcc7d0",
+    "lib/site.ts": "0fecc846bd2112f63a07efa4edfe55d8c82e76fd3f6cf46b46236b68c719fb37",
+    "lib/store.ts": "d55686dc821d9845c7477518ec4df7cb1ebebaed8ab29f75c94139b701de419e",
+    "lib/utils.ts": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "next.config.ts": "8e87b591c2a7785ebf9b306e3e520411baecc5d1346433c5e712a883a34cd609",
+    "package.json": "def3823e42b77b1bceadc537613aa18b5d0064b13281d712f9158fc93144260c",
+    "playwright.config.ts": "8a5173d60b381e14d3ea7a032143aa30334a5b3e943a2f95e72db1b4f1c845a8",
+    "postcss.config.mjs": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+    "README.md": "42ab5637a65156871a3479eb166bae5c1517ac5ad3b6fc98925707b8c9e51e35",
+    "tsconfig.json": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3",
+    "vitest.config.mts": "d891a7590af672f1d8100656005f5247deeecb9bfdc5fd8070e836df274548c6",
+    "vitest.setup.ts": "f6dacd0c48caa5c15c870a23f157a9801eea0c792f9c6e4d9a29374fa10b3e39"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -11226,6 +12016,30 @@ export default nextConfig;
   "devDependencies": {}
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "next",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "b9714b83221c8b3651630c9d723a5099b6f0eefb92fb03661085a46919057a61",
+    "app/about/page.jsx": "8f501c1c1bc732459ac74c7a73a8436bdff1ab1a5463a163d105b1363f0bf4e8",
+    "app/globals.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "app/layout.jsx": "0037cef60c08020ac34302e9323d9caca450d63898b4c986622eef7ddabfff69",
+    "app/page.jsx": "56452abb2865b773639fca6fc6d54e8940d6e99406af2bce57bbc66f9a6b4aad",
+    "components/Counter.jsx": "06faf63cc0205ba82207334168a7c2f223817333d4e391a253b7f2d9f0a31059",
+    "jsconfig.json": "9c9b5e733ed51575e8d9910dc65bd9e7b994b42b3c93237b7ae4489ebfecacfc",
+    "next.config.mjs": "a25864f7534528f81bb90591bd6c1eea666c00c8dabb7d356568d44e287c4b6a",
+    "package.json": "75718f8d0dfd12c6d567fd0c3e3516dfb0d0f25e6ce850c77c1ba3a38e144d94",
+    "README.md": "1722a37a58dd4c8eb061f5c5a161f7d8334a2c321d665f094ebc993a1ecb7067"
+  }
+}
+",
 }
 `;
 
@@ -11568,6 +12382,30 @@ export default nextConfig;
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "typescript": "~6.0.3"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "next",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "b9714b83221c8b3651630c9d723a5099b6f0eefb92fb03661085a46919057a61",
+    "app/about/page.tsx": "162cddf4628075a06887d6825094d4b6d24d79f705ae545e307498f817000af8",
+    "app/globals.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "app/layout.tsx": "e193f2a9ab57baf59573d88b9b81020b82cfead04afb118596f0307fc4f5ef9c",
+    "app/page.tsx": "acb5270fa052c585286190c0fa9ebb56b2d21d3a7fd63768b54a026c844b5bf1",
+    "components/Counter.tsx": "06faf63cc0205ba82207334168a7c2f223817333d4e391a253b7f2d9f0a31059",
+    "next.config.ts": "ab4c61f6ee100ae43610a18512f1ebcec842bb2405431e1009266173f21cf772",
+    "package.json": "8ec700ff281e5a36ed6f8671acf0393421911ff87750720aad3d7b08786bd793",
+    "README.md": "1371a9ceefff21add7209201e743813b29bb5a0a371d0da80e6c79ddcf6113c5",
+    "tsconfig.json": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3"
   }
 }
 ",
@@ -12678,6 +13516,95 @@ export default defineNuxtConfig({
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "vitest": "^5.1.1"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "nuxt",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "pinia",
+      "playwright",
+      "prettier",
+      "sass",
+      "seo",
+      "shadcn-vue",
+      "tailwind",
+      "testing-library",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "aa29d5995e73a1594f7c6257f59dcaa7dafe9037a4f1f249f05f539bf475c7e7",
+    ".cursor/mcp.json": "a57f617930780afad9196d302e71ff81bfe173045f3aa8295cafc378bbb02812",
+    ".cursor/rules/nuxt.mdc": "a09530984cf525005b32a3fc4d7afdc446e1a20ae7507df5a53449de96c79bfc",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "c17b13cb2715e4fc07dc85532dbb2f7355f2efd322f7cc1c01e24bcaf891e62b",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "4bc4a5f8b477b61f836201bee00fb9bdbf39173f61f539290e59937a9fc9da89",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "a57f617930780afad9196d302e71ff81bfe173045f3aa8295cafc378bbb02812",
+    ".prettierignore": "727e8f39ce59e4889138bbb3f829ae0574eed30612e9fef15cbe63e7a8940ae7",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".vscode/mcp.json": "ead9c3f5bfa77808c9482c85fd4dd0d9ac9e3fea29d097405b0dbaa9c8b90ca1",
+    "AGENTS.md": "7c586a02ee92e836def6b65bd81bba02dc717cbd6bef9b9ce299f9654d0f41dd",
+    "app/app.vue": "5613be74dbf1fb543591ca0dbc8b6d39928825e21f7287306c25c5a6c5c8557b",
+    "app/assets/css/main.css": "6241a6317a60e763b2f96c58125a715254418bd4e8673db20c4907bc7ad129fa",
+    "app/components/CounterCard.vue": "25a0684406d542a2afbed083210e05d77b4b1a9fa7c4fb909c301036e687fd4e",
+    "app/components/ui/button/Button.vue": "2ee9c0fc7d6ec964ac9979e6f9fb07ca41f066e664bf9272339093c15dd14600",
+    "app/components/ui/button/index.js": "f1c864a35049939326d2ae73612bc48f887bfb6b396f87a183be87019c2b4995",
+    "app/components/ui/card/Card.vue": "0500cd0017c5f1aad2bc0fba962e60c7fffc420a6a5ab3e2a5fe02ca49753896",
+    "app/components/ui/card/CardAction.vue": "cc4255fc5a2c8ac0e475347198b051dfa3a11d2755929bc20ed276ab4aa98f2d",
+    "app/components/ui/card/CardContent.vue": "181897629ceb4e79f2bb689524ebe5024176accf391fea4daa8e2e81d0d8ef28",
+    "app/components/ui/card/CardDescription.vue": "79ff5aa3234e2f63b2a72f2b2dd9f9e222917fdea0cf5929ecac04e8dcc60028",
+    "app/components/ui/card/CardFooter.vue": "8777ede977d2a545442624c6c07c19d8949fea39b9d6ca30844f4385ed47239d",
+    "app/components/ui/card/CardHeader.vue": "6ded211ba08d7e39761b969d753d0ff92c0e5f9598da72f64074bbc94238a217",
+    "app/components/ui/card/CardTitle.vue": "6ac3bf790be1a20b52d69cdaffa0d90f423abbfe0fed0c7137aa389c4d65d21d",
+    "app/components/ui/card/index.js": "3ff40ddcbb1c0ee65177bd7ea2e2f5aa0345ecf269826976422e12b302d357bc",
+    "app/lib/utils.js": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "app/pages/about.vue": "5b219076853d5617395fad31a02dfb3f8cb92283bb48452e8c291fd74d57ea65",
+    "app/pages/index.vue": "c0c73469673233ecbdcf005ac75db61851f34c9939fafdc367c380269aa31101",
+    "app/plugins/api.js": "23932b3ed3643ce153482eff87395d0297b67c023abd85ac60afd5fedfe8399a",
+    "app/stores/counter.js": "994a26db13545d6b865ea1857b644aeb563d89fc37890ba230a426d7a1fb40df",
+    "CLAUDE.md": "caace89fbfb6cf9391a9a0f7661e6990633f286f1cfb11335c58c7a29a93ed9c",
+    "components.json": "2e58d550b087dee9dd7edaea6d8606b235626359b1720692996cf6bf89cef4cf",
+    "Dockerfile": "731791526e90048b6183444aba828ba3e53351724735eabb0dcb9c7dde3ecafc",
+    "e2e/app.e2e.js": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.mjs": "eec613118dda4b7187607f8821c280acc0b7fb8266609a71a9e55af6b2e3a5a5",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "nuxt.config.js": "52bee85c620d554611e0b17fef132723a7b6bd825dc5f383d1fd10dd282062db",
+    "package.json": "c251e22a93f9f9df8f9fb0485141095427dcd0ad7e0eb69aae98fbc487bd3a9d",
+    "playwright.config.js": "8a5173d60b381e14d3ea7a032143aa30334a5b3e943a2f95e72db1b4f1c845a8",
+    "public/robots.txt": "e1f21c9aa28d50ca112ed357f34b67c550597effd4d42fd55b4e27300dd8f9c1",
+    "README.md": "7487ad388d559f64e04e1ee4d9652d8bfec9bd48f8b575e4459ab4fb7e912963",
+    "server/routes/llms.txt.js": "ea18d80ed3423668bd3513a027b2401952287a5979bd41049fa714117065cedb",
+    "server/routes/robots.txt.js": "9c5b0682181f334c7f28ce543de8d13eb5659c176c9de5586cfc3bb419a7f4f2",
+    "server/routes/sitemap.xml.js": "b676e76019de303a426877966c643102373f492ef9e9f19c33a0523f555c09c7",
+    "test/nuxt/CounterCard.test.js": "e2ccda44af8335e0725caad56f6c3eceb99518069b1e72d003e5bbe89ce107f8",
+    "test/nuxt/setup.js": "88efba8da392b975fe1653118caea82bd89c016cb1e4a7fbd99f291d5b6f245f",
+    "vitest.config.js": "034b213e97329b89c7c1afdd49ad47f9358f06c95950b13302f6e3381ec7db6c"
   }
 }
 ",
@@ -13873,6 +14800,96 @@ export default defineNuxtConfig({
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "nuxt",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "pinia",
+      "playwright",
+      "prettier",
+      "sass",
+      "seo",
+      "shadcn-vue",
+      "tailwind",
+      "testing-library",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "beb559f2714f2b1916162c870ca5d774e4e519a90dd210f8bde40795cb2aca98",
+    ".cursor/mcp.json": "a57f617930780afad9196d302e71ff81bfe173045f3aa8295cafc378bbb02812",
+    ".cursor/rules/nuxt.mdc": "a09530984cf525005b32a3fc4d7afdc446e1a20ae7507df5a53449de96c79bfc",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "c17b13cb2715e4fc07dc85532dbb2f7355f2efd322f7cc1c01e24bcaf891e62b",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "4bc4a5f8b477b61f836201bee00fb9bdbf39173f61f539290e59937a9fc9da89",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "a57f617930780afad9196d302e71ff81bfe173045f3aa8295cafc378bbb02812",
+    ".prettierignore": "727e8f39ce59e4889138bbb3f829ae0574eed30612e9fef15cbe63e7a8940ae7",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".vscode/mcp.json": "ead9c3f5bfa77808c9482c85fd4dd0d9ac9e3fea29d097405b0dbaa9c8b90ca1",
+    "AGENTS.md": "7ac7ea483b1a4c05ec74d259d4f58386a439183984e3b0436130f483514122ab",
+    "app/app.vue": "36f9895f2e726aece263032bcc00bc29edd97f9995d21f7bb8d3a81e58d24a99",
+    "app/assets/css/main.css": "6241a6317a60e763b2f96c58125a715254418bd4e8673db20c4907bc7ad129fa",
+    "app/components/CounterCard.vue": "0a34091aa216ffd2518f54953b664f1d4c20752b206129ca7e6696d721d3eb20",
+    "app/components/ui/button/Button.vue": "e15142cb90221170e7b10091a61fb3cb0b0cbd459668c3bb98d64e959ac6b3e2",
+    "app/components/ui/button/index.ts": "acc0e04593f676d7958609b3f92bb4bf84db9d5664e53af6dcb3f5b327e416c2",
+    "app/components/ui/card/Card.vue": "39ec22fcea836c9253a5eacb54e7700cd9cf5848f06665be3896b9b243d927cd",
+    "app/components/ui/card/CardAction.vue": "b6ba430b67ac506b406d7b6d8d927125133820db2c6c44cebc3ba0a09c8ed4d0",
+    "app/components/ui/card/CardContent.vue": "d286fa7a014cdffbe5618bd0312472e2c115df91780f4ebbe032862e932bbbbc",
+    "app/components/ui/card/CardDescription.vue": "d3a8219557a3f73acc5d499395ec6eb5ee70a6ed858e4fb98b562c3bb9666dc4",
+    "app/components/ui/card/CardFooter.vue": "6417d0254817792cae27dd93e5a8031988faa7f35173340e96b8e2ec05807d43",
+    "app/components/ui/card/CardHeader.vue": "ac2f4e6c80c7c83e385c54d53111447355bc8ebdf66463b04d09e382322c4b41",
+    "app/components/ui/card/CardTitle.vue": "2c69dfc3c85b52f0a54ea6e3a30cb0072ade592541f88e8dc92fb86a35246e2d",
+    "app/components/ui/card/index.ts": "3ff40ddcbb1c0ee65177bd7ea2e2f5aa0345ecf269826976422e12b302d357bc",
+    "app/lib/utils.ts": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "app/pages/about.vue": "17856af932357732ec3c1da41dae7e39c0dbddd94e9e48d2f81a50e0c0ef516d",
+    "app/pages/index.vue": "5dd003252fc48ee04cb6b4cd568b864168afdbdf157dbda85d34bedbd4e305b9",
+    "app/plugins/api.ts": "23932b3ed3643ce153482eff87395d0297b67c023abd85ac60afd5fedfe8399a",
+    "app/stores/counter.ts": "994a26db13545d6b865ea1857b644aeb563d89fc37890ba230a426d7a1fb40df",
+    "CLAUDE.md": "fdb182a4f171368d6c6fe3179ca33fb6757c163977a4aaa0545244d6a7af395d",
+    "components.json": "2d30881ab1e55a4d6282d528935e56ab4909958d3ab085f664cfc0a95de68fb1",
+    "Dockerfile": "731791526e90048b6183444aba828ba3e53351724735eabb0dcb9c7dde3ecafc",
+    "e2e/app.e2e.ts": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.mjs": "eec613118dda4b7187607f8821c280acc0b7fb8266609a71a9e55af6b2e3a5a5",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "nuxt.config.ts": "52bee85c620d554611e0b17fef132723a7b6bd825dc5f383d1fd10dd282062db",
+    "package.json": "cd482fcac8fa53f19cf09be356304d7fcfc49c95c3815f0873ccef5a7f5f8bc0",
+    "playwright.config.ts": "8a5173d60b381e14d3ea7a032143aa30334a5b3e943a2f95e72db1b4f1c845a8",
+    "public/robots.txt": "e1f21c9aa28d50ca112ed357f34b67c550597effd4d42fd55b4e27300dd8f9c1",
+    "README.md": "37c334c1e5300bb6affd002bdeec924111122f06c263dc79f6f734064d4faa1f",
+    "server/routes/llms.txt.ts": "ea18d80ed3423668bd3513a027b2401952287a5979bd41049fa714117065cedb",
+    "server/routes/robots.txt.ts": "9c5b0682181f334c7f28ce543de8d13eb5659c176c9de5586cfc3bb419a7f4f2",
+    "server/routes/sitemap.xml.ts": "b676e76019de303a426877966c643102373f492ef9e9f19c33a0523f555c09c7",
+    "test/nuxt/CounterCard.test.ts": "e2ccda44af8335e0725caad56f6c3eceb99518069b1e72d003e5bbe89ce107f8",
+    "test/nuxt/setup.ts": "88efba8da392b975fe1653118caea82bd89c016cb1e4a7fbd99f291d5b6f245f",
+    "tsconfig.json": "858a48de1ff04a1c2948fb90a39ac1a6b9869fd8b97e3fd0dbde89454179e0c0",
+    "vitest.config.ts": "5474036cd6b270a4901ca5eb5cdd1683256a5b55bad645fff40c5788013058f2"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -14308,6 +15325,30 @@ export default defineNuxtConfig({
   "devDependencies": {}
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "nuxt",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "367e18b48d4c72e0b31ae5012b1e555a50dbead19d126d6f0918fd63b01354ff",
+    "app/app.vue": "d499f835a6805f8d3d1b4da5aa2c59c8df23d3ced58294d52d7632ac7531a093",
+    "app/assets/css/main.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "app/components/CounterCard.vue": "baab1f17f312044f38adbba29897116814ff9374abc3d0e3c2009b529e5fe782",
+    "app/pages/about.vue": "71a56118001aaccd587e3a8ff2c776e3500a51b81e18ec5efb5b9ab8a13b5717",
+    "app/pages/index.vue": "2e965125a28efbdf4104ddc658bd94f1b0b07367b8232310eb90df7192767e7d",
+    "nuxt.config.js": "d9643975813f9a1ba00f0ef7f59d2e305e168060a3cfa4c01f481db7249121b1",
+    "package.json": "d1e8bff5461b36a9f99511c31ab170d8745109bedc7712b43b297dc7e7f8bda6",
+    "public/robots.txt": "e1f21c9aa28d50ca112ed357f34b67c550597effd4d42fd55b4e27300dd8f9c1",
+    "README.md": "936481d175645aac5b7125b3ffcd5586b857a478eebde7bf6dd31ba21d7d938b"
+  }
+}
+",
   "public/robots.txt": "User-Agent: *
 Disallow:
 ",
@@ -14615,6 +15656,31 @@ export default defineNuxtConfig({
   "devDependencies": {
     "typescript": "~6.0.3",
     "vue-tsc": "^3.3.14"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "nuxt",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "367e18b48d4c72e0b31ae5012b1e555a50dbead19d126d6f0918fd63b01354ff",
+    "app/app.vue": "d499f835a6805f8d3d1b4da5aa2c59c8df23d3ced58294d52d7632ac7531a093",
+    "app/assets/css/main.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "app/components/CounterCard.vue": "8a732362cdf42de9f1fe725cb00b5af55e41a53768b31664b94fda81ce441839",
+    "app/pages/about.vue": "21ae5bbe7271d9564bb0c654780f62bfb737cfcee9e79a0314fa1d518917d053",
+    "app/pages/index.vue": "517fe3197afbaf266bda3a5f5f5c4e7174a0bbb7d38f94553ba4f1dd108c513a",
+    "nuxt.config.ts": "d9643975813f9a1ba00f0ef7f59d2e305e168060a3cfa4c01f481db7249121b1",
+    "package.json": "02578ed2e731e5fa1e8ebce3d77521e252820f79ee191f3f36ad7023af2b46a6",
+    "public/robots.txt": "e1f21c9aa28d50ca112ed357f34b67c550597effd4d42fd55b4e27300dd8f9c1",
+    "README.md": "bbb9d8a68134ca766bc0e54dbcfef79dfb983ed21a3c8fc05a8b2f1da1769b53",
+    "tsconfig.json": "858a48de1ff04a1c2948fb90a39ac1a6b9869fd8b97e3fd0dbde89454179e0c0"
   }
 }
 ",
@@ -15194,6 +16260,93 @@ export default defineConfig([
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "preact",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "playwright",
+      "preact-iso",
+      "prettier",
+      "pwa",
+      "sass",
+      "sentry",
+      "seo",
+      "storybook",
+      "tailwind",
+      "testing-library",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "9006addf4c638833a024186de933141550d8469ceb7795c9e8f6570c1f71cc21",
+    ".cursor/rules/preact.mdc": "6060fcb66a2e722fdaad9f37453e95e447a90ef7b4e6c040ef16b8829c985f5c",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".storybook/main.js": "d6c21066499f4a71953f327bcc520c428345f1568094a96d7f50e622d135001f",
+    ".storybook/preview.js": "f35b20721ffe11e478c35c22a0563f83ab166af876e21ab30af4aa9200a63334",
+    "AGENTS.md": "ce621ffd7fff8816a4a4f38e8a2fc1602a02d66e6de6685716a010cd0de10bb4",
+    "CLAUDE.md": "d4e022e3fe188ee7902ba8bdf7ce90f4a6283e05e11bb16807455abb6e76c5d6",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.js": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "32646a0f454e8ad7de06f4d0bf66d90c8f58c363b850671266c5ee5a264c6483",
+    "index.html": "475e166a18549908883e0d544d62e8d7a7f175fbb2178c4e996576bb3d0066bd",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "822b28d38744de05da3f56fac701f1234ba015e02c78cb274fc9a1c17852762e",
+    "playwright.config.js": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "README.md": "0f281f535bb6ba3db36256a8cc7846b5a8a82d221c1ea0bb0aa269a2cc7853bf",
+    "src/analytics.js": "e353123d2a11e2e940915dfdfb33122e884519c21b22816855921bfeb45a7394",
+    "src/api/client.js": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/App.jsx": "3e0596d992684cef1e8a5e0e25e9f8f005609694612483f9bea7ab41c9faa642",
+    "src/components/Counter.jsx": "d640e44b5ae927dba70dd850e1126efbe68dbe15643ee995c5fb67b3a0d32bf4",
+    "src/components/Counter.stories.js": "8b96d1f6a51b0462b920c53da2f9c001f56ed5f3ef4cbb783568ffa80b01881c",
+    "src/components/Counter.test.jsx": "7a37a258d93c289aebc632c98f85f5a6c620d00efb5cd911b02589a547c31c78",
+    "src/index.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/main.jsx": "2370b114953ab446b80a6cc8db34f874f25535c88ddd3fb65cb821fbd5af7eba",
+    "src/pages/About.jsx": "8898f33a313126930965a39a15ade2234db63b14fe80324d6787b209be49ad93",
+    "src/pages/Home.jsx": "b46adc2d387d6eb2495b9d7edecbbbee70f8bc7e96beef614ff9b965c537231f",
+    "src/sentry.js": "3b04b43c5719d7e7d1c2085fd78d65a17876e9437880ef398adf6edb9aaee2f5",
+    "src/test-setup.js": "1e1e4a3443c1501b00a84fc243511360e77b379fd67041c226c6c3a8a63b62cb",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.js": "00020655ec68bc124af6d40b5a2b15c3d8c2e2c83d42035c42b4ea8a8ab56b25",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
   }
 }
 ",
@@ -16153,6 +17306,96 @@ export default defineConfig([
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "preact",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "playwright",
+      "preact-iso",
+      "prettier",
+      "pwa",
+      "sass",
+      "sentry",
+      "seo",
+      "storybook",
+      "tailwind",
+      "testing-library",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "a350effe2d3b8cd2405fc24bd5d5055577b988659afcd519584ac9c4be1589db",
+    ".cursor/rules/preact.mdc": "6060fcb66a2e722fdaad9f37453e95e447a90ef7b4e6c040ef16b8829c985f5c",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".storybook/main.ts": "31adde2f688dbd1718043cbaaa67dda396425312002d9c1d7161dcd2b616fa64",
+    ".storybook/preview.ts": "497ab3e017fa6721ed7a421b7a071fd9eb9ac788dccb8b53921b1577f60e77e7",
+    "AGENTS.md": "2c397ec1e6cd9c825e9705aee271a92268affc15e4e391d90ad9f2a32180c793",
+    "CLAUDE.md": "7d61c676b85abb47cb7c48adf57fc543d243e561baa7b0161639a05e7d1f8707",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.ts": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "e3703a06a73822bd297a651cebad588b707598c8037ba11a5745feae87128c2c",
+    "index.html": "2f1b21a0dbe35af069e7a410e93f0c8c0073d333d20f25b7b38518c410862dfe",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "29bf77704af7175ab5fcfd609fc2f154b565f35e00420e2f59afa4ca96669454",
+    "playwright.config.ts": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "README.md": "8763e51b31c6b259b85ed3ffc71d9688a1d0a5e03e2cb09a1f243584fe185de0",
+    "src/analytics.ts": "08566bc326f97a855965e723b664dbaf2b941f4de617c3c2a62d91ae607db4c0",
+    "src/api/client.ts": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/App.tsx": "3e0596d992684cef1e8a5e0e25e9f8f005609694612483f9bea7ab41c9faa642",
+    "src/components/Counter.stories.ts": "9efd12a13b4a65a5ab782e1c5282c1d399703f05f3e6f64f96346c6fb6772ccc",
+    "src/components/Counter.test.tsx": "7a37a258d93c289aebc632c98f85f5a6c620d00efb5cd911b02589a547c31c78",
+    "src/components/Counter.tsx": "d640e44b5ae927dba70dd850e1126efbe68dbe15643ee995c5fb67b3a0d32bf4",
+    "src/index.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/main.tsx": "bcc281f823117a12a1dd03bb322e3e8571b56a30c9813cf889a1386b0f2cd791",
+    "src/pages/About.tsx": "ae9e0164c574cd2453b817e9620bc2b0a9ebf7fd33a11eea2c5fb5f6164903a9",
+    "src/pages/Home.tsx": "d18f6829d270241330f926a943f13549ab39187bb62970545c77a020a742a04d",
+    "src/sentry.ts": "3b04b43c5719d7e7d1c2085fd78d65a17876e9437880ef398adf6edb9aaee2f5",
+    "src/test-setup.ts": "1e1e4a3443c1501b00a84fc243511360e77b379fd67041c226c6c3a8a63b62cb",
+    "tsconfig.app.json": "a644185b3432b7f2d02a529f460704bebbfc4668bb81d620a628f7d270a3ad10",
+    "tsconfig.json": "3a11d1d758b82ceae1687b3b3b673d98febb16b81305239be576b6aa30148fed",
+    "tsconfig.node.json": "af495f4149f1290136eab252946cea38fd4cd1b6f48c3161140e507f95f38e8a",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.ts": "7603f13b5439260d211c1a9657926814387e23d9c39841cbf7686102c389e06c",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -16691,6 +17934,29 @@ Created with [pickstack](https://pickstack.online).
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "preact",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "3afceec2b0ea856accb9e3ac74d221f7158d63507483f2adbf4181d957fcdb30",
+    "package.json": "c2e4959f007e3d4df18a87eb2b5bb5d600f62355a570bf3272db58d7ab3d77e1",
+    "README.md": "5595c44b59ef92163ca08911e4475da5bbada93b342e53a998f5c31637d9e1d7",
+    "src/App.jsx": "bec6ea3e15931e8189e6312405560d5ce263677aa38a9bbb07ade032d8453d78",
+    "src/components/Counter.jsx": "20b69e8680ba1671bfa7c57f1b56a6e7761d8a5e11bcc0d45176eae63d3c8ee3",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/main.jsx": "902255e9fdaf72430f5567d9c291e72adf26cf248a640a607b7081dd2cda1070",
+    "vite.config.js": "9cffa567625f83b4b80d57976f9be2a04d71e44dcd5b741dcc2fe0ed6017c6ec"
+  }
+}
+",
   "src/App.jsx": "import Counter from "./components/Counter";
 
 const stack = [
@@ -17004,6 +18270,32 @@ Created with [pickstack](https://pickstack.online).
     "@types/node": "^26.6.11",
     "typescript": "~6.0.3",
     "vite": "^8.3.8"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "preact",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "23fe6433634f617354250c841033712d7aedbb3939e8a089ac8ba2ab24edae00",
+    "package.json": "4857099e9559ed788e30e1439d7ada63eeffba140be1772d833af3a723d5d7a7",
+    "README.md": "8f96898e18f1dbea031e4075700278cabb351d56494206af32c4a61f705cd90a",
+    "src/App.tsx": "b572db6ae75bff2fa9dc3267d394239a60dea557167f9de57d50edf3c9e8a6c0",
+    "src/components/Counter.tsx": "20b69e8680ba1671bfa7c57f1b56a6e7761d8a5e11bcc0d45176eae63d3c8ee3",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/main.tsx": "c78ee25605e48ade3bb696913a2fa67ca81bc0abb21bf26253cf30a8ea3bcf33",
+    "tsconfig.app.json": "a644185b3432b7f2d02a529f460704bebbfc4668bb81d620a628f7d270a3ad10",
+    "tsconfig.json": "3a11d1d758b82ceae1687b3b3b673d98febb16b81305239be576b6aa30148fed",
+    "tsconfig.node.json": "af495f4149f1290136eab252946cea38fd4cd1b6f48c3161140e507f95f38e8a",
+    "vite.config.ts": "9cffa567625f83b4b80d57976f9be2a04d71e44dcd5b741dcc2fe0ed6017c6ec"
   }
 }
 ",
@@ -17977,6 +19269,115 @@ export default defineConfig([
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "playwright",
+      "prettier",
+      "pwa",
+      "react-i18next",
+      "react-router",
+      "redux-toolkit",
+      "sass",
+      "sentry",
+      "seo",
+      "shadcn",
+      "storybook",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "b243ee833ef6ac4e799fcaa1403cf2ce298f3f0fe54d1295677fc7f3d79c42ec",
+    ".cursor/mcp.json": "1517b01b814ef4753590ca3942d60ae31a8e3a03850f66d50abde9842df219a7",
+    ".cursor/rules/react.mdc": "6060fcb66a2e722fdaad9f37453e95e447a90ef7b4e6c040ef16b8829c985f5c",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "1517b01b814ef4753590ca3942d60ae31a8e3a03850f66d50abde9842df219a7",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".storybook/main.js": "b2db3dc93b1941f628f39ff71720e34224c6ff721a248f96f6149d43e0880f7b",
+    ".storybook/preview.js": "8ae30f33922cb74b15671c63ecc048223c78c4df05bcf2faeb0ef8a906ca9bc0",
+    ".vscode/mcp.json": "57ebb99c90d630bc505d68baa71bfc1cab954b4509f1936edd77dd05066ad65d",
+    "AGENTS.md": "0a39022f36907500e40bf77992fccba29ce470a7096c745023d93d471d932f80",
+    "CLAUDE.md": "6268f19334f237f65543c041d2898bfcc8e69b7e46fa09769dd247b0f97d6fa0",
+    "components.json": "2b9acda682cfafb7cbb499749552cf9141a1de27ceaf384f2969ee0cbe89ec27",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.js": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "5fe8cdbbbaff75a43ea62ebd60e7ff4e9cdfe23796e55c2f13359c29eafa468c",
+    "index.html": "60d580e581203ce06098f49637232950519724a874923a9cdd42502c9157b988",
+    "jsconfig.json": "354bfcf6f185c6990bbce79b604bdb86555f885280dc070473cba41016562f09",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "653d81ae3a78a2e9414fc7c1054746839d6816b3f8f7119443e905f4dc6154e2",
+    "playwright.config.js": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "public/stack.json": "40fe3ad3e9c351eaa69a82d0e76a72eba45e84ad703bc2f6a596f59ae93b4a5a",
+    "README.md": "06ed3bf3e366cedd1ffaf0915722ed42bd24330d2c074b748647a5ef570a3f91",
+    "src/analytics.js": "e353123d2a11e2e940915dfdfb33122e884519c21b22816855921bfeb45a7394",
+    "src/api/client.js": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.js": "aee102001d8e8e44cb6b6e4f1066f8a13cb5c180ac5e004520db1991e935f90e",
+    "src/App.jsx": "c2e7c2b873483bd4984abb02e22a531555d45fc47655d7c45e87a07625fbe64b",
+    "src/components/Counter.jsx": "27ab5702970bc77fa4e491ac6c0dc1dcabe4c0eeef5d4a5e4326cfb5d65fc04b",
+    "src/components/Counter.stories.jsx": "78fc0bf31e7cbc2795fe091671fee77ef9f5015f15f4314f84ce9d488fbe6474",
+    "src/components/Counter.test.jsx": "a442cb1f0c693c2f10ddf38926adf43017ef6d095e6963699ac989a941709bdf",
+    "src/components/LanguageSwitcher.jsx": "6029f9d6576fb00a92c772c4c1ee0c8d33b6ea94df2419da784c57f3c43ecd2a",
+    "src/components/SignupForm.jsx": "5e6236c22b5654440ee077c2a890c40d4cc57d3b883b8fcbf4ac063159691e28",
+    "src/components/StackList.jsx": "e21c11bfc9afd23407603d0dd62640c81df859fcfd8eabf94ef9936ee8186830",
+    "src/components/ui/button.jsx": "9d4c1085e02f6597ae48749c610c25999ce69e3f20a85a04b9fa36d4970cf07e",
+    "src/components/ui/card.jsx": "8dde7eade47a2e37b4506d7e1851dfdae9d0d9e50fbdffa35f98330465d2afc2",
+    "src/i18n.js": "168a4df26f1ff226f807c1ff1097b85be3ca99f301e000b04ebc4cd3cd8584c5",
+    "src/index.css": "ddb791ed2673331c7381d00e36df57233cb0e1140cf6b9517e7efffcfda403d5",
+    "src/lib/utils.js": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "src/main.jsx": "8727b69e3d1ecf3b8bf0070b395c0812a958c339027926f454cf04017f5feabd",
+    "src/pages/About.jsx": "ab04be324c37b0fb5d470143cd46ec8460c669e883ed10402a45823248f169d6",
+    "src/pages/Home.jsx": "5bee108c427f1a9aaff1ef016fcc352969f0aff7b6e371b5ada2077f752fa627",
+    "src/sentry.js": "d4a58ec68c03b447e64c7c4498f1eddf00542b7bab26a9a0961eab47bf8d638b",
+    "src/store/counterSlice.js": "b46a0fd366d08d976f38dc4593af842f56c8aa547cabd9c3754d1790549b3c8f",
+    "src/store/index.js": "56875b229e71caf56f2e2a1586936eb5a73704573f453ff8056380556795f4a0",
+    "src/test-setup.js": "f6dacd0c48caa5c15c870a23f157a9801eea0c792f9c6e4d9a29374fa10b3e39",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.js": "acbf87e8df6a4ac45781ff239e49bdaf0650fafd8f3c39873afb038b84519271",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
   }
 }
 ",
@@ -19575,6 +20976,116 @@ export default defineConfig([
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "playwright",
+      "prettier",
+      "pwa",
+      "react-i18next",
+      "react-router",
+      "redux-toolkit",
+      "sass",
+      "sentry",
+      "seo",
+      "shadcn",
+      "storybook",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "5c36acc60fb66a76a78bf3f6d2673ca3de464043ea98cff84516574d501087bd",
+    ".cursor/mcp.json": "1517b01b814ef4753590ca3942d60ae31a8e3a03850f66d50abde9842df219a7",
+    ".cursor/rules/react.mdc": "6060fcb66a2e722fdaad9f37453e95e447a90ef7b4e6c040ef16b8829c985f5c",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "1517b01b814ef4753590ca3942d60ae31a8e3a03850f66d50abde9842df219a7",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".storybook/main.ts": "652b4b9f873acb6ec7facc14c1883b5930c12bbe23857891e3de6452c0dca4d3",
+    ".storybook/preview.ts": "ee4fd9cf33841891df348ae5fea7e8b0e0115f2c215c391ae817684742e71664",
+    ".vscode/mcp.json": "57ebb99c90d630bc505d68baa71bfc1cab954b4509f1936edd77dd05066ad65d",
+    "AGENTS.md": "139bf3086041a09655571f3a7496614553e2cf4b4cae578e569a77d0b32572af",
+    "CLAUDE.md": "30936969ba7d77982c6622e8e17198d6d8be7d5138fe5c1423ed2e8847f2260d",
+    "components.json": "84fe8d2b53294ce770c26a3fb6e2e9cb16e193dc321a0199c0d89aa2e6c3c871",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.ts": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "528b40193ee9848e34fbed6845c7233aaef0d701f3636a74e58afe79f269d629",
+    "index.html": "a8a3a6ddbc842d68bac783ff79e5b84c5260f39351e1f060c1ff9c2d4fdf0c26",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "1bd51153ee6bba06956e57bbc79d991017ea46def98c1439032768bfd48e1c5e",
+    "playwright.config.ts": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "public/stack.json": "dcc2864a34e2298339177ec91b1505c4ed5a0f1d84eb8dd688aefa49e02178d0",
+    "README.md": "6d33737d996ee8fb93702de2e780bccff99fee3da64be8c453962b9cfff61fbb",
+    "src/analytics.ts": "08566bc326f97a855965e723b664dbaf2b941f4de617c3c2a62d91ae607db4c0",
+    "src/api/client.ts": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.ts": "c19062b856038a95bc14ac255eddd3ae330b377d179a7fbb0ea9b9bf7001e324",
+    "src/App.tsx": "c2e7c2b873483bd4984abb02e22a531555d45fc47655d7c45e87a07625fbe64b",
+    "src/components/Counter.stories.tsx": "8f7210f1d595ddcbccde1163c34e704e09434671a94a5526764f7116e7251a1b",
+    "src/components/Counter.test.tsx": "a442cb1f0c693c2f10ddf38926adf43017ef6d095e6963699ac989a941709bdf",
+    "src/components/Counter.tsx": "b90d9f88d934c5fb833134f261f88996e82997149a0554ea379e9ccfa24b675b",
+    "src/components/LanguageSwitcher.tsx": "6029f9d6576fb00a92c772c4c1ee0c8d33b6ea94df2419da784c57f3c43ecd2a",
+    "src/components/SignupForm.tsx": "5e6236c22b5654440ee077c2a890c40d4cc57d3b883b8fcbf4ac063159691e28",
+    "src/components/StackList.tsx": "e21c11bfc9afd23407603d0dd62640c81df859fcfd8eabf94ef9936ee8186830",
+    "src/components/ui/button.tsx": "14c5842755d27a37f93448cfd2f7cb3c37ec43d85d6009bec97396dcc12a2e23",
+    "src/components/ui/card.tsx": "5ed168f97ce3261db73f1de40c9d735632bbc421dc5ea272c04f671775a2fdfc",
+    "src/i18n.ts": "168a4df26f1ff226f807c1ff1097b85be3ca99f301e000b04ebc4cd3cd8584c5",
+    "src/index.css": "ddb791ed2673331c7381d00e36df57233cb0e1140cf6b9517e7efffcfda403d5",
+    "src/lib/utils.ts": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "src/main.tsx": "e493da83cbbbc65168a07b12fff1294343a994b1897b6ff8eaafae3d10c46276",
+    "src/pages/About.tsx": "a6729f999ec95275641d4abd58d0bcca5975b415d5b264fe8879edf4371f51a2",
+    "src/pages/Home.tsx": "53503a6b493d7372afa474a2a076089bfd350da95b3faf7795d0a76f84f9e84b",
+    "src/sentry.ts": "d4a58ec68c03b447e64c7c4498f1eddf00542b7bab26a9a0961eab47bf8d638b",
+    "src/store/counterSlice.ts": "c501657910eeea70b0582ac8cb77a509b077688295b5100bf0c969a09f15f4f8",
+    "src/store/hooks.ts": "e4cac3056ce52c38fa09909c04baa22e845df1b9e5b3a8ec62e7a47a27adea65",
+    "src/store/index.ts": "a33d6733d5e3d15b6b8f5fc77d6ad79fe37b53d5b82c19fa49c59b7ab1c35d4c",
+    "src/test-setup.ts": "f6dacd0c48caa5c15c870a23f157a9801eea0c792f9c6e4d9a29374fa10b3e39",
+    "tsconfig.json": "a46889dbd039a0e63cd57b3a5fcda142b2ed1feb79ddb304ccea8824b7bf0647",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.ts": "7d47808912aed8fc6c990fa5c45b63b981baebff52d268390aefb9ee031cddd5",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -20652,6 +22163,29 @@ Created with [pickstack](https://pickstack.online).
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "99ab1f02038c86806092c53504fef6ecd1713e503942dd3e3ab3d2ab14b8d439",
+    "package.json": "4f786a37d7b7e4bd4ed804b9b0df4055c9b4bc0ea2067de2300d4b93bbf48836",
+    "README.md": "2759dff0f799fad575ac4df06d60289dc5e80e3a07af7c69738293fe8e7cc9d2",
+    "src/App.jsx": "7de4227f50edbdc5e8e6547f936c52710c2758f449f1a3289a2a6ee8328da2e4",
+    "src/components/Counter.jsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/main.jsx": "1752b278683943dedc0fe06ab58eaa6e4713386b12196d561aa0a74d90aa30ac",
+    "vite.config.js": "5240308ebeb01504b9a13bf043e020ee88103a35041c31de34ed03e48bcb37fd"
+  }
+}
+",
   "src/App.jsx": "import Counter from "./components/Counter";
 
 const stack = [{ name: "React", url: "https://react.dev/learn" }];
@@ -20970,6 +22504,30 @@ Created with [pickstack](https://pickstack.online).
     "@vitejs/plugin-react": "^6.3.0",
     "typescript": "~6.0.3",
     "vite": "^8.3.8"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "package.json": "70e4f89b221f08b4d2046f2c08bff8310effc211c6b17b9926d6c60f8930a660",
+    "README.md": "1637a432defd48694364df666f5f6a1a3aad00944d4074afb8986d3c7d753bdd",
+    "src/App.tsx": "53ea9b8a80019103ed6094e07738ed1d97866f5b19ddb805475853c55db36195",
+    "src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+    "tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "vite.config.ts": "5240308ebeb01504b9a13bf043e020ee88103a35041c31de34ed03e48bcb37fd"
   }
 }
 ",
@@ -21381,6 +22939,40 @@ Created with [pickstack](https://pickstack.online).
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "typescript": "~6.0.3"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "angular",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["sass"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "0ca08a17e21a2347a3e6499e3463873541d8385e344c707ca14c01a126dc6a36",
+    "angular.json": "8a2426b20fcca65ddb64a4d0f8e3b592836c31fb2236fe83e337eedd30ab4a87",
+    "package.json": "53fd37d41e1c73a8fc05812eb6916b37d04385e90f8625cd0cda0030b3c587d9",
+    "public/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+    "README.md": "e5e199713001fd33af1bac414ad3626e94834355194cd0c4abb470e2561cbd22",
+    "src/app/app.config.ts": "6a345160f1496ce9a9646d41dc97ebf73ecc2a10c8bc7acaba5b9313d1b9a211",
+    "src/app/app.html": "c35233ca18b1920d2f35a2caeda28567c92b2dd273328c08a1d5c6f74e9b0d9e",
+    "src/app/app.routes.ts": "57dc611a5b1a562fd7cc496958446f4aaeb0a8fa186b37f6a16c5a3d1b0ab632",
+    "src/app/app.ts": "0a779ce304647e070c7da1502644d50e8de1b806f794961b46ffb1139a8b288d",
+    "src/app/components/counter/counter.html": "fb890087f157e7df326eb5735a3f5a8ec6a49ae94cb33fdcde9ad1b2aadec098",
+    "src/app/components/counter/counter.ts": "53a88764b2f04166a08a4d54370d4fb58ac6f467178023f3ac4c0dd0e750b213",
+    "src/app/pages/about/about.html": "27a6b007bdb223ef9a6749e715320d139d139068532d75ece3765846d3a50d73",
+    "src/app/pages/about/about.ts": "8eadcef58b9c5aaa99b6e8229e9ea5859ed430547d0727817a9f8facf73a1b7f",
+    "src/app/pages/home/home.html": "bf99d73907c8a3c3dd6a81ebc8bbda0135782d8dde000ef252817842774a3fa3",
+    "src/app/pages/home/home.ts": "876f4401aab1d270a9e002bbe066dc1fdd205774af6cacd7dbb3515efeae408f",
+    "src/index.html": "8ed27cc4c3e6c9de94716fc72292532446fa8c6f92587240d5d61b6b6f2f6d45",
+    "src/main.ts": "0a073e22fc2fd9ad72f3dad6944fcf7f0d56038771d21f108b4bd2b8968af3cd",
+    "src/styles.scss": "94ce64cfb7bd59f910647b61bc67d1c986f8e7ef53149bb4ea9b0cebb580e6f1",
+    "tsconfig.app.json": "8f21e47f48ae0b6be2c9615768421c05188cf91298640af8892eb76485c60f9e",
+    "tsconfig.json": "2ca6fb8277e4834a60428dd938708cff8ad3ee798207c0bdbde1135bc43cd468"
   }
 }
 ",
@@ -21809,6 +23401,30 @@ Created with [pickstack](https://pickstack.online).
     "sass": "^1.108.2",
     "typescript": "~6.0.3",
     "vite": "^8.3.8"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["sass"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "package.json": "46b6f1795dd1b4d0747fa6ea828396f6436c5194d4fd208e70b409239ca3ebc4",
+    "README.md": "d62566d0dc261a1d7c9ff725f7bf3de8f55cf3973178261a500b284b31222f4d",
+    "src/App.tsx": "a3019f01c00d3d575f7fa5ce41bd5b30f33292322c2d8a84656982948a733b82",
+    "src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "src/index.scss": "94ce64cfb7bd59f910647b61bc67d1c986f8e7ef53149bb4ea9b0cebb580e6f1",
+    "src/main.tsx": "3f2df07efd0b75982bf45f46a605ce09e4a6eb3467e26c2a0ab8dcf4e340b515",
+    "tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "vite.config.ts": "5240308ebeb01504b9a13bf043e020ee88103a35041c31de34ed03e48bcb37fd"
   }
 }
 ",
@@ -22594,6 +24210,98 @@ export default defineConfig([
     "vite-plugin-solid": "^2.11.17",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "solid",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "builtin",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "playwright",
+      "prettier",
+      "pwa",
+      "sass",
+      "sentry",
+      "seo",
+      "solid-router",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "64c8682aad43a83eb6f5348819ae1544af702982fe053730ea3920f4699ec189",
+    ".cursor/rules/solid.mdc": "6060fcb66a2e722fdaad9f37453e95e447a90ef7b4e6c040ef16b8829c985f5c",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "856031c5bfcd2da16fc51593801af2a4ff285cdde71944941b4ffe14bb4ff864",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "AGENTS.md": "1da69d19d7def45c1121198ea853a5ed868b004b7686c79594712ea828c865bb",
+    "CLAUDE.md": "d4e022e3fe188ee7902ba8bdf7ce90f4a6283e05e11bb16807455abb6e76c5d6",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.js": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "098bab21b978e3cf4081ae46fa59330f6354b9095bcbd8aea4780fd2d191226d",
+    "index.html": "1b32e67f25f6d7dc64d3e5d1335c85a861e291789f8696eca547054c8755a364",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "36ac240658e5a647ca95ff4db3441f638419b742e6c2e0ff034ace573151699b",
+    "playwright.config.js": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "public/stack.json": "658d859eba1a130ad9432ff084bdbca2d9c4448384276e1deba357eee5cf2755",
+    "README.md": "9bde31778655083f435078c087c6c3868d8f03dd9d1e72e52faffdc9c3cff8fe",
+    "src/analytics.js": "e353123d2a11e2e940915dfdfb33122e884519c21b22816855921bfeb45a7394",
+    "src/api/client.js": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.js": "aee102001d8e8e44cb6b6e4f1066f8a13cb5c180ac5e004520db1991e935f90e",
+    "src/App.jsx": "84b28afcde25e3d1beeceb1f4fe8143dca883280aa1b7fa95f46a1c892ba8420",
+    "src/components/Counter.jsx": "70d75df0df876e3428a38ea4c8fbd9600a9e1d6f60ad01da2e2e9a94a3bbc41e",
+    "src/components/Counter.test.jsx": "f9bc81a46ec0dd04134fd7aa90663a1b89122d727bf2f0a86d86fcdbe4427ed5",
+    "src/components/SignupForm.jsx": "1c4d290723c2a8535266470acf7f3d1bb54cb6f4d3cbc572fb56079a79d56fea",
+    "src/components/StackList.jsx": "0d7d00ade85df1737e8a45017c389eb1e966a44b5cbafdf3ce87bcd30c8e5846",
+    "src/index.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/index.jsx": "40037e85b377ba3097c3ef29c7eb6259a34770a249c114a1610986bc5459e756",
+    "src/pages/About.jsx": "fba5a3458ca21b44b45fd59481117a2da14f61dc1b6d324f1e324dab0ef7f489",
+    "src/pages/Home.jsx": "98ec023342ba5e274bb17b739042f4d3212faaf286eb509bc38cb0d1588aed9c",
+    "src/sentry.js": "11f024f930b2e297d35f771d62095256c7265aba9cf68de77fb04bc0799f2425",
+    "src/stores/counter.js": "90180d601896ff0ac88c423c688ac11f34a38f0df1a58796547422945a78bcd0",
+    "src/test-setup.js": "050cd46960b23533bf24cc215094e3fb80fb5057f6f7f23ffec92ff69eeab868",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.js": "ed33a0adb14f2308e1d8870e2ac11f499372bb5ec63fe6990d17909a7c3eee2d",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
   }
 }
 ",
@@ -23677,6 +25385,101 @@ export default defineConfig([
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "solid",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "builtin",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "playwright",
+      "prettier",
+      "pwa",
+      "sass",
+      "sentry",
+      "seo",
+      "solid-router",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "c53c8bca90772a2106354221cae6d2e1e88de2c12b9bb43312820288ae0eec10",
+    ".cursor/rules/solid.mdc": "6060fcb66a2e722fdaad9f37453e95e447a90ef7b4e6c040ef16b8829c985f5c",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "856031c5bfcd2da16fc51593801af2a4ff285cdde71944941b4ffe14bb4ff864",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "AGENTS.md": "20939196a7fa829d13eb04d93f986cab5422d738a79f07a96a21ecafcfc77904",
+    "CLAUDE.md": "7d61c676b85abb47cb7c48adf57fc543d243e561baa7b0161639a05e7d1f8707",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.ts": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "0fbce18644311a98991e9910003135cba1ef198fe246e3075b63476135814723",
+    "index.html": "95fe3b7a7614cad21da7b1ebfd39a1b0222c5b6875e68da42d4f7d6600f50b09",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "3092f2eb180f41c5612d0618ef3413652e554e2b91f90f74fbd24581d7757c25",
+    "playwright.config.ts": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "public/stack.json": "4a71ebe8bd0f025739b19c542dda1495d3e2193e47f026c8f5f3858024319f6d",
+    "README.md": "c43129beb5c1259e92f6ea951c9e875f8667c2936e927187f082cc5dcc5d4605",
+    "src/analytics.ts": "08566bc326f97a855965e723b664dbaf2b941f4de617c3c2a62d91ae607db4c0",
+    "src/api/client.ts": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.ts": "c19062b856038a95bc14ac255eddd3ae330b377d179a7fbb0ea9b9bf7001e324",
+    "src/App.tsx": "c87f8893350905a92668e4b9dc54d6f73c99caac97bc139b8e93c0106cd1e966",
+    "src/components/Counter.test.tsx": "f9bc81a46ec0dd04134fd7aa90663a1b89122d727bf2f0a86d86fcdbe4427ed5",
+    "src/components/Counter.tsx": "70d75df0df876e3428a38ea4c8fbd9600a9e1d6f60ad01da2e2e9a94a3bbc41e",
+    "src/components/SignupForm.tsx": "1c4d290723c2a8535266470acf7f3d1bb54cb6f4d3cbc572fb56079a79d56fea",
+    "src/components/StackList.tsx": "0d7d00ade85df1737e8a45017c389eb1e966a44b5cbafdf3ce87bcd30c8e5846",
+    "src/index.css": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "src/index.tsx": "556feec64a9ad774eb6b8ef928416d26890ec63ae7ea6e0f73be185bcd669f46",
+    "src/pages/About.tsx": "296148f6231c4f4b38f4e85153c3a6dd6831c91a4f90978401cb88804503b519",
+    "src/pages/Home.tsx": "6b115977b59f538fb9afeddbf8d35c939cb3b1b248108c223419d23a2899514c",
+    "src/sentry.ts": "11f024f930b2e297d35f771d62095256c7265aba9cf68de77fb04bc0799f2425",
+    "src/stores/counter.ts": "90180d601896ff0ac88c423c688ac11f34a38f0df1a58796547422945a78bcd0",
+    "src/test-setup.ts": "050cd46960b23533bf24cc215094e3fb80fb5057f6f7f23ffec92ff69eeab868",
+    "tsconfig.app.json": "c539abb21d0010d51f4d2c2939c9ca5aee15b15e623acf8b3cebb647452f6c07",
+    "tsconfig.json": "3a11d1d758b82ceae1687b3b3b673d98febb16b81305239be576b6aa30148fed",
+    "tsconfig.node.json": "af495f4149f1290136eab252946cea38fd4cd1b6f48c3161140e507f95f38e8a",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.ts": "1c764c7b07d24f521f8518733f11267de368c2de60e94ebc495b714d32fc63b3",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -24370,6 +26173,29 @@ Created with [pickstack](https://pickstack.online).
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "solid",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "7b33048c05a3defd52b03295d3d8a0b2e5d2b3d11174f7332cc524446ad5535b",
+    "package.json": "30153b711263fe7257c0d92ccb59f57e707a927cc59ae10ebd4573ad2a644ecc",
+    "README.md": "0224e7795eb2f436ddb8ef8dbaaa88d8827857a065986cdfc8bcface08c26a54",
+    "src/App.jsx": "581751d7300a210c06f17c65394b106d285a86d2d0727a0e242b56ec31f9f757",
+    "src/components/Counter.jsx": "0904d3eec2a4ed2da5d95a4bf6ceab81111f5e7a958e16024a3ade7ffa7a32c9",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/index.jsx": "97dd2025d8e5725ca4ddffbb061ccce5616a8cb74a162522c7f7b83f4e84a599",
+    "vite.config.js": "b6c223b06f0fcca881beb1c21c87081301db1c9556cd621cf93aa5c1883cf885"
+  }
+}
+",
   "src/App.jsx": "import { For } from "solid-js";
 import Counter from "./components/Counter";
 
@@ -24687,6 +26513,32 @@ Created with [pickstack](https://pickstack.online).
     "typescript": "~6.0.3",
     "vite": "^8.3.8",
     "vite-plugin-solid": "^2.11.17"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "solid",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "e4c0be1028d2709098f4107adacf269de724c361a02544ed8b655202b4d4a9b6",
+    "package.json": "ccf5910fabe89351023a2d11b025f223c1986462e0643f65fd5865d56759855a",
+    "README.md": "e2486f8653409f00e7c71628b0d6b497cfea6cc02c6f6ab86f8d71a80f249673",
+    "src/App.tsx": "cde75d7405013b3d927aeb1d5c98119b7f4583acbdb0da06a2a7f6665c6f1896",
+    "src/components/Counter.tsx": "0904d3eec2a4ed2da5d95a4bf6ceab81111f5e7a958e16024a3ade7ffa7a32c9",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/index.tsx": "767ce5ccc7e8efdb3063d9943523b596a4f945a23ba8486f39059bb5d0ab8bca",
+    "tsconfig.app.json": "c539abb21d0010d51f4d2c2939c9ca5aee15b15e623acf8b3cebb647452f6c07",
+    "tsconfig.json": "3a11d1d758b82ceae1687b3b3b673d98febb16b81305239be576b6aa30148fed",
+    "tsconfig.node.json": "af495f4149f1290136eab252946cea38fd4cd1b6f48c3161140e507f95f38e8a",
+    "vite.config.ts": "b6c223b06f0fcca881beb1c21c87081301db1c9556cd621cf93aa5c1883cf885"
   }
 }
 ",
@@ -25604,6 +27456,112 @@ export default defineConfig(
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "svelte",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "builtin",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "pwa",
+      "sass",
+      "seo",
+      "shadcn-svelte",
+      "storybook",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "28c29d4887efff8060ecc94b7319706014142a54e48960b07582c10c5f280d49",
+    ".cursor/mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".cursor/rules/svelte.mdc": "57e12e65b976f09bf2c5a35f0e9e058c75f7f088276d66049a10737c803e179d",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "ee69bd9f38a2582f0226a522dc23bda71138d6b897bdb882ff83bab79066f05d",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "b7f83b4be9d97466006aebe064d4681d3cc0420c030dcc02f6b3ff92e0a9081e",
+    ".storybook/main.js": "f011c40f80b69059890373d8fbd8d22f28c42d1c4d587711290221fb41a359d8",
+    ".storybook/preview.js": "ca415716d202aaa43387ac788df93afea3d70ebd79f11208c7350dd2bc348b75",
+    ".vscode/mcp.json": "bc60214a517edb97793342a2fa4403c4f340a7704fb9ce5e8d9660355fe53224",
+    "AGENTS.md": "b22c6be148b27ec30c8456d700ded1cb6309793ea3204c9bb5807afeef85b269",
+    "CLAUDE.md": "3c076ec187fa3de402e2c87ea054237b2f913ec83af0f56c2c2d35192ce60458",
+    "components.json": "c45fbca0fcba181e635e8db14864adb144597f9012f1a25284914bdc62197dd7",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.js": "a6c9ce7f4d3e5ad182503b099c9eb9f8faf9e888804ced981143123de2ca8700",
+    "eslint.config.js": "a5c5e9f948fe6370fbb4aa817631540db9880c5f55fe61fd64a3eaedb1fd7f59",
+    "index.html": "176560ed917a3ec7804e8823cff1d4875509d288c16670482ac618a19a278c14",
+    "jsconfig.json": "45b8bf8d7ad27c7a8d69e981ec3d934707affe31f81ccd2190fe81e93e90607c",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "06a1bfd9f426d1d5ff35d06034b4ee691a6d7e1f13a439382a4797c2c70816c0",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "766f1c4e11d9dcf14aed72b1eb1a863d3ee675659328df5860ee1cc31bb8117e",
+    "playwright.config.js": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "a2e24a49e14a1001571b38ffebf4e75206828c0fe6be865887fb0e142be327c7",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "6ca9f1788f1b2ee8ca4dbb90c7c859f1753ecfa66640dba90f15653ae843a1a8",
+    "public/stack.json": "e02bf4711e322c1cd35df539219129170e509eb36b4f8c936234ba90140db2c9",
+    "README.md": "b58ac7da9db4e6b04558ffbc5da3f8e63276249761cd51176e42e6deb930f7c3",
+    "src/api/client.js": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.js": "aee102001d8e8e44cb6b6e4f1066f8a13cb5c180ac5e004520db1991e935f90e",
+    "src/app.css": "dddf3b753b9ef6d2a2ae8a52dbf8ed9f17fe1dcf286899a09bed1548d0e41bcf",
+    "src/App.svelte": "259a7f1ee15693540bbe46e02e28fc3eb4dcdec2d263805aeac1115e3df32d53",
+    "src/lib/components/ui/button/button.svelte": "b2d6902f145635fdd39253f037b7e9a5ff4c8d5f567d93d663d569b0c3d415fe",
+    "src/lib/components/ui/button/index.js": "5473af6c4edb895d8a824d92dd28d06010ac676fee3411bcd67c18e6537ddd78",
+    "src/lib/components/ui/card/card-action.svelte": "9223896c80b3416688fb7afdfad4f1b0d9b874a5857c565d1c08e2c58417647b",
+    "src/lib/components/ui/card/card-content.svelte": "a9cede84a30f244ba287a98206b88429f6900da9fcf7a6ce04f5275d78d47d73",
+    "src/lib/components/ui/card/card-description.svelte": "cd7540b764ab094b7e533135375c5d97892423f19c0768e827331544baebc70b",
+    "src/lib/components/ui/card/card-footer.svelte": "cc7fdf9bfc9637dfa61313bbf6474951abf7fde9e1b487761c11c320bd1e0d0c",
+    "src/lib/components/ui/card/card-header.svelte": "1682ee4dd758fb5cb1e2b57600878015f9a14d509307b03c9f57694c66c026dd",
+    "src/lib/components/ui/card/card-title.svelte": "893a91fde433f693dd1c737ec77e64a981c9688e830f6e2b2cf629a59b599f57",
+    "src/lib/components/ui/card/card.svelte": "32825090f345a991e2e12647ace17ca94c2e3b188f600a0222e28f6bd3794b70",
+    "src/lib/components/ui/card/index.js": "3fed3e524cd9edd61dce030ed434715c4714ea09dd74086955990a80323aacbc",
+    "src/lib/Counter.stories.js": "29b7c44f8679c859b7db10a6ec9747752618a7892d1ef8559e70a00e9e158b20",
+    "src/lib/Counter.svelte": "634a3810df26e606748b6afe415ede0fef5396f903cd57c2f09f796801257cb7",
+    "src/lib/Counter.test.js": "9d05b849b20e4903694422c62e371b73cc920ad0260701461d2d6c2972659671",
+    "src/lib/counterStore.svelte.js": "f11af4976f2989cf8b3ddbac59dc9dd5cba20553c3934ccc4ef46129e6ee0c30",
+    "src/lib/SignupForm.svelte": "e9a82d81d875c58faf3694e38ec4fa87c2442bcba6ba1c42af571abaca2da880",
+    "src/lib/StackList.svelte": "83b22ed91b9c57675afcf2ac612e6cb625111d14f7221a49ee065b2ae8e234d3",
+    "src/lib/utils.js": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "src/main.js": "0c0d808625183a7df443961e5d900b0d8f26654d832301a2afa6b5aa754b9eb5",
+    "src/test-setup.js": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+    "svelte.config.js": "738f1704ab9154e6a8cc1eb9d691f0a0309776140765474bdff7678fa429d438",
+    "vite.config.js": "c2c5b9857246d4ef7f2a20bf90957469ac1ed09e1b260510fc6d7b6e5c4c4006",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
   }
 }
 ",
@@ -27059,6 +29017,114 @@ export default defineConfig(
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "svelte",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "builtin",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "pwa",
+      "sass",
+      "seo",
+      "shadcn-svelte",
+      "storybook",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "17f633b86e88696bbdd28eed87b4fbce782465a0a06464e1e8575b1dbd870e6e",
+    ".cursor/mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".cursor/rules/svelte.mdc": "57e12e65b976f09bf2c5a35f0e9e058c75f7f088276d66049a10737c803e179d",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "ee69bd9f38a2582f0226a522dc23bda71138d6b897bdb882ff83bab79066f05d",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "b7f83b4be9d97466006aebe064d4681d3cc0420c030dcc02f6b3ff92e0a9081e",
+    ".storybook/main.ts": "0952c31e9b34467b64e418a675ce0cd5bfc12baf347baa522daefc01878691c1",
+    ".storybook/preview.ts": "b10fa883d249ab1749533a42eafa1bf6baba855caa62030342c8a0aada715650",
+    ".vscode/mcp.json": "bc60214a517edb97793342a2fa4403c4f340a7704fb9ce5e8d9660355fe53224",
+    "AGENTS.md": "adf8c1e67bfe9a17df89693f5c545ca454bee39c9bf8ecd28b6cc92adc613a6c",
+    "CLAUDE.md": "4a421e63ef89698b155d3094c88cc6e7f0d04eaf396a50bd485504d3a28d3bb6",
+    "components.json": "dc53147e5d853e4fe71ceb44eda7931388da0fb1b4f4352a11950cbeaed57eea",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.ts": "a6c9ce7f4d3e5ad182503b099c9eb9f8faf9e888804ced981143123de2ca8700",
+    "eslint.config.js": "a30dae7f1e8cd239cd4605b9f9d48b842c6529df7094dbe726b9532afeb4f4ed",
+    "index.html": "469d9e0b6616083aceb4e29fa4e13e8f3c74da663d1fc1601f96edc4baf39355",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "06a1bfd9f426d1d5ff35d06034b4ee691a6d7e1f13a439382a4797c2c70816c0",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "50cc899d3374aadb7dc30aaf533302b3779e36c2cff4ada4e36abc768cb1d33a",
+    "playwright.config.ts": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "a2e24a49e14a1001571b38ffebf4e75206828c0fe6be865887fb0e142be327c7",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "6ca9f1788f1b2ee8ca4dbb90c7c859f1753ecfa66640dba90f15653ae843a1a8",
+    "public/stack.json": "9179e3f95d3118f5c3e3979780c5219d892daf6ec09a34aa9998e45a64375e31",
+    "README.md": "9346a521517c92fc6babd0f69dcc2618617ee699eebc6d466f4cb9b3f1c3e052",
+    "src/api/client.ts": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.ts": "c19062b856038a95bc14ac255eddd3ae330b377d179a7fbb0ea9b9bf7001e324",
+    "src/app.css": "dddf3b753b9ef6d2a2ae8a52dbf8ed9f17fe1dcf286899a09bed1548d0e41bcf",
+    "src/App.svelte": "d843d505ea1fab71f2dcd592cf89444ab42c8ab2ae89ab9d8ad150f25cc888cb",
+    "src/lib/components/ui/button/button.svelte": "3c26a53023465f10827a9bde355f1655ef86514192b09420e53042239790a319",
+    "src/lib/components/ui/button/index.ts": "73a3ac23f7aeb4f3830e7744d9cb14eefe1bba7e06c3b0495835762dfc87fb0e",
+    "src/lib/components/ui/card/card-action.svelte": "5686d5c3bf6ce3cc325c63be9af88c4623f977174bba2283c5d41c3b4abe1f78",
+    "src/lib/components/ui/card/card-content.svelte": "acac851549a9dd740339db74328cf90c4409e5e1916d4d321085e2eea1db6858",
+    "src/lib/components/ui/card/card-description.svelte": "810b6eadb447e13cf248c0a2a72dc0def9f52106e8fff2a250711522ff4fb855",
+    "src/lib/components/ui/card/card-footer.svelte": "7d99790da6e59b0664455d217e9713989a859f75a5dd01e53f0ebc03bafae392",
+    "src/lib/components/ui/card/card-header.svelte": "2df50d2c66cb5cf2a58189b9e19c337f9ac9cc3e3359755f21de9476435fea2a",
+    "src/lib/components/ui/card/card-title.svelte": "5cf9b817dd4e440f6458283086c20c76cc81b658c58a38e17f59ad3b784a8734",
+    "src/lib/components/ui/card/card.svelte": "8ff34f2d738333b31f3875ce154e68f79283f8f048b22c381d1124c521e327a1",
+    "src/lib/components/ui/card/index.ts": "3fed3e524cd9edd61dce030ed434715c4714ea09dd74086955990a80323aacbc",
+    "src/lib/Counter.stories.ts": "1ff6d924f32c645f30ea35997b84fe53dc314ec9e6245bcda3e46bf2af6b0547",
+    "src/lib/Counter.svelte": "500aa24387238e8dd899a8a154329e519ea12a3a4061fe0dea18d479b2c455f5",
+    "src/lib/Counter.test.ts": "9d05b849b20e4903694422c62e371b73cc920ad0260701461d2d6c2972659671",
+    "src/lib/counterStore.svelte.ts": "f11af4976f2989cf8b3ddbac59dc9dd5cba20553c3934ccc4ef46129e6ee0c30",
+    "src/lib/SignupForm.svelte": "89ba64f370e8236bc2958c6345e1f738e02b33a34a00ab5d724ef314d8442d1a",
+    "src/lib/StackList.svelte": "fb2ef6eee8c404f9b12a3e1ce1f0ad190c90896bfdc02b69862cc5ffc22008c7",
+    "src/lib/utils.ts": "dd7655a5da820337bc13825305885e2aedc6649dfd1149087550de6a9b334472",
+    "src/main.ts": "fd9e38a9feb9ef9da5ec009fe3d9ac56d42b0d6995d65d423d4863bd8f60726e",
+    "src/test-setup.ts": "9b328c4843431fa76d8de00008fc159e95f99a840211085ff3b8f25e53d14409",
+    "svelte.config.js": "738f1704ab9154e6a8cc1eb9d691f0a0309776140765474bdff7678fa429d438",
+    "tsconfig.app.json": "65e3654ccfcbfd0025971c1cdca08e911dbcc465093d10d1db97fd938761c3e0",
+    "tsconfig.json": "3a11d1d758b82ceae1687b3b3b673d98febb16b81305239be576b6aa30148fed",
+    "tsconfig.node.json": "af495f4149f1290136eab252946cea38fd4cd1b6f48c3161140e507f95f38e8a",
+    "vite.config.ts": "8ff2a821b88705ea5849076b07b4e63d952cc13b3fbb1a9241a2d17810932db5",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -28073,6 +30139,31 @@ Created with [pickstack](https://pickstack.online).
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "svelte",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "7d62e50fe72a22beded6c55121bbfef33092813e64cbf6710a4620b22ec651cd",
+    "jsconfig.json": "45b8bf8d7ad27c7a8d69e981ec3d934707affe31f81ccd2190fe81e93e90607c",
+    "package.json": "957f0bdeefa97fb6d33fd324ec77c128c05ab4214df060a17a9c7b93d7a525ff",
+    "README.md": "97f2afd2bb5d5fabac504b217ba9ca4b21f830d35249c46bba09d1f063fc7f1d",
+    "src/app.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/App.svelte": "e8a76f3d76b25578d84a5e2cec4918c7d209f2f1d1394e6796c81d076e42616a",
+    "src/lib/Counter.svelte": "446f7978734ea27dc3de01775e86be966e059b1f561727cff5e1afcd8c99dafe",
+    "src/main.js": "0c0d808625183a7df443961e5d900b0d8f26654d832301a2afa6b5aa754b9eb5",
+    "svelte.config.js": "738f1704ab9154e6a8cc1eb9d691f0a0309776140765474bdff7678fa429d438",
+    "vite.config.js": "355948a94742d2d97e1aeb1b7deef2648b2b141db665c08f14d86ad0da8df90c"
+  }
+}
+",
   "src/App.svelte": "<script>
   import Counter from "./lib/Counter.svelte";
 
@@ -28371,6 +30462,33 @@ Created with [pickstack](https://pickstack.online).
     "svelte-check": "^4.7.8",
     "typescript": "~6.0.3",
     "vite": "^8.3.8"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "svelte",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "fbc0f6e3de7c3943140307e4a6d55f4dd1adab743c81bd93711d791a43fc0662",
+    "package.json": "8b7d9ceb3bd0e3a3b608bd329acad526cc7a486ced5ae314ebd1801e05822404",
+    "README.md": "abea7ff12d4b7f2d3c06df5d9880b93e36af00e4157532b6a3c29c85856094fd",
+    "src/app.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/App.svelte": "ac0854f17864fc4fb8a189def90ec2e727a81481fceef89a522126f4f3b5087c",
+    "src/lib/Counter.svelte": "4ed7d7bcf149d2d946cd01f2ab075f41474463f99fc73b245b5a2981a1740c17",
+    "src/main.ts": "fd9e38a9feb9ef9da5ec009fe3d9ac56d42b0d6995d65d423d4863bd8f60726e",
+    "svelte.config.js": "738f1704ab9154e6a8cc1eb9d691f0a0309776140765474bdff7678fa429d438",
+    "tsconfig.app.json": "65e3654ccfcbfd0025971c1cdca08e911dbcc465093d10d1db97fd938761c3e0",
+    "tsconfig.json": "3a11d1d758b82ceae1687b3b3b673d98febb16b81305239be576b6aa30148fed",
+    "tsconfig.node.json": "af495f4149f1290136eab252946cea38fd4cd1b6f48c3161140e507f95f38e8a",
+    "vite.config.ts": "355948a94742d2d97e1aeb1b7deef2648b2b141db665c08f14d86ad0da8df90c"
   }
 }
 ",
@@ -29195,6 +31313,100 @@ export default defineConfig(
     "vite": "^8.3.8",
     "vitest": "^5.1.1",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "sveltekit",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "builtin",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "sass",
+      "seo",
+      "shadcn-svelte",
+      "tailwind",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "644a4e5a2a476d2ec78e23a464a667da7c3bf78d4579306ebcbdc530e80251a5",
+    ".cursor/mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".cursor/rules/sveltekit.mdc": "57e12e65b976f09bf2c5a35f0e9e058c75f7f088276d66049a10737c803e179d",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "ee69bd9f38a2582f0226a522dc23bda71138d6b897bdb882ff83bab79066f05d",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "2a1846caf4117b9728b44f258e84e25740f2439f933b2604e8cc22e77bc5dfea",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".prettierignore": "c11e1553da45c0dea960e509d234281917783ba63191b43107a903324561831d",
+    ".prettierrc": "b7f83b4be9d97466006aebe064d4681d3cc0420c030dcc02f6b3ff92e0a9081e",
+    ".vscode/mcp.json": "bc60214a517edb97793342a2fa4403c4f340a7704fb9ce5e8d9660355fe53224",
+    "AGENTS.md": "1399808baf3bddcc9721821dd49c1761ea9d41e65310bb1ec7589da07f53c3e1",
+    "CLAUDE.md": "3c076ec187fa3de402e2c87ea054237b2f913ec83af0f56c2c2d35192ce60458",
+    "components.json": "244629fb9b8996355ae0ab8aa27683549651e75128439e3b0480cfad44099f6d",
+    "Dockerfile": "4fd595005edc57a6307a0ae98a6afca3c643b170a29cbeb13b3242075117b0fc",
+    "e2e/app.e2e.js": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.js": "d341030fbe34b7240ed2d953482b85f39a35a961e3765c1aa939cf670a0f23d0",
+    "jsconfig.json": "c32ce8fb6bdebd8b7251bdc3ea2797f3a3345d1a90aac7a5242334818a47a0ca",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "521b10a5d1ccfe0caa6c110fe76d788da26281afcf1f2ab53aaf8d1e75366fa6",
+    "nginx.conf": "c21e0532693a6e91a37485c16238d821da3657de83523bfced8bbe77d914f744",
+    "package.json": "14ad47b542b96d516fb8e283ba0d8f88854438fb92f2f09f6396b924618ee1f9",
+    "playwright.config.js": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "README.md": "20ed5f7453bfdd82db973cf5d79e32b03fc4f018f13179ea98f07471b8b16857",
+    "src/api/client.js": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/app.html": "260c0040233e5ba93fd9e64c8127a20c15ff4602053ba045ad64842f702f7547",
+    "src/env.js": "85fd9310c95f076a972486d12553d1c87aa9ebad66406ac56a29df7601a89b86",
+    "src/lib/components/ui/button/button.svelte": "b2d6902f145635fdd39253f037b7e9a5ff4c8d5f567d93d663d569b0c3d415fe",
+    "src/lib/components/ui/button/index.js": "5473af6c4edb895d8a824d92dd28d06010ac676fee3411bcd67c18e6537ddd78",
+    "src/lib/components/ui/card/card-action.svelte": "9223896c80b3416688fb7afdfad4f1b0d9b874a5857c565d1c08e2c58417647b",
+    "src/lib/components/ui/card/card-content.svelte": "a9cede84a30f244ba287a98206b88429f6900da9fcf7a6ce04f5275d78d47d73",
+    "src/lib/components/ui/card/card-description.svelte": "cd7540b764ab094b7e533135375c5d97892423f19c0768e827331544baebc70b",
+    "src/lib/components/ui/card/card-footer.svelte": "cc7fdf9bfc9637dfa61313bbf6474951abf7fde9e1b487761c11c320bd1e0d0c",
+    "src/lib/components/ui/card/card-header.svelte": "1682ee4dd758fb5cb1e2b57600878015f9a14d509307b03c9f57694c66c026dd",
+    "src/lib/components/ui/card/card-title.svelte": "893a91fde433f693dd1c737ec77e64a981c9688e830f6e2b2cf629a59b599f57",
+    "src/lib/components/ui/card/card.svelte": "32825090f345a991e2e12647ace17ca94c2e3b188f600a0222e28f6bd3794b70",
+    "src/lib/components/ui/card/index.js": "3fed3e524cd9edd61dce030ed434715c4714ea09dd74086955990a80323aacbc",
+    "src/lib/Counter.svelte": "634a3810df26e606748b6afe415ede0fef5396f903cd57c2f09f796801257cb7",
+    "src/lib/Counter.svelte.test.js": "46d5fa180fa69e854ae9faf0ae6c0562e48b31c115d382ba2db73879b4a0586d",
+    "src/lib/counterStore.svelte.js": "f11af4976f2989cf8b3ddbac59dc9dd5cba20553c3934ccc4ef46129e6ee0c30",
+    "src/lib/index.js": "a0e94ee2888dbaf834a3adc18fb08ce03116ce6ceceb6aa1281654869589ea3a",
+    "src/lib/utils.js": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "src/routes/+layout.js": "30eec0a0e67c08341a51c51fa019afb5f4815eec5a183501f2e39d5da1c4e67d",
+    "src/routes/+layout.svelte": "6ec4b8a5687cb3137159235be836c81197ab6e31f8f8735480c4cca01285a305",
+    "src/routes/+page.svelte": "6389b41ad9c175440ed9e276b146c3b5fd0224409fdf8e21ade78c7d08ea1874",
+    "src/routes/about/+page.svelte": "d520fcc50a6f6fa97bbf5c59f06b22571655b419b9261cc63a71f8df80dce530",
+    "src/routes/layout.css": "dddf3b753b9ef6d2a2ae8a52dbf8ed9f17fe1dcf286899a09bed1548d0e41bcf",
+    "src/routes/llms.txt/+server.js": "ba8d32464cb3990949239ef19941a9239c06a1f5863b97435c8a9c48f938559d",
+    "src/routes/robots.txt/+server.js": "b041d763febd4d1f88862b7b34dc5ea538c2fbd367d380e7230261798bfb1432",
+    "src/routes/sitemap.xml/+server.js": "3a63542a48be7a9f8d148f650ca007e5854bd506cb629f0faab0bb798b3cf406",
+    "vite.config.js": "ee654623c743c47e0a2712369141dce83025b054bd25e6a2b6cb64ecc78852d3",
+    "wrangler.json": "51a86c30e92529a144a366336c8bbc8bb7dfaed675a2c98c69d1bd7b59b11dbf"
   }
 }
 ",
@@ -30518,6 +32730,101 @@ export default defineConfig(
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "sveltekit",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "builtin",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "netlify",
+      "playwright",
+      "prettier",
+      "sass",
+      "seo",
+      "shadcn-svelte",
+      "tailwind",
+      "vercel",
+      "vitest"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "1ac75685ded6bfff69270cfb91f0b51698ed5d5a0f8c8611c4064f4f050e1b47",
+    ".cursor/mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".cursor/rules/sveltekit.mdc": "57e12e65b976f09bf2c5a35f0e9e058c75f7f088276d66049a10737c803e179d",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "ee69bd9f38a2582f0226a522dc23bda71138d6b897bdb882ff83bab79066f05d",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "2a1846caf4117b9728b44f258e84e25740f2439f933b2604e8cc22e77bc5dfea",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".mcp.json": "bde2a84b5cf8b9d31649e2597bfa84d3e2476f90bada56d12a8d55a4542e948b",
+    ".prettierignore": "c11e1553da45c0dea960e509d234281917783ba63191b43107a903324561831d",
+    ".prettierrc": "b7f83b4be9d97466006aebe064d4681d3cc0420c030dcc02f6b3ff92e0a9081e",
+    ".vscode/mcp.json": "bc60214a517edb97793342a2fa4403c4f340a7704fb9ce5e8d9660355fe53224",
+    "AGENTS.md": "6a1843ffab3b9eef375ff9498c27c2664f5bfed186dfc34ed0e5a978d8f810ff",
+    "CLAUDE.md": "4a421e63ef89698b155d3094c88cc6e7f0d04eaf396a50bd485504d3a28d3bb6",
+    "components.json": "f8237c7b31becd9da0008393648c7a5dc725aa09c1b87c49b6bcb047d20f24ab",
+    "Dockerfile": "4fd595005edc57a6307a0ae98a6afca3c643b170a29cbeb13b3242075117b0fc",
+    "e2e/app.e2e.ts": "4e5e728dc64ac74eb10f19b2f437c59be7375c262e55ed15e2670e5c57fc6e5b",
+    "eslint.config.js": "66802fd77185a71e4172fe5e83811149b3226633ff861caf2ab0e9970357dd1f",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "521b10a5d1ccfe0caa6c110fe76d788da26281afcf1f2ab53aaf8d1e75366fa6",
+    "nginx.conf": "c21e0532693a6e91a37485c16238d821da3657de83523bfced8bbe77d914f744",
+    "package.json": "28556ff3f44a8ec8dad907bcbebfeb037fa27abd3bb84ce08da1a7b6a8fbc2ee",
+    "playwright.config.ts": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "README.md": "c7d095bdf2282403e8a0c2f89dbc941df11979c1eb71aefeb91a20d2446df938",
+    "src/api/client.ts": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/app.d.ts": "8b8498fd795228581f8ad6ae97e9ccacaeb80a793dd3ff2919dedab51cc3b8e2",
+    "src/app.html": "260c0040233e5ba93fd9e64c8127a20c15ff4602053ba045ad64842f702f7547",
+    "src/env.ts": "85fd9310c95f076a972486d12553d1c87aa9ebad66406ac56a29df7601a89b86",
+    "src/lib/components/ui/button/button.svelte": "3c26a53023465f10827a9bde355f1655ef86514192b09420e53042239790a319",
+    "src/lib/components/ui/button/index.ts": "73a3ac23f7aeb4f3830e7744d9cb14eefe1bba7e06c3b0495835762dfc87fb0e",
+    "src/lib/components/ui/card/card-action.svelte": "5686d5c3bf6ce3cc325c63be9af88c4623f977174bba2283c5d41c3b4abe1f78",
+    "src/lib/components/ui/card/card-content.svelte": "acac851549a9dd740339db74328cf90c4409e5e1916d4d321085e2eea1db6858",
+    "src/lib/components/ui/card/card-description.svelte": "810b6eadb447e13cf248c0a2a72dc0def9f52106e8fff2a250711522ff4fb855",
+    "src/lib/components/ui/card/card-footer.svelte": "7d99790da6e59b0664455d217e9713989a859f75a5dd01e53f0ebc03bafae392",
+    "src/lib/components/ui/card/card-header.svelte": "2df50d2c66cb5cf2a58189b9e19c337f9ac9cc3e3359755f21de9476435fea2a",
+    "src/lib/components/ui/card/card-title.svelte": "5cf9b817dd4e440f6458283086c20c76cc81b658c58a38e17f59ad3b784a8734",
+    "src/lib/components/ui/card/card.svelte": "8ff34f2d738333b31f3875ce154e68f79283f8f048b22c381d1124c521e327a1",
+    "src/lib/components/ui/card/index.ts": "3fed3e524cd9edd61dce030ed434715c4714ea09dd74086955990a80323aacbc",
+    "src/lib/Counter.svelte": "500aa24387238e8dd899a8a154329e519ea12a3a4061fe0dea18d479b2c455f5",
+    "src/lib/Counter.svelte.test.ts": "46d5fa180fa69e854ae9faf0ae6c0562e48b31c115d382ba2db73879b4a0586d",
+    "src/lib/counterStore.svelte.ts": "f11af4976f2989cf8b3ddbac59dc9dd5cba20553c3934ccc4ef46129e6ee0c30",
+    "src/lib/index.ts": "a0e94ee2888dbaf834a3adc18fb08ce03116ce6ceceb6aa1281654869589ea3a",
+    "src/lib/utils.ts": "dd7655a5da820337bc13825305885e2aedc6649dfd1149087550de6a9b334472",
+    "src/routes/+layout.svelte": "d38615f14bff7951f648d3e9a4f87d857b75cc29d2b643046f7fd2eaafd0b342",
+    "src/routes/+layout.ts": "30eec0a0e67c08341a51c51fa019afb5f4815eec5a183501f2e39d5da1c4e67d",
+    "src/routes/+page.svelte": "85b59de24dfd5dbe8f88ce7a5141c381f005bf912b6a0164909c3ae202978044",
+    "src/routes/about/+page.svelte": "43ca7dfc85f1d894bdffee36200fd115bfbed700909d33791219f6c741da2031",
+    "src/routes/layout.css": "dddf3b753b9ef6d2a2ae8a52dbf8ed9f17fe1dcf286899a09bed1548d0e41bcf",
+    "src/routes/llms.txt/+server.ts": "ba8d32464cb3990949239ef19941a9239c06a1f5863b97435c8a9c48f938559d",
+    "src/routes/robots.txt/+server.ts": "b041d763febd4d1f88862b7b34dc5ea538c2fbd367d380e7230261798bfb1432",
+    "src/routes/sitemap.xml/+server.ts": "3a63542a48be7a9f8d148f650ca007e5854bd506cb629f0faab0bb798b3cf406",
+    "tsconfig.json": "459266125df835d2e16d3a70956861743d30965e01493da33015cc1918a18c7f",
+    "vite.config.ts": "88ce4a9ea5a47cab4045138dbef9d9939615711bfcb53a638e0ec456130a4235",
+    "wrangler.json": "51a86c30e92529a144a366336c8bbc8bb7dfaed675a2c98c69d1bd7b59b11dbf"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -31413,6 +33720,34 @@ Created with [pickstack](https://pickstack.online).
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "sveltekit",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "9fc166388c9fa2211386c675b859067912e0abbf7019ffef2027d5d973986a99",
+    "jsconfig.json": "c32ce8fb6bdebd8b7251bdc3ea2797f3a3345d1a90aac7a5242334818a47a0ca",
+    "package.json": "3fae825b3b6359f96b4aea5011a528c29b1d8097f3291ec2c0b1eff4c3ff454e",
+    "README.md": "1c3de28b09348307ed543f900e7b648a06f05d2e999e7a5452456f7d9148cb2d",
+    "src/app.html": "260c0040233e5ba93fd9e64c8127a20c15ff4602053ba045ad64842f702f7547",
+    "src/lib/Counter.svelte": "446f7978734ea27dc3de01775e86be966e059b1f561727cff5e1afcd8c99dafe",
+    "src/lib/index.js": "a0e94ee2888dbaf834a3adc18fb08ce03116ce6ceceb6aa1281654869589ea3a",
+    "src/routes/+layout.js": "30eec0a0e67c08341a51c51fa019afb5f4815eec5a183501f2e39d5da1c4e67d",
+    "src/routes/+layout.svelte": "7201537b7388571d1e5e76bd5fc32a0599c668d418de2157ef69243cb0fd8ad6",
+    "src/routes/+page.svelte": "be2f616c30ef789cfba6568746838fe45751a6dbf9194897ddbdc4aa8dda4196",
+    "src/routes/about/+page.svelte": "fc928520d2fd7fc39a8c0fd9a377527c73bd7f935a5f2c90d4c2e9931e37a5d9",
+    "src/routes/layout.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "static/robots.txt": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9",
+    "vite.config.js": "e072e576e4a4cfd3888f2b720c3b65ca8ff12804ba8abb2b6a42c9ba1b95cd83"
+  }
+}
+",
   "src/app.html": "<!doctype html>
 <html lang="en">
   <head>
@@ -31745,6 +34080,35 @@ Created with [pickstack](https://pickstack.online).
     "svelte-check": "^4.7.8",
     "typescript": "~6.0.3",
     "vite": "^8.3.8"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "sveltekit",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "9fc166388c9fa2211386c675b859067912e0abbf7019ffef2027d5d973986a99",
+    "package.json": "2ac8b96c3f9026ac020213cde63f3a942fc51936b4dc94ea723ebe86856db011",
+    "README.md": "fb99249e9960dff29a33e9c2f33915e2f1858c6cc9c14a8933567614782c9411",
+    "src/app.d.ts": "8b8498fd795228581f8ad6ae97e9ccacaeb80a793dd3ff2919dedab51cc3b8e2",
+    "src/app.html": "260c0040233e5ba93fd9e64c8127a20c15ff4602053ba045ad64842f702f7547",
+    "src/lib/Counter.svelte": "4ed7d7bcf149d2d946cd01f2ab075f41474463f99fc73b245b5a2981a1740c17",
+    "src/lib/index.ts": "a0e94ee2888dbaf834a3adc18fb08ce03116ce6ceceb6aa1281654869589ea3a",
+    "src/routes/+layout.svelte": "e2554447a79efe025309aab55416456e7c13f0f16a92293799551c24f5162e33",
+    "src/routes/+layout.ts": "30eec0a0e67c08341a51c51fa019afb5f4815eec5a183501f2e39d5da1c4e67d",
+    "src/routes/+page.svelte": "6cc82c703982d1c1433adfc9fc8a6585861db5b88ba1d4a64d9f394af1f41111",
+    "src/routes/about/+page.svelte": "e4feb23d6d13db0d64c80f4a0183b05227ad075a56293ac7f6340e28f968ea58",
+    "src/routes/layout.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "static/robots.txt": "b033243267bcbdab84cb01e940811d6d77a894d78f0470faaf0eb43f8e4efcc9",
+    "tsconfig.json": "459266125df835d2e16d3a70956861743d30965e01493da33015cc1918a18c7f",
+    "vite.config.ts": "e072e576e4a4cfd3888f2b720c3b65ca8ff12804ba8abb2b6a42c9ba1b95cd83"
   }
 }
 ",
@@ -32116,6 +34480,33 @@ Created with [pickstack](https://pickstack.online).
     "@vitejs/plugin-react": "^6.3.0",
     "typescript": "~6.0.3",
     "vite": "^8.3.8"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["tanstack-router"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "package.json": "2df28d8c987d3693c37fdce7fb48647a552f8ca8306dce35ec2564be0f18d517",
+    "README.md": "1d7296a8c6a007d7984d01125f6aeedd6d7955c4a7a39b3793e7eb5dbd866987",
+    "src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/main.tsx": "a630ce2c40f467d9f6390e0e831680810747e39453851720cefd9414dccddc58",
+    "src/routes/__root.tsx": "a19fe82ddda1d71b15452fb2414649338d6b1d70e7afb2089e3154afc8c649ed",
+    "src/routes/about.tsx": "1aaab196f056a3d95600c1fa9cf7e8a1293755a8f41147286db733542251283a",
+    "src/routes/index.tsx": "36787df9665e089066a20220a8159773cc4a8e2a9c694a78ae73e9887031356f",
+    "src/routeTree.gen.ts": "4df4cee47003acfbb3b60e2f28b6cb62b671dfb1ae933b65df38551e50ab65b9",
+    "tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "vite.config.ts": "265560fc9ed28d17bedaaf8fd15ccebf7b23982f97a2ca01a037adccc70f57e0"
   }
 }
 ",
@@ -32597,6 +34988,35 @@ Created with [pickstack](https://pickstack.online).
     "typescript": "~6.0.3",
     "vite": "^8.3.8",
     "vite-plugin-solid": "^2.11.17"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "solid",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["tanstack-router"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "e4c0be1028d2709098f4107adacf269de724c361a02544ed8b655202b4d4a9b6",
+    "package.json": "2baff29aa6ad60bef4fec18384fe292e3398ba786361d6b6f5c02105e450a3da",
+    "README.md": "6b183a5d232389d055611a3fa83aa5d420982a79bc3d99928f766243183834c5",
+    "src/components/Counter.tsx": "0904d3eec2a4ed2da5d95a4bf6ceab81111f5e7a958e16024a3ade7ffa7a32c9",
+    "src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/index.tsx": "2ccd4765d58cbfa87aef495746fc5a4cfe11ab04645eee63ef1e58f9266cd5be",
+    "src/routes/__root.tsx": "e896089b94c5269eb37a261d62930cd3642f32405ca445ba74bfe648f0b0d44f",
+    "src/routes/about.tsx": "ad07f097f589b7eb5e92db70ba7a35b6e1cc45cc00b8c1355e49a8707a7b018d",
+    "src/routes/index.tsx": "d427f3be67f2d9a9fb9dd3675828c3bbc9b09a75809e9ffb54d2e2c270558a86",
+    "src/routeTree.gen.ts": "f6a459a02801a1e4e41b0d2d6df44595b71e3fbaa97119c5b037a2806e0af36b",
+    "tsconfig.app.json": "c539abb21d0010d51f4d2c2939c9ca5aee15b15e623acf8b3cebb647452f6c07",
+    "tsconfig.json": "3a11d1d758b82ceae1687b3b3b673d98febb16b81305239be576b6aa30148fed",
+    "tsconfig.node.json": "af495f4149f1290136eab252946cea38fd4cd1b6f48c3161140e507f95f38e8a",
+    "vite.config.ts": "1a04ab5addf3da28b31996fc30573f043d5d9c8ec04555a2b8c27556564fba57"
   }
 }
 ",
@@ -33475,6 +35895,34 @@ export default nextConfig;
   ]
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "next",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["eslint", "turborepo"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "1c4e1af7e0398697d329174c6294fcc414a8f0b7f05960b7047923cd94c617b0",
+    "apps/web/.gitignore": "b9714b83221c8b3651630c9d723a5099b6f0eefb92fb03661085a46919057a61",
+    "apps/web/app/about/page.tsx": "3c17aec5312a175a25fc8265c9a4a61f1b4f1d370bfc03e733c5ac4f7ed90f15",
+    "apps/web/app/globals.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "apps/web/app/layout.tsx": "e193f2a9ab57baf59573d88b9b81020b82cfead04afb118596f0307fc4f5ef9c",
+    "apps/web/app/page.tsx": "8740672d8d3a513ea52d8d583ab1826e0ede7bcf2456680a4488554d72a098bc",
+    "apps/web/components/Counter.tsx": "06faf63cc0205ba82207334168a7c2f223817333d4e391a253b7f2d9f0a31059",
+    "apps/web/eslint.config.mjs": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
+    "apps/web/next.config.ts": "ab4c61f6ee100ae43610a18512f1ebcec842bb2405431e1009266173f21cf772",
+    "apps/web/package.json": "7aa6c476c988f637f0be1d2948c9a0e736ae04698ac94bf1b78d1c700565c2ce",
+    "apps/web/tsconfig.json": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3",
+    "package.json": "c0760b04f5eea040cf6a710d3ce6b11ce86da2f175956b4233737dcc537962e1",
+    "README.md": "7c5fff17df6cdd338e63b7a993a2e702ff0694179b67ad2c7b6ef70a6e85d454",
+    "turbo.json": "50be5f8bc13d7a00973ecdbb7ac2156256bbe38b139f310d049fb56fc73e963d"
+  }
+}
+",
   "turbo.json": "{
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
@@ -33905,6 +36353,34 @@ export default defineConfig({
     "apps/*",
     "packages/*"
   ]
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "react",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": ["eslint", "turborepo"],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "1c4e1af7e0398697d329174c6294fcc414a8f0b7f05960b7047923cd94c617b0",
+    "apps/web/.gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "apps/web/eslint.config.js": "5fa70fb323814a4fae388f026579f6ce1bcbaafcc19a26c929b91550df22a469",
+    "apps/web/index.html": "933edde20907009f0d671a1ffe60baeae4e07a5fe57e0e6e5fde2279d54ee966",
+    "apps/web/package.json": "4b7f82c2d348618b345ad53cf2e360754a0734125fd9644eca9d2399a0e27eb5",
+    "apps/web/src/App.tsx": "897226f8a863e273a0c1401430d314771a8431c27f9b73ac945a4db8ce55ed2c",
+    "apps/web/src/components/Counter.tsx": "17542d36212819bb760c3767ed582db0652eea479d78b92606d69274c5f38b9f",
+    "apps/web/src/index.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "apps/web/src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+    "apps/web/tsconfig.json": "690a250043583b0d6dd142f1a1b25c74a98170f2ce560c0b550b44a0d6f86c9f",
+    "apps/web/vite.config.ts": "5240308ebeb01504b9a13bf043e020ee88103a35041c31de34ed03e48bcb37fd",
+    "package.json": "c0760b04f5eea040cf6a710d3ce6b11ce86da2f175956b4233737dcc537962e1",
+    "README.md": "991120fd8048466be2de4c27643cf214db38f78c93942eb587962c71ab73a1e5",
+    "turbo.json": "436d26043a2f8f40423c9809d7dae9e25b04cdebd100dcb8f4206326d8fd5f4b"
+  }
 }
 ",
   "turbo.json": "{
@@ -34545,6 +37021,121 @@ export default defineConfig([
     "vitest": "^5.1.1",
     "vue-eslint-parser": "^10.4.2",
     "wrangler": "^4.168.0"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "vue",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "pinia",
+      "playwright",
+      "prettier",
+      "pwa",
+      "sass",
+      "sentry",
+      "seo",
+      "shadcn-vue",
+      "storybook",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "vue-i18n",
+      "vue-router",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "0a5cb87729833ea8e8c4232b13f7d4da2958a58887a2ff79256ee6c329daaf6a",
+    ".cursor/rules/vue.mdc": "a505e75a6b4920b9a1aa583cad07150f36ee7de2b40202daf36057060a3770f9",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "cb94fb9cf35c17f52c1c38c1bcc0bb932b7630f82305449c572359924a988b01",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".storybook/main.js": "b3753dd6ca42ee5692dc8ecc641d0623e023297dce6771f9db9c4db05fa39fd2",
+    ".storybook/preview.js": "3219f89933db55e64d791a8b27cc5c735477dd8250beec2b280a3e76ba4dadef",
+    "AGENTS.md": "715b89b4b767cdafe9d36307010e01bafe1db9b5a12f2b02909d72bcade197b1",
+    "CLAUDE.md": "d4e022e3fe188ee7902ba8bdf7ce90f4a6283e05e11bb16807455abb6e76c5d6",
+    "components.json": "4846ee8e7647f1f2f866cdf25663c6daf359f28af94dc71de68d4a885545cdad",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.js": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "eslint.config.js": "526d3199b59dbd6f53a6bf253f5a2412e6c17d0e4ab0f85fcb33abde2294abf6",
+    "index.html": "176560ed917a3ec7804e8823cff1d4875509d288c16670482ac618a19a278c14",
+    "jsconfig.json": "a694c5fbd658b2bae25fb085b1678a71b8ecdc30c7ed99dd5d54e4debdcdf200",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "4f36ed79b6afdeb8116badf64b48944d2edf23e009111282e43b7d5e35df42e2",
+    "playwright.config.js": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "public/stack.json": "80cf9ff3b120f87946224820200492b1afba0f52c360984c513e8d2e7c3e6c2b",
+    "README.md": "31de402980c859f82b794695e20377d895c9c158e0c55c44af1fbb76703db2b1",
+    "src/analytics.js": "e353123d2a11e2e940915dfdfb33122e884519c21b22816855921bfeb45a7394",
+    "src/api/client.js": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.js": "aee102001d8e8e44cb6b6e4f1066f8a13cb5c180ac5e004520db1991e935f90e",
+    "src/App.vue": "bd29b29447c812d63a0160fdf6904099060f66a3a16e2aed347b2ce7e138b57e",
+    "src/assets/main.css": "6241a6317a60e763b2f96c58125a715254418bd4e8673db20c4907bc7ad129fa",
+    "src/components/__tests__/CounterCard.spec.js": "66e445c04b705c1022d59a82c840ad9a50dbe8fd5019f66a0977e1d2f6e87001",
+    "src/components/CounterCard.stories.js": "0b687382bafcc907f9386622e9377e193a3df9c7f0a08726f946a6ad578fa641",
+    "src/components/CounterCard.vue": "dd505c35d16edeb968b0ec19f11a1c35e1ea309b68d4f70b0645817a4e57bd95",
+    "src/components/LanguageSwitcher.vue": "aa127ddce58bdc3ff0efa1d48dce3cee7d54d1429e31eee47f4db24781aa0e72",
+    "src/components/SignupForm.vue": "ac02b4787dac32d1a233662cb24418d975ee91c3cb2704dc76b65e185e10dd72",
+    "src/components/StackList.vue": "18bf84c287fd9538b34c3733c9f1a1fdb0f47cbe0645649edc956f3824c0fd1c",
+    "src/components/ui/button/Button.vue": "2ee9c0fc7d6ec964ac9979e6f9fb07ca41f066e664bf9272339093c15dd14600",
+    "src/components/ui/button/index.js": "f1c864a35049939326d2ae73612bc48f887bfb6b396f87a183be87019c2b4995",
+    "src/components/ui/card/Card.vue": "0500cd0017c5f1aad2bc0fba962e60c7fffc420a6a5ab3e2a5fe02ca49753896",
+    "src/components/ui/card/CardAction.vue": "cc4255fc5a2c8ac0e475347198b051dfa3a11d2755929bc20ed276ab4aa98f2d",
+    "src/components/ui/card/CardContent.vue": "181897629ceb4e79f2bb689524ebe5024176accf391fea4daa8e2e81d0d8ef28",
+    "src/components/ui/card/CardDescription.vue": "79ff5aa3234e2f63b2a72f2b2dd9f9e222917fdea0cf5929ecac04e8dcc60028",
+    "src/components/ui/card/CardFooter.vue": "8777ede977d2a545442624c6c07c19d8949fea39b9d6ca30844f4385ed47239d",
+    "src/components/ui/card/CardHeader.vue": "6ded211ba08d7e39761b969d753d0ff92c0e5f9598da72f64074bbc94238a217",
+    "src/components/ui/card/CardTitle.vue": "6ac3bf790be1a20b52d69cdaffa0d90f423abbfe0fed0c7137aa389c4d65d21d",
+    "src/components/ui/card/index.js": "3ff40ddcbb1c0ee65177bd7ea2e2f5aa0345ecf269826976422e12b302d357bc",
+    "src/i18n.js": "8b2ad21e0cd91a7f5d39256ff0addea4d8a58bce6acfcd0e86fe08687b59cff1",
+    "src/lib/utils.js": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "src/main.js": "a82ba06bdad92f6c5fabaf0587f9f9f1c92c56894ffa29bd0c7ddc32a45fca82",
+    "src/router/index.js": "e0aa02f5bc6f58287f5ab7dcbebc8a069c44d8c9916922c77972ba42de32f79f",
+    "src/sentry.js": "cec453729cb5f4edabfbba5349e8ad24a1fb1a0cdeb844e44788fa7025f32f0f",
+    "src/stores/counter.js": "994a26db13545d6b865ea1857b644aeb563d89fc37890ba230a426d7a1fb40df",
+    "src/test-setup.js": "88efba8da392b975fe1653118caea82bd89c016cb1e4a7fbd99f291d5b6f245f",
+    "src/views/AboutView.vue": "5ef8ff73d31578a07e08c72cd39ced8fa5a6a018385485b86f81318e5293ac48",
+    "src/views/HomeView.vue": "17284e56f835915d01c0b5d703c36ce98c4aff810e9f92611b1ebe3007a7693c",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.js": "93de62cfe0a391640fc8c56086f602c1c1042c42efb35b24d3114b7d780a3004",
+    "vitest.config.js": "f6ad991f23285f819b10a7ffbc9b10a790a165558f33d744d35fe11098937dc6",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
   }
 }
 ",
@@ -36193,6 +38784,125 @@ export default defineConfigWithVueTs(
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "vue",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [
+      "agents-md",
+      "aio",
+      "axios",
+      "claude-code",
+      "cloudflare",
+      "copilot",
+      "cursor",
+      "docker",
+      "editorconfig",
+      "eslint",
+      "github-actions",
+      "husky-lint-staged",
+      "license",
+      "matomo",
+      "netlify",
+      "pinia",
+      "playwright",
+      "prettier",
+      "pwa",
+      "sass",
+      "sentry",
+      "seo",
+      "shadcn-vue",
+      "storybook",
+      "tailwind",
+      "tanstack-form",
+      "tanstack-query",
+      "testing-library",
+      "vercel",
+      "vitest",
+      "vue-i18n",
+      "vue-router",
+      "zod"
+    ],
+    "year": 2026
+  },
+  "files": {
+    ".claude/hooks/format.mjs": "e4f8ea5388e4aa6706762e6c1b9b55dd9277cdd71a7cb9a8ccba01e23316f189",
+    ".claude/settings.json": "6df2028dfd895d63f569ee608c603efc711ff237f7a3abd6bfada61c05e68873",
+    ".cursor/rules/vue.mdc": "a505e75a6b4920b9a1aa583cad07150f36ee7de2b40202daf36057060a3770f9",
+    ".dockerignore": "32f75f426b9d67675a6dd0abdaf35f8f589b3830e9d9eb808f284baf29b502d1",
+    ".editorconfig": "6e39a325e294a2e0a5eea80f51c42c5937a2e1d8a61fc56a71dc3b47743a0de7",
+    ".env.example": "acb3681b686e8842e51a9e51d8da77164dee8048c1557dd58ed4425ba10a399e",
+    ".github/copilot-instructions.md": "b8e66e97fd40afdc78b0cb87aa3117ccc9e60a1283329980c3bdcbc29fbe9f22",
+    ".github/workflows/ci.yml": "d89bbb1558b1d4ab743bcf571f2490647abcd2f1bfe213e4842576226eea4bee",
+    ".gitignore": "74ec86d28e945f427b8a0fda5b4282f11b57fb7774d03d3b8259e27ee9643922",
+    ".husky/pre-commit": "cffd651d4024326116f83df3204193d80a16758ed225b86a15778f855a074e03",
+    ".prettierignore": "ed2db622b3c881de65cb6286f1016ada074e887e7f310ee00ac72a47d0c3d42a",
+    ".prettierrc": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    ".storybook/main.ts": "90106290f536ec3512882d9a921310ce9810f434061e88b3bd67f2a8d3bccac6",
+    ".storybook/preview.ts": "e20fa79d4d047af20dd051f5a71b6e209e89cf877282a28e200442d1e9522883",
+    "AGENTS.md": "5eb674029450f8559874b318a3d22ca0c0b8c358f10276de69606695591d9797",
+    "CLAUDE.md": "7d61c676b85abb47cb7c48adf57fc543d243e561baa7b0161639a05e7d1f8707",
+    "components.json": "1b4ef82f70d0ddc4c831fd3659dd6a8bb745a0b24d853ee07ff3228aac57f739",
+    "Dockerfile": "295bd730d28bd76599730d4f832eba6ee8afe353b4ca8e8345eb1afc83223076",
+    "e2e/app.e2e.ts": "c6356703900ba55bd61d4f90e063ddd68391d3bb09e76844a8aab889e890b4bd",
+    "env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "eslint.config.ts": "91b8b7aae7fe07fd2df74e27164b567e68d0f87d1e9c118269456a1ffe3a138f",
+    "index.html": "469d9e0b6616083aceb4e29fa4e13e8f3c74da663d1fc1601f96edc4baf39355",
+    "LICENSE": "9069fa20551eec09b00793dcbc79b86708bbc896910bd8ebe391717e09840133",
+    "netlify.toml": "2385c79b9371553ca500d589c2362b5916f8312b6bb088520065eb5ea9612102",
+    "nginx.conf": "e0199cc37d4932765f0d057f8265fcecb28e938d00b78636ef2c906777c3a531",
+    "package.json": "11b59522915f03f9a4c72018b0203ed3587a0e5f5a3c246cdb09e08d4f682ac1",
+    "playwright.config.ts": "cc1a3e0d3f1dd4284190ab7a29d069811f510de6f5f730a7cfc4f9a6693ecbcc",
+    "public/llms.txt": "59f17efd62d44fae8f93fdb77b56c550d6ce93c0e889838187638f015039b444",
+    "public/pwa-icon.svg": "1b4cf2850c2dbeaff26368f87a688e76b6bb7acf062f857e72539cb9196e8556",
+    "public/robots.txt": "5df2ffb39ddc452c785728518622dfaf0f3633051c62037a474bd6eea66b59b8",
+    "public/sitemap.xml": "f74aed4b2b625d7e508a8551fbab804ab2ee97656d666a1df29244cbf0860a90",
+    "public/stack.json": "c0dd5920c824f809e458dd416758df1aedc05c0dbe46bcf4603497f3db35a954",
+    "README.md": "8a8895e8d40067aa0f683a0d52a79a151b0edd9fd470dcc6b82dbe1c30b795dc",
+    "src/analytics.ts": "08566bc326f97a855965e723b664dbaf2b941f4de617c3c2a62d91ae607db4c0",
+    "src/api/client.ts": "1dd58dfec14202fcc58528aa394dac91023e5876ebdf9cbf5fa4ea4d04cadd7f",
+    "src/api/stack.ts": "c19062b856038a95bc14ac255eddd3ae330b377d179a7fbb0ea9b9bf7001e324",
+    "src/App.vue": "cfd4f21fba705f0b90a1cea17a43b65b9c3063c464e8d25f74ff1e3ad7e58838",
+    "src/assets/main.css": "6241a6317a60e763b2f96c58125a715254418bd4e8673db20c4907bc7ad129fa",
+    "src/components/__tests__/CounterCard.spec.ts": "66e445c04b705c1022d59a82c840ad9a50dbe8fd5019f66a0977e1d2f6e87001",
+    "src/components/CounterCard.stories.ts": "1d784f0adb7b19ceeb6ce8c73de521c8a1709021352a3dcdf4bae6d50834ca46",
+    "src/components/CounterCard.vue": "f3360a92309f6192cb32244621bd863daf307349fe8b13c1b57063dbaaf895c1",
+    "src/components/LanguageSwitcher.vue": "5676d752e620ead9e4f006a0f70aa3721fb114d5eafafe52ac24b17438c47e86",
+    "src/components/SignupForm.vue": "f423180f96f975b34b571051249c707d123dc5083e3faf2ba7415db58a5230de",
+    "src/components/StackList.vue": "71304d37cd490f4252c96c8e96230ffdbd42fc40daac5c5aea4be0829e7e7144",
+    "src/components/ui/button/Button.vue": "e15142cb90221170e7b10091a61fb3cb0b0cbd459668c3bb98d64e959ac6b3e2",
+    "src/components/ui/button/index.ts": "acc0e04593f676d7958609b3f92bb4bf84db9d5664e53af6dcb3f5b327e416c2",
+    "src/components/ui/card/Card.vue": "39ec22fcea836c9253a5eacb54e7700cd9cf5848f06665be3896b9b243d927cd",
+    "src/components/ui/card/CardAction.vue": "b6ba430b67ac506b406d7b6d8d927125133820db2c6c44cebc3ba0a09c8ed4d0",
+    "src/components/ui/card/CardContent.vue": "d286fa7a014cdffbe5618bd0312472e2c115df91780f4ebbe032862e932bbbbc",
+    "src/components/ui/card/CardDescription.vue": "d3a8219557a3f73acc5d499395ec6eb5ee70a6ed858e4fb98b562c3bb9666dc4",
+    "src/components/ui/card/CardFooter.vue": "6417d0254817792cae27dd93e5a8031988faa7f35173340e96b8e2ec05807d43",
+    "src/components/ui/card/CardHeader.vue": "ac2f4e6c80c7c83e385c54d53111447355bc8ebdf66463b04d09e382322c4b41",
+    "src/components/ui/card/CardTitle.vue": "2c69dfc3c85b52f0a54ea6e3a30cb0072ade592541f88e8dc92fb86a35246e2d",
+    "src/components/ui/card/index.ts": "3ff40ddcbb1c0ee65177bd7ea2e2f5aa0345ecf269826976422e12b302d357bc",
+    "src/i18n.ts": "8b2ad21e0cd91a7f5d39256ff0addea4d8a58bce6acfcd0e86fe08687b59cff1",
+    "src/lib/utils.ts": "55bbdc94cef3e0c8a8bba386e94f97228dd2c967fe61466fc565378890550c08",
+    "src/main.ts": "a82ba06bdad92f6c5fabaf0587f9f9f1c92c56894ffa29bd0c7ddc32a45fca82",
+    "src/router/index.ts": "e0aa02f5bc6f58287f5ab7dcbebc8a069c44d8c9916922c77972ba42de32f79f",
+    "src/sentry.ts": "52a15faa1fbd46b182998c3944e76dcd3f40b02ef229667caaef38e1a20b4d47",
+    "src/stores/counter.ts": "994a26db13545d6b865ea1857b644aeb563d89fc37890ba230a426d7a1fb40df",
+    "src/test-setup.ts": "88efba8da392b975fe1653118caea82bd89c016cb1e4a7fbd99f291d5b6f245f",
+    "src/views/AboutView.vue": "d99ae51b52b032fe76926849a978b14058469ebacf702ccd5ca0c7cb204ef347",
+    "src/views/HomeView.vue": "64998b53014f01267d5651f5a0a956d8c489ef278bbb1684ac3d04c3dbd43bab",
+    "tsconfig.app.json": "9910e32f0d5a68f89f389b7614c021a2584bb65eaf4c2221acc119d016f6fdbf",
+    "tsconfig.json": "205d99e504c2d76038a9469db05547ab3574bf6fdc5946fbbc4f10dcbde7b6de",
+    "tsconfig.node.json": "7eec5140134d571218c021a299aaf1fa781bd8a1073d852e5cc5c7e15d464923",
+    "tsconfig.vitest.json": "771002f6f8dbdfa3a11f21f5c018b370d6654f2d2f3c785c3f8b31df2442caec",
+    "vercel.json": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+    "vite.config.ts": "93de62cfe0a391640fc8c56086f602c1c1042c42efb35b24d3114b7d780a3004",
+    "vitest.config.ts": "8f2a108521040836babb10181b92a64a32a21a7c711ef3dd9ff767d3cff93dff",
+    "wrangler.json": "d2398a08771c808209317b5efe87c4afe47f944f97222aeec129b431d23750db"
+  }
+}
+",
   "playwright.config.ts": "import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
@@ -37360,6 +40070,30 @@ Created with [pickstack](https://pickstack.online).
   }
 }
 ",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "vue",
+    "language": "js",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "index.html": "7d62e50fe72a22beded6c55121bbfef33092813e64cbf6710a4620b22ec651cd",
+    "jsconfig.json": "a694c5fbd658b2bae25fb085b1678a71b8ecdc30c7ed99dd5d54e4debdcdf200",
+    "package.json": "9978e7fc2a03ca1602a504411c2a64a13b7d5b7701538c6533cec9c4b02b7c41",
+    "README.md": "089add6a61d18e318d485e6bd53d2e0f4b93916dfd15e10518bfee2ade8946f7",
+    "src/App.vue": "0a4abcd9897efdbfa7b6f09c706b35544d053416e5c410c3e7e40970859b48e2",
+    "src/assets/main.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/components/CounterCard.vue": "baab1f17f312044f38adbba29897116814ff9374abc3d0e3c2009b529e5fe782",
+    "src/main.js": "09799f5fe4231b3f748cb9361db60900ad1b8eb048f333576e602d05fe8aac30",
+    "vite.config.js": "746ca9003e5bf5b45ef0f0f1bb4a74dbb55c5fe267b05e4c9b05a59563ba5e47"
+  }
+}
+",
   "src/App.vue": "<script setup>
 import CounterCard from "./components/CounterCard.vue";
 
@@ -37666,6 +40400,33 @@ Created with [pickstack](https://pickstack.online).
     "typescript": "~6.0.3",
     "vite": "^8.3.8",
     "vue-tsc": "^3.3.14"
+  }
+}
+",
+  "pickstack.json": "{
+  "version": 1,
+  "selection": {
+    "name": "my-app",
+    "framework": "vue",
+    "language": "ts",
+    "packageManager": "npm",
+    "modules": [],
+    "year": 2026
+  },
+  "files": {
+    ".gitignore": "2f83b5236596c898b6f882186d2d1154abaf20c01b7f9e2e84b4652f5144da02",
+    "env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "index.html": "fbc0f6e3de7c3943140307e4a6d55f4dd1adab743c81bd93711d791a43fc0662",
+    "package.json": "9712320b4f18ac4225f6f2c76be62df9996901fcd68fe348c7a68fffea8921e4",
+    "README.md": "ba481c42d6a91b9c330c12de7c5b92e63834ab17cfd2c15bf6631d48473e510e",
+    "src/App.vue": "30af32792d290afdd6c040319cd2a70f339bf721318d3cf5e067b8ab275ac82d",
+    "src/assets/main.css": "2c9a5fc10c26e627982f054a38c738b0e9d71c43ea687b14a3bfb6d1788a8bc1",
+    "src/components/CounterCard.vue": "8a732362cdf42de9f1fe725cb00b5af55e41a53768b31664b94fda81ce441839",
+    "src/main.ts": "09799f5fe4231b3f748cb9361db60900ad1b8eb048f333576e602d05fe8aac30",
+    "tsconfig.app.json": "00b5ece4f573b589489d721537b5cd5e28500c8b9c530227941318a91eebb538",
+    "tsconfig.json": "3dd280df663fb5fbe9e85e5981289d27a7120b97a852827dd16e0ac296836d1b",
+    "tsconfig.node.json": "7eec5140134d571218c021a299aaf1fa781bd8a1073d852e5cc5c7e15d464923",
+    "vite.config.ts": "746ca9003e5bf5b45ef0f0f1bb4a74dbb55c5fe267b05e4c9b05a59563ba5e47"
   }
 }
 ",
