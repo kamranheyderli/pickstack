@@ -7,10 +7,7 @@ export function startAnalytics(): void {
 }
 
 export type Action =
-  | "download"
-  | "create-on-github"
-  | "copy-link"
-  | "copy-command";
+  "download" | "create-on-github" | "copy-link" | "copy-command";
 
 /**
  * Records what someone did with a stack, to see which stacks people take. Only the framework,
