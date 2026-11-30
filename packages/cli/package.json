@@ -1,6 +1,6 @@
 {
   "name": "create-pickstack",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Create a web project with the stack you pick: framework, UI kit, state, routing, forms with Zod or Yup, Sentry, analytics (Matomo, Plausible, Umami), testing, linting, AI agent configs, and an optional Express or NestJS API with PostgreSQL or MongoDB and Better Auth.",
   "license": "MIT",
   "type": "module",
