@@ -20,6 +20,7 @@ import {
   styleExt,
   type DemoClasses,
 } from "../shared/demo";
+import { stackConst, stackGuide } from "../shared/guide";
 import { jsxCounter, wrapProviders } from "../shared/jsx";
 import { writePostcssConfig } from "../shared/postcss";
 import { jsxCounterTest, testBlock } from "../shared/testing";
@@ -95,7 +96,7 @@ export const nextAdapter: FrameworkAdapter = {
     const x = ctx.ext.component;
     model.files.set(`app/globals.${styleExt(model)}`, globalCss(model));
     model.files.set(`app/layout.${x}`, layout(model, ctx, cls));
-    model.files.set(`app/page.${x}`, homePage(ctx, cls));
+    model.files.set(`app/page.${x}`, homePage(model, ctx, cls));
     model.files.set(`app/about/page.${x}`, aboutPage(model, ctx, cls));
     model.files.set(
       `components/Counter.${x}`,
@@ -259,14 +260,20 @@ function layout(model: ProjectModel, ctx: Ctx, cls: DemoClasses): string {
   ]);
 }
 
-function homePage(ctx: Ctx, cls: DemoClasses): string {
+function homePage(model: ProjectModel, ctx: Ctx, cls: DemoClasses): string {
   return file([
     'import Counter from "@/components/Counter";',
+    "",
+    ...stackConst(ctx),
     "",
     "export default function Home() {",
     "  return (",
     `    <section className="${cls.page}">`,
     `      <h1 className="${cls.title}">${ctx.selection.name}</h1>`,
+    ...indent(
+      stackGuide(model, ctx, "jsx", `app/page.${ctx.ext.component}`),
+      3,
+    ),
     "      <Counter />",
     "    </section>",
     "  );",

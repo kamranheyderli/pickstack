@@ -10,6 +10,7 @@ import {
   svelteCounter,
   svelteHome,
 } from "../shared/svelte";
+import { stackConst, stackGuide } from "../shared/guide";
 import { svelteCounterTest } from "../shared/testing";
 
 /**
@@ -239,6 +240,10 @@ export const sveltekitAdapter: FrameworkAdapter = {
         "#lib/Counter.svelte",
         "section",
         model.seo ? `Home | ${ctx.selection.name}` : undefined,
+        {
+          setup: stackConst(ctx),
+          guide: stackGuide(model, ctx, "svelte", "src/routes/+page.svelte"),
+        },
       ),
     );
     model.files.set(

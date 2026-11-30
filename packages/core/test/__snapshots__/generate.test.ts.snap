@@ -144,10 +144,47 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 ",
   "app/page.tsx" => "import Counter from "@/components/Counter";
 
+const stack = [
+  { name: "Next.js", url: "https://nextjs.org/docs" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "AI chat", url: "https://ai-sdk.dev/docs/introduction" },
+];
+
 export default function Home() {
   return (
     <section className="flex flex-col items-center gap-6">
       <h1 className="text-3xl font-bold tracking-tight">my-app</h1>
+      <div className="flex w-full max-w-xl flex-col gap-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol className="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>app/page.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -1241,6 +1278,37 @@ export class About {}
 ",
   "src/app/pages/home/home.html": "<section class="flex flex-col items-center gap-6">
   <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+  <div class="flex w-full max-w-xl flex-col gap-3">
+    <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      Your stack
+    </h2>
+    <ul class="flex flex-wrap gap-2">
+      @for (tool of stack; track tool.name) {
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            [href]="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      }
+    </ul>
+    <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      Next steps
+    </h2>
+    <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+      <li>
+        Edit <code>src/app/pages/home/home.html</code> and save to see the
+        change.
+      </li>
+      <li>Run the tests with <code>npm run test</code>.</li>
+      <li>Check the code with <code>npm run lint</code>.</li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <app-counter />
   <app-stack-list />
   <app-signup-form />
@@ -1256,7 +1324,46 @@ import { StackList } from "../../components/stack-list/stack-list";
   imports: [Counter, StackList, SignupForm],
   templateUrl: "./home.html",
 })
-export class Home {}
+export class Home {
+  protected readonly stack = [
+    { name: "Angular", url: "https://angular.dev/overview" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+    { name: "Sass", url: "https://sass-lang.com/documentation/" },
+    { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+    {
+      name: "Angular Material",
+      url: "https://material.angular.dev/guide/getting-started",
+    },
+    { name: "Axios", url: "https://axios-http.com/docs/intro" },
+    { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+    {
+      name: "TanStack Form",
+      url: "https://tanstack.com/form/latest/docs/overview",
+    },
+    { name: "Zod", url: "https://zod.dev" },
+    { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+    { name: "Vitest", url: "https://vitest.dev/guide/" },
+    { name: "Testing Library", url: "https://testing-library.com/docs/" },
+    { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+    { name: "Prettier", url: "https://prettier.io/docs/" },
+    { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+    { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+    { name: "EditorConfig", url: "https://editorconfig.org" },
+    { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+    { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+    {
+      name: "Cloudflare",
+      url: "https://developers.cloudflare.com/workers/static-assets/",
+    },
+    { name: "Docker", url: "https://docs.docker.com/get-started/" },
+    { name: "Netlify", url: "https://docs.netlify.com" },
+    { name: "Vercel", url: "https://vercel.com/docs" },
+    { name: "AGENTS.md", url: "https://agents.md" },
+    { name: "Claude Code", url: "https://code.claude.com/docs" },
+    { name: "Cursor", url: "https://cursor.com/docs" },
+    { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+  ];
+}
 ",
   "src/app/services/counter.service.ts": "import { Injectable, signal } from "@angular/core";
 
@@ -1652,6 +1759,31 @@ export class About {}
 ",
   "src/app/pages/home/home.html": "<section class="page">
   <h1 class="title">my-app</h1>
+  <div class="guide">
+    <h2 class="heading">Your stack</h2>
+    <ul class="chips">
+      @for (tool of stack; track tool.name) {
+        <li>
+          <a
+            class="chip"
+            [href]="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      }
+    </ul>
+    <h2 class="heading">Next steps</h2>
+    <ol class="steps">
+      <li>
+        Edit <code>src/app/pages/home/home.html</code> and save to see the
+        change.
+      </li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <app-counter />
 </section>
 ",
@@ -1663,7 +1795,12 @@ import { Counter } from "../../components/counter/counter";
   imports: [Counter],
   templateUrl: "./home.html",
 })
-export class Home {}
+export class Home {
+  protected readonly stack = [
+    { name: "Angular", url: "https://angular.dev/overview" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  ];
+}
 ",
   "src/index.html": "<!doctype html>
 <html lang="en">
@@ -1772,6 +1909,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "tsconfig.app.json": "{
@@ -2465,6 +2651,240 @@ import Layout from "../layouts/Layout.astro";
 <Layout title="Home">
   <section class="flex flex-col items-center gap-6">
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.astro.build"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Astro
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://sass-lang.com/documentation/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Sass
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://tailwindcss.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tailwind CSS
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://axios-http.com/docs/intro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Axios
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://playwright.dev/docs/intro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Playwright
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://vitest.dev/guide/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Vitest
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://eslint.org/docs/latest/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ESLint
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://prettier.io/docs/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Prettier
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://typicode.github.io/husky/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Husky + lint-staged
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://llmstxt.org"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            AI visibility (AIO)
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://editorconfig.org"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            EditorConfig
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://choosealicense.com/licenses/mit/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MIT License
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.github.com/en/actions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Actions CI
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://developers.cloudflare.com/workers/static-assets/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cloudflare
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.docker.com/get-started/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Docker
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.netlify.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Netlify
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://vercel.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Vercel
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://agents.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            AGENTS.md
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://code.claude.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Claude Code
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://cursor.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cursor
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.github.com/en/copilot"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Copilot
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>
+          Edit <code>src/pages/index.astro</code> and save to see the change.
+        </li>
+        <li>
+          Run the tests with <code>npm run test</code>.
+        </li>
+        <li>
+          Check the code with <code>npm run lint</code>.
+        </li>
+        <li>
+          Read <code>README.md</code> for the scripts and how to deploy.
+        </li>
+      </ol>
+    </div>
     <Counter />
   </section>
 </Layout>
@@ -3199,6 +3619,250 @@ import Layout from "../layouts/Layout.astro";
 <Layout title="Home">
   <section class="flex flex-col items-center gap-6">
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.astro.build"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Astro
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://www.typescriptlang.org/docs/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TypeScript
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://sass-lang.com/documentation/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Sass
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://tailwindcss.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tailwind CSS
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://axios-http.com/docs/intro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Axios
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://playwright.dev/docs/intro"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Playwright
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://vitest.dev/guide/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Vitest
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://eslint.org/docs/latest/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ESLint
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://prettier.io/docs/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Prettier
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://typicode.github.io/husky/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Husky + lint-staged
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://llmstxt.org"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            AI visibility (AIO)
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://editorconfig.org"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            EditorConfig
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://choosealicense.com/licenses/mit/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MIT License
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.github.com/en/actions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Actions CI
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://developers.cloudflare.com/workers/static-assets/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cloudflare
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.docker.com/get-started/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Docker
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.netlify.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Netlify
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://vercel.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Vercel
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://agents.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            AGENTS.md
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://code.claude.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Claude Code
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://cursor.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cursor
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.github.com/en/copilot"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Copilot
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>
+          Edit <code>src/pages/index.astro</code> and save to see the change.
+        </li>
+        <li>
+          Run the tests with <code>npm run test</code>.
+        </li>
+        <li>
+          Check the code with <code>npm run lint</code>.
+        </li>
+        <li>
+          Read <code>README.md</code> for the scripts and how to deploy.
+        </li>
+      </ol>
+    </div>
     <Counter />
   </section>
 </Layout>
@@ -3413,6 +4077,30 @@ import Layout from "../layouts/Layout.astro";
 <Layout title="Home">
   <section class="page">
     <h1 class="title">my-app</h1>
+    <div class="guide">
+      <h2 class="heading">Your stack</h2>
+      <ul class="chips">
+        <li>
+          <a
+            class="chip"
+            href="https://docs.astro.build"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Astro
+          </a>
+        </li>
+      </ul>
+      <h2 class="heading">Next steps</h2>
+      <ol class="steps">
+        <li>
+          Edit <code>src/pages/index.astro</code> and save to see the change.
+        </li>
+        <li>
+          Read <code>README.md</code> for the scripts and how to deploy.
+        </li>
+      </ol>
+    </div>
     <Counter />
   </section>
 </Layout>
@@ -3505,6 +4193,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "tsconfig.json": "{
@@ -3667,6 +4404,40 @@ import Layout from "../layouts/Layout.astro";
 <Layout title="Home">
   <section class="page">
     <h1 class="title">my-app</h1>
+    <div class="guide">
+      <h2 class="heading">Your stack</h2>
+      <ul class="chips">
+        <li>
+          <a
+            class="chip"
+            href="https://docs.astro.build"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Astro
+          </a>
+        </li>
+        <li>
+          <a
+            class="chip"
+            href="https://www.typescriptlang.org/docs/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TypeScript
+          </a>
+        </li>
+      </ul>
+      <h2 class="heading">Next steps</h2>
+      <ol class="steps">
+        <li>
+          Edit <code>src/pages/index.astro</code> and save to see the change.
+        </li>
+        <li>
+          Read <code>README.md</code> for the scripts and how to deploy.
+        </li>
+      </ol>
+    </div>
     <Counter />
   </section>
 </Layout>
@@ -3759,6 +4530,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "tsconfig.json": "{
@@ -4092,10 +4912,44 @@ git push -u origin main
 import AuthPanel from "./components/AuthPanel";
 import Counter from "./components/Counter";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Express", url: "https://expressjs.com" },
+  { name: "MongoDB", url: "https://mongoosejs.com/docs/" },
+  { name: "Better Auth", url: "https://www.better-auth.com/docs/introduction" },
+];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <ApiGreeting />
       <AuthPanel />
@@ -4352,6 +5206,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 
 .form {
@@ -4670,6 +5573,63 @@ import Layout from "../layouts/Layout.astro";
 <Layout title="Home">
   <section class="flex flex-col items-center gap-6">
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://docs.astro.build"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Astro
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://www.typescriptlang.org/docs/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TypeScript
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://tailwindcss.com/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tailwind CSS
+          </a>
+        </li>
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href="https://biomejs.dev/guides/getting-started/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Biome
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>
+          Edit <code>src/pages/index.astro</code> and save to see the change.
+        </li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <Counter />
   </section>
 </Layout>
@@ -4813,10 +5773,50 @@ git push -u origin main
 ",
   "src/App.tsx": "import Counter from "./components/Counter";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "Biome", url: "https://biomejs.dev/guides/getting-started/" },
+];
+
 export default function App() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-slate-50 p-8 text-slate-900">
       <h1 className="text-3xl font-bold tracking-tight">my-app</h1>
+      <div className="flex w-full max-w-xl flex-col gap-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol className="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -5029,6 +6029,13 @@ git push -u origin main
 ",
   "src/App.vue": "<script setup lang="ts">
 import CounterCard from "./components/CounterCard.vue";
+
+const stack = [
+  { name: "Vue", url: "https://vuejs.org/guide/introduction.html" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "Biome", url: "https://biomejs.dev/guides/getting-started/" },
+];
 </script>
 
 <template>
@@ -5036,6 +6043,31 @@ import CounterCard from "./components/CounterCard.vue";
     class="flex min-h-screen flex-col items-center justify-center gap-8 bg-slate-50 p-8 text-slate-900"
   >
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>Edit <code>src/App.vue</code> and save to see the change.</li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
   </main>
 </template>
@@ -5195,10 +6227,50 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 ",
   "app/page.tsx" => "import Counter from "@/components/Counter";
 
+const stack = [
+  { name: "Next.js", url: "https://nextjs.org/docs" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  {
+    name: "PostgreSQL (Drizzle)",
+    url: "https://orm.drizzle.team/docs/overview",
+  },
+];
+
 export default function Home() {
   return (
     <section className="flex flex-col items-center gap-6">
       <h1 className="text-3xl font-bold tracking-tight">my-app</h1>
+      <div className="flex w-full max-w-xl flex-col gap-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol className="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>app/page.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -5667,10 +6739,42 @@ git push -u origin main
   "web/src/App.tsx" => "import ApiGreeting from "./components/ApiGreeting";
 import Counter from "./components/Counter";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Express", url: "https://expressjs.com" },
+];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <ApiGreeting />
     </main>
@@ -5811,6 +6915,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "web/src/main.tsx" => "import { StrictMode } from "react";
@@ -5960,10 +7113,45 @@ import Counter from "./components/Counter";
 
 const RemoteCounter = lazy(() => import("remote/Counter"));
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  {
+    name: "Module Federation",
+    url: "https://module-federation.io/guide/start/",
+  },
+];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <Suspense fallback={<p className="text">Loading the remote counter…</p>}>
         <RemoteCounter />
@@ -6088,6 +7276,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "host/src/main.tsx": "import { StrictMode } from "react";
@@ -6531,10 +7768,42 @@ git push -u origin main
   "web/src/App.tsx" => "import ApiGreeting from "./components/ApiGreeting";
 import Counter from "./components/Counter";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "NestJS", url: "https://docs.nestjs.com" },
+];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <ApiGreeting />
     </main>
@@ -6675,6 +7944,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "web/src/main.tsx" => "import { StrictMode } from "react";
@@ -7448,10 +8766,76 @@ export function GET() {
 ",
   "app/page.jsx": "import Counter from "@/components/Counter";
 
+const stack = [
+  { name: "Next.js", url: "https://nextjs.org/docs" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn/ui", url: "https://ui.shadcn.com/docs" },
+  {
+    name: "Redux Toolkit",
+    url: "https://redux-toolkit.js.org/introduction/getting-started",
+  },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "AI chat", url: "https://ai-sdk.dev/docs/introduction" },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
+
 export default function Home() {
   return (
     <section className="flex flex-col items-center gap-6">
       <h1 className="text-3xl font-bold tracking-tight">my-app</h1>
+      <div className="flex w-full max-w-xl flex-col gap-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol className="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>app/page.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -8677,10 +10061,77 @@ export function GET() {
 ",
   "app/page.tsx": "import Counter from "@/components/Counter";
 
+const stack = [
+  { name: "Next.js", url: "https://nextjs.org/docs" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn/ui", url: "https://ui.shadcn.com/docs" },
+  {
+    name: "Redux Toolkit",
+    url: "https://redux-toolkit.js.org/introduction/getting-started",
+  },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "AI chat", url: "https://ai-sdk.dev/docs/introduction" },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
+
 export default function Home() {
   return (
     <section className="flex flex-col items-center gap-6">
       <h1 className="text-3xl font-bold tracking-tight">my-app</h1>
+      <div className="flex w-full max-w-xl flex-col gap-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol className="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>app/page.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -9361,6 +10812,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "app/layout.jsx": "import Link from "next/link";
 import "./globals.css";
@@ -9392,10 +10892,38 @@ export default function RootLayout({ children }) {
 ",
   "app/page.jsx": "import Counter from "@/components/Counter";
 
+const stack = [{ name: "Next.js", url: "https://nextjs.org/docs" }];
+
 export default function Home() {
   return (
     <section className="page">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>app/page.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -9607,6 +11135,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "app/layout.tsx": "import type { Metadata } from "next";
 import Link from "next/link";
@@ -9639,10 +11216,41 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 ",
   "app/page.tsx": "import Counter from "@/components/Counter";
 
+const stack = [
+  { name: "Next.js", url: "https://nextjs.org/docs" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+];
+
 export default function Home() {
   return (
     <section className="page">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>app/page.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -10592,11 +12200,65 @@ useSeoMeta({ title: "About" });
 ",
   "app/pages/index.vue": "<script setup>
 useSeoMeta({ title: "Home" });
+
+const stack = [
+  { name: "Nuxt", url: "https://nuxt.com/docs" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn-vue", url: "https://www.shadcn-vue.com/docs/introduction" },
+  { name: "Pinia", url: "https://pinia.vuejs.org/introduction.html" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
 </script>
 
 <template>
   <section class="flex flex-col items-center gap-6">
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>
+          Edit <code>app/pages/index.vue</code> and save to see the change.
+        </li>
+        <li>Run the tests with <code>npm run test</code>.</li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
   </section>
 </template>
@@ -11722,11 +13384,66 @@ useSeoMeta({ title: "About" });
 ",
   "app/pages/index.vue": "<script setup lang="ts">
 useSeoMeta({ title: "Home" });
+
+const stack = [
+  { name: "Nuxt", url: "https://nuxt.com/docs" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn-vue", url: "https://www.shadcn-vue.com/docs/introduction" },
+  { name: "Pinia", url: "https://pinia.vuejs.org/introduction.html" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
 </script>
 
 <template>
   <section class="flex flex-col items-center gap-6">
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>
+          Edit <code>app/pages/index.vue</code> and save to see the change.
+        </li>
+        <li>Run the tests with <code>npm run test</code>.</li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
   </section>
 </template>
@@ -12176,6 +13893,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "app/components/CounterCard.vue": "<script setup>
 import { ref } from "vue";
@@ -12200,9 +13966,35 @@ const count = ref(0);
   </section>
 </template>
 ",
-  "app/pages/index.vue": "<template>
+  "app/pages/index.vue": "<script setup>
+const stack = [{ name: "Nuxt", url: "https://nuxt.com/docs" }];
+</script>
+
+<template>
   <section class="page">
     <h1 class="title">my-app</h1>
+    <div class="guide">
+      <h2 class="heading">Your stack</h2>
+      <ul class="chips">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="chip"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="heading">Next steps</h2>
+      <ol class="steps">
+        <li>
+          Edit <code>app/pages/index.vue</code> and save to see the change.
+        </li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
   </section>
 </template>
@@ -12385,6 +14177,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "app/components/CounterCard.vue": "<script setup lang="ts">
 import { ref } from "vue";
@@ -12409,9 +14250,38 @@ const count = ref(0);
   </section>
 </template>
 ",
-  "app/pages/index.vue": "<template>
+  "app/pages/index.vue": "<script setup lang="ts">
+const stack = [
+  { name: "Nuxt", url: "https://nuxt.com/docs" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+];
+</script>
+
+<template>
   <section class="page">
     <h1 class="title">my-app</h1>
+    <div class="guide">
+      <h2 class="heading">Your stack</h2>
+      <ul class="chips">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="chip"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="heading">Next steps</h2>
+      <ol class="steps">
+        <li>
+          Edit <code>app/pages/index.vue</code> and save to see the change.
+        </li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
   </section>
 </template>
@@ -13247,10 +15117,82 @@ render(
 ",
   "src/pages/Home.jsx": "import Counter from "../components/Counter";
 
+const stack = [
+  { name: "Preact", url: "https://preactjs.com/guide/v10/getting-started" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "preact-iso", url: "https://github.com/preactjs/preact-iso" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "Storybook", url: "https://storybook.js.org/docs" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
+
 export default function Home() {
   return (
     <section class="flex flex-col items-center gap-6">
       <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+      <div class="flex w-full max-w-xl flex-col gap-3">
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul class="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li>
+              <a
+                class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>src/pages/Home.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -14138,10 +16080,83 @@ render(
 ",
   "src/pages/Home.tsx": "import Counter from "../components/Counter";
 
+const stack = [
+  { name: "Preact", url: "https://preactjs.com/guide/v10/getting-started" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "preact-iso", url: "https://github.com/preactjs/preact-iso" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "Storybook", url: "https://storybook.js.org/docs" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
+
 export default function Home() {
   return (
     <section class="flex flex-col items-center gap-6">
       <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+      <div class="flex w-full max-w-xl flex-col gap-3">
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul class="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li>
+              <a
+                class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>src/pages/Home.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -14365,10 +16380,40 @@ git push -u origin main
 ",
   "src/App.jsx": "import Counter from "./components/Counter";
 
+const stack = [
+  { name: "Preact", url: "https://preactjs.com/guide/v10/getting-started" },
+];
+
 export default function App() {
   return (
     <main class="app">
       <h1 class="title">my-app</h1>
+      <div class="guide">
+        <h2 class="heading">Your stack</h2>
+        <ul class="chips">
+          {stack.map((tool) => (
+            <li>
+              <a
+                class="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 class="heading">Next steps</h2>
+        <ol class="steps">
+          <li>
+            Edit <code>src/App.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -14491,6 +16536,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "src/main.jsx": "import { render } from "preact";
 import App from "./App";
@@ -14583,10 +16677,41 @@ git push -u origin main
 ",
   "src/App.tsx": "import Counter from "./components/Counter";
 
+const stack = [
+  { name: "Preact", url: "https://preactjs.com/guide/v10/getting-started" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+];
+
 export default function App() {
   return (
     <main class="app">
       <h1 class="title">my-app</h1>
+      <div class="guide">
+        <h2 class="heading">Your stack</h2>
+        <ul class="chips">
+          {stack.map((tool) => (
+            <li>
+              <a
+                class="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 class="heading">Next steps</h2>
+        <ol class="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -14708,6 +16833,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "src/main.tsx": "import { render } from "preact";
@@ -16168,10 +18342,94 @@ import LanguageSwitcher from "../components/LanguageSwitcher";
 import SignupForm from "../components/SignupForm";
 import StackList from "../components/StackList";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn/ui", url: "https://ui.shadcn.com/docs" },
+  {
+    name: "Redux Toolkit",
+    url: "https://redux-toolkit.js.org/introduction/getting-started",
+  },
+  { name: "React Router", url: "https://reactrouter.com/home" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+  {
+    name: "TanStack Form",
+    url: "https://tanstack.com/form/latest/docs/overview",
+  },
+  { name: "Zod", url: "https://zod.dev" },
+  { name: "react-i18next", url: "https://react.i18next.com" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "Storybook", url: "https://storybook.js.org/docs" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
+
 export default function Home() {
   return (
     <section className="flex flex-col items-center gap-6">
       <h1 className="text-3xl font-bold tracking-tight">my-app</h1>
+      <div className="flex w-full max-w-xl flex-col gap-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol className="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>src/pages/Home.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <StackList />
       <SignupForm />
@@ -17674,10 +19932,95 @@ import LanguageSwitcher from "../components/LanguageSwitcher";
 import SignupForm from "../components/SignupForm";
 import StackList from "../components/StackList";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn/ui", url: "https://ui.shadcn.com/docs" },
+  {
+    name: "Redux Toolkit",
+    url: "https://redux-toolkit.js.org/introduction/getting-started",
+  },
+  { name: "React Router", url: "https://reactrouter.com/home" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+  {
+    name: "TanStack Form",
+    url: "https://tanstack.com/form/latest/docs/overview",
+  },
+  { name: "Zod", url: "https://zod.dev" },
+  { name: "react-i18next", url: "https://react.i18next.com" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "Storybook", url: "https://storybook.js.org/docs" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
+
 export default function Home() {
   return (
     <section className="flex flex-col items-center gap-6">
       <h1 className="text-3xl font-bold tracking-tight">my-app</h1>
+      <div className="flex w-full max-w-xl flex-col gap-3">
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul className="flex flex-wrap gap-2">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol className="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>src/pages/Home.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <StackList />
       <SignupForm />
@@ -17908,10 +20251,38 @@ git push -u origin main
 ",
   "src/App.jsx": "import Counter from "./components/Counter";
 
+const stack = [{ name: "React", url: "https://react.dev/learn" }];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -18034,6 +20405,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "src/main.jsx": "import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -18133,10 +20553,41 @@ git push -u origin main
 ",
   "src/App.tsx": "import Counter from "./components/Counter";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -18258,6 +20709,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "src/main.tsx": "import { StrictMode } from "react";
@@ -18527,6 +21027,31 @@ export class About {}
 ",
   "src/app/pages/home/home.html": "<section class="page">
   <h1 class="title">my-app</h1>
+  <div class="guide">
+    <h2 class="heading">Your stack</h2>
+    <ul class="chips">
+      @for (tool of stack; track tool.name) {
+        <li>
+          <a
+            class="chip"
+            [href]="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      }
+    </ul>
+    <h2 class="heading">Next steps</h2>
+    <ol class="steps">
+      <li>
+        Edit <code>src/app/pages/home/home.html</code> and save to see the
+        change.
+      </li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <app-counter />
 </section>
 ",
@@ -18538,7 +21063,13 @@ import { Counter } from "../../components/counter/counter";
   imports: [Counter],
   templateUrl: "./home.html",
 })
-export class Home {}
+export class Home {
+  protected readonly stack = [
+    { name: "Angular", url: "https://angular.dev/overview" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+    { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  ];
+}
 ",
   "src/index.html": "<!doctype html>
 <html lang="en">
@@ -18653,6 +21184,55 @@ body {
   &:hover {
     background: $accent-hover;
   }
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: $surface;
+  border: 1px solid #e2e8f0;
+  color: $muted;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: $text;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: $muted;
+  line-height: 1.75;
 }
 ",
   "tsconfig.app.json": "{
@@ -18774,10 +21354,42 @@ git push -u origin main
 ",
   "src/App.tsx": "import Counter from "./components/Counter";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -18905,6 +21517,55 @@ body {
   &:hover {
     background: $accent-hover;
   }
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: $surface;
+  border: 1px solid #e2e8f0;
+  color: $muted;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: $text;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: $muted;
+  line-height: 1.75;
 }
 ",
   "src/main.tsx": "import { StrictMode } from "react";
@@ -19799,14 +22460,94 @@ render(
   );
 }
 ",
-  "src/pages/Home.jsx": "import Counter from "../components/Counter";
+  "src/pages/Home.jsx": "import { For } from "solid-js";
+import Counter from "../components/Counter";
 import SignupForm from "../components/SignupForm";
 import StackList from "../components/StackList";
+
+const stack = [
+  { name: "SolidJS", url: "https://docs.solidjs.com" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "Solid Router", url: "https://docs.solidjs.com/solid-router" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+  {
+    name: "TanStack Form",
+    url: "https://tanstack.com/form/latest/docs/overview",
+  },
+  { name: "Zod", url: "https://zod.dev" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
 
 export default function Home() {
   return (
     <section class="flex flex-col items-center gap-6">
       <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+      <div class="flex w-full max-w-xl flex-col gap-3">
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul class="flex flex-wrap gap-2">
+          <For each={stack}>
+            {(tool) => (
+              <li>
+                <a
+                  class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tool.name}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>src/pages/Home.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <StackList />
       <SignupForm />
@@ -20786,14 +23527,95 @@ render(
   );
 }
 ",
-  "src/pages/Home.tsx": "import Counter from "../components/Counter";
+  "src/pages/Home.tsx": "import { For } from "solid-js";
+import Counter from "../components/Counter";
 import SignupForm from "../components/SignupForm";
 import StackList from "../components/StackList";
+
+const stack = [
+  { name: "SolidJS", url: "https://docs.solidjs.com" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "Solid Router", url: "https://docs.solidjs.com/solid-router" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+  {
+    name: "TanStack Form",
+    url: "https://tanstack.com/form/latest/docs/overview",
+  },
+  { name: "Zod", url: "https://zod.dev" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
 
 export default function Home() {
   return (
     <section class="flex flex-col items-center gap-6">
       <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+      <div class="flex w-full max-w-xl flex-col gap-3">
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Your stack
+        </h2>
+        <ul class="flex flex-wrap gap-2">
+          <For each={stack}>
+            {(tool) => (
+              <li>
+                <a
+                  class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tool.name}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          Next steps
+        </h2>
+        <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+          <li>
+            Edit <code>src/pages/Home.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Run the tests with <code>npm run test</code>.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
       <StackList />
       <SignupForm />
@@ -21027,12 +23849,43 @@ git push -u origin main
   }
 }
 ",
-  "src/App.jsx": "import Counter from "./components/Counter";
+  "src/App.jsx": "import { For } from "solid-js";
+import Counter from "./components/Counter";
+
+const stack = [{ name: "SolidJS", url: "https://docs.solidjs.com" }];
 
 export default function App() {
   return (
     <main class="app">
       <h1 class="title">my-app</h1>
+      <div class="guide">
+        <h2 class="heading">Your stack</h2>
+        <ul class="chips">
+          <For each={stack}>
+            {(tool) => (
+              <li>
+                <a
+                  class="chip"
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tool.name}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <h2 class="heading">Next steps</h2>
+        <ol class="steps">
+          <li>
+            Edit <code>src/App.jsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -21155,6 +24008,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "src/index.jsx": "/* @refresh reload */
 import { render } from "solid-js/web";
@@ -21248,12 +24150,46 @@ git push -u origin main
   }
 }
 ",
-  "src/App.tsx": "import Counter from "./components/Counter";
+  "src/App.tsx": "import { For } from "solid-js";
+import Counter from "./components/Counter";
+
+const stack = [
+  { name: "SolidJS", url: "https://docs.solidjs.com" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+];
 
 export default function App() {
   return (
     <main class="app">
       <h1 class="title">my-app</h1>
+      <div class="guide">
+        <h2 class="heading">Your stack</h2>
+        <ul class="chips">
+          <For each={stack}>
+            {(tool) => (
+              <li>
+                <a
+                  class="chip"
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tool.name}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <h2 class="heading">Next steps</h2>
+        <ol class="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -21375,6 +24311,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "src/index.tsx": "/* @refresh reload */
@@ -22165,6 +25150,43 @@ Sitemap: https://example.com/sitemap.xml
   import StackList from "./lib/StackList.svelte";
 
   const queryClient = new QueryClient();
+
+  const stack = [
+    { name: "Svelte", url: "https://svelte.dev/docs/svelte/overview" },
+    { name: "Sass", url: "https://sass-lang.com/documentation/" },
+    { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+    { name: "shadcn-svelte", url: "https://www.shadcn-svelte.com/docs" },
+    { name: "Axios", url: "https://axios-http.com/docs/intro" },
+    { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+    {
+      name: "TanStack Form",
+      url: "https://tanstack.com/form/latest/docs/overview",
+    },
+    { name: "Zod", url: "https://zod.dev" },
+    { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+    { name: "Vitest", url: "https://vitest.dev/guide/" },
+    { name: "Testing Library", url: "https://testing-library.com/docs/" },
+    { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+    { name: "Prettier", url: "https://prettier.io/docs/" },
+    { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+    { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+    { name: "EditorConfig", url: "https://editorconfig.org" },
+    { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+    { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+    { name: "Storybook", url: "https://storybook.js.org/docs" },
+    { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+    {
+      name: "Cloudflare",
+      url: "https://developers.cloudflare.com/workers/static-assets/",
+    },
+    { name: "Docker", url: "https://docs.docker.com/get-started/" },
+    { name: "Netlify", url: "https://docs.netlify.com" },
+    { name: "Vercel", url: "https://vercel.com/docs" },
+    { name: "AGENTS.md", url: "https://agents.md" },
+    { name: "Claude Code", url: "https://code.claude.com/docs" },
+    { name: "Cursor", url: "https://cursor.com/docs" },
+    { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+  ];
 </script>
 
 <QueryClientProvider client={queryClient}>
@@ -22172,6 +25194,34 @@ Sitemap: https://example.com/sitemap.xml
     class="flex min-h-screen flex-col items-center justify-center gap-8 bg-slate-50 p-8 text-slate-900"
   >
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        {#each stack as tool (tool.name)}
+          <li>
+            <a
+              class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+              href={tool.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {tool.name}
+            </a>
+          </li>
+        {/each}
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>Edit <code>src/App.svelte</code> and save to see the change.</li>
+        <li>Run the tests with <code>npm run test</code>.</li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <Counter />
     <StackList />
     <SignupForm />
@@ -23526,6 +26576,44 @@ Sitemap: https://example.com/sitemap.xml
   import StackList from "./lib/StackList.svelte";
 
   const queryClient = new QueryClient();
+
+  const stack = [
+    { name: "Svelte", url: "https://svelte.dev/docs/svelte/overview" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+    { name: "Sass", url: "https://sass-lang.com/documentation/" },
+    { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+    { name: "shadcn-svelte", url: "https://www.shadcn-svelte.com/docs" },
+    { name: "Axios", url: "https://axios-http.com/docs/intro" },
+    { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+    {
+      name: "TanStack Form",
+      url: "https://tanstack.com/form/latest/docs/overview",
+    },
+    { name: "Zod", url: "https://zod.dev" },
+    { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+    { name: "Vitest", url: "https://vitest.dev/guide/" },
+    { name: "Testing Library", url: "https://testing-library.com/docs/" },
+    { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+    { name: "Prettier", url: "https://prettier.io/docs/" },
+    { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+    { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+    { name: "EditorConfig", url: "https://editorconfig.org" },
+    { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+    { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+    { name: "Storybook", url: "https://storybook.js.org/docs" },
+    { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+    {
+      name: "Cloudflare",
+      url: "https://developers.cloudflare.com/workers/static-assets/",
+    },
+    { name: "Docker", url: "https://docs.docker.com/get-started/" },
+    { name: "Netlify", url: "https://docs.netlify.com" },
+    { name: "Vercel", url: "https://vercel.com/docs" },
+    { name: "AGENTS.md", url: "https://agents.md" },
+    { name: "Claude Code", url: "https://code.claude.com/docs" },
+    { name: "Cursor", url: "https://cursor.com/docs" },
+    { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+  ];
 </script>
 
 <QueryClientProvider client={queryClient}>
@@ -23533,6 +26621,34 @@ Sitemap: https://example.com/sitemap.xml
     class="flex min-h-screen flex-col items-center justify-center gap-8 bg-slate-50 p-8 text-slate-900"
   >
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        {#each stack as tool (tool.name)}
+          <li>
+            <a
+              class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+              href={tool.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {tool.name}
+            </a>
+          </li>
+        {/each}
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>Edit <code>src/App.svelte</code> and save to see the change.</li>
+        <li>Run the tests with <code>npm run test</code>.</li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <Counter />
     <StackList />
     <SignupForm />
@@ -24346,10 +27462,36 @@ git push -u origin main
 ",
   "src/App.svelte": "<script>
   import Counter from "./lib/Counter.svelte";
+
+  const stack = [
+    { name: "Svelte", url: "https://svelte.dev/docs/svelte/overview" },
+  ];
 </script>
 
 <main class="app">
   <h1 class="title">my-app</h1>
+  <div class="guide">
+    <h2 class="heading">Your stack</h2>
+    <ul class="chips">
+      {#each stack as tool (tool.name)}
+        <li>
+          <a
+            class="chip"
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tool.name}
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2 class="heading">Next steps</h2>
+    <ol class="steps">
+      <li>Edit <code>src/App.svelte</code> and save to see the change.</li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <Counter />
 </main>
 ",
@@ -24441,6 +27583,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "src/lib/Counter.svelte": "<script>
@@ -24553,10 +27744,37 @@ git push -u origin main
 ",
   "src/App.svelte": "<script lang="ts">
   import Counter from "./lib/Counter.svelte";
+
+  const stack = [
+    { name: "Svelte", url: "https://svelte.dev/docs/svelte/overview" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  ];
 </script>
 
 <main class="app">
   <h1 class="title">my-app</h1>
+  <div class="guide">
+    <h2 class="heading">Your stack</h2>
+    <ul class="chips">
+      {#each stack as tool (tool.name)}
+        <li>
+          <a
+            class="chip"
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tool.name}
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2 class="heading">Next steps</h2>
+    <ol class="steps">
+      <li>Edit <code>src/App.svelte</code> and save to see the change.</li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <Counter />
 </main>
 ",
@@ -24648,6 +27866,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "src/lib/Counter.svelte": "<script lang="ts">
@@ -25704,6 +28971,34 @@ export function decrement() {
 ",
   "src/routes/+page.svelte": "<script>
   import Counter from "#lib/Counter.svelte";
+
+  const stack = [
+    { name: "SvelteKit", url: "https://svelte.dev/docs/kit/introduction" },
+    { name: "Sass", url: "https://sass-lang.com/documentation/" },
+    { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+    { name: "shadcn-svelte", url: "https://www.shadcn-svelte.com/docs" },
+    { name: "Axios", url: "https://axios-http.com/docs/intro" },
+    { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+    { name: "Vitest", url: "https://vitest.dev/guide/" },
+    { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+    { name: "Prettier", url: "https://prettier.io/docs/" },
+    { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+    { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+    { name: "EditorConfig", url: "https://editorconfig.org" },
+    { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+    { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+    {
+      name: "Cloudflare",
+      url: "https://developers.cloudflare.com/workers/static-assets/",
+    },
+    { name: "Docker", url: "https://docs.docker.com/get-started/" },
+    { name: "Netlify", url: "https://docs.netlify.com" },
+    { name: "Vercel", url: "https://vercel.com/docs" },
+    { name: "AGENTS.md", url: "https://agents.md" },
+    { name: "Claude Code", url: "https://code.claude.com/docs" },
+    { name: "Cursor", url: "https://cursor.com/docs" },
+    { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+  ];
 </script>
 
 <svelte:head>
@@ -25712,6 +29007,36 @@ export function decrement() {
 
 <section class="flex flex-col items-center gap-6">
   <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+  <div class="flex w-full max-w-xl flex-col gap-3">
+    <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      Your stack
+    </h2>
+    <ul class="flex flex-wrap gap-2">
+      {#each stack as tool (tool.name)}
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tool.name}
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      Next steps
+    </h2>
+    <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+      <li>
+        Edit <code>src/routes/+page.svelte</code> and save to see the change.
+      </li>
+      <li>Run the tests with <code>npm run test</code>.</li>
+      <li>Check the code with <code>npm run lint</code>.</li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <Counter />
 </section>
 ",
@@ -27019,6 +30344,35 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {
 ",
   "src/routes/+page.svelte": "<script lang="ts">
   import Counter from "#lib/Counter.svelte";
+
+  const stack = [
+    { name: "SvelteKit", url: "https://svelte.dev/docs/kit/introduction" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+    { name: "Sass", url: "https://sass-lang.com/documentation/" },
+    { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+    { name: "shadcn-svelte", url: "https://www.shadcn-svelte.com/docs" },
+    { name: "Axios", url: "https://axios-http.com/docs/intro" },
+    { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+    { name: "Vitest", url: "https://vitest.dev/guide/" },
+    { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+    { name: "Prettier", url: "https://prettier.io/docs/" },
+    { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+    { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+    { name: "EditorConfig", url: "https://editorconfig.org" },
+    { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+    { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+    {
+      name: "Cloudflare",
+      url: "https://developers.cloudflare.com/workers/static-assets/",
+    },
+    { name: "Docker", url: "https://docs.docker.com/get-started/" },
+    { name: "Netlify", url: "https://docs.netlify.com" },
+    { name: "Vercel", url: "https://vercel.com/docs" },
+    { name: "AGENTS.md", url: "https://agents.md" },
+    { name: "Claude Code", url: "https://code.claude.com/docs" },
+    { name: "Cursor", url: "https://cursor.com/docs" },
+    { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+  ];
 </script>
 
 <svelte:head>
@@ -27027,6 +30381,36 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {
 
 <section class="flex flex-col items-center gap-6">
   <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+  <div class="flex w-full max-w-xl flex-col gap-3">
+    <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      Your stack
+    </h2>
+    <ul class="flex flex-wrap gap-2">
+      {#each stack as tool (tool.name)}
+        <li>
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tool.name}
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+      Next steps
+    </h2>
+    <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+      <li>
+        Edit <code>src/routes/+page.svelte</code> and save to see the change.
+      </li>
+      <li>Run the tests with <code>npm run test</code>.</li>
+      <li>Check the code with <code>npm run lint</code>.</li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <Counter />
 </section>
 ",
@@ -27415,10 +30799,38 @@ git push -u origin main
 ",
   "src/routes/+page.svelte": "<script>
   import Counter from "#lib/Counter.svelte";
+
+  const stack = [
+    { name: "SvelteKit", url: "https://svelte.dev/docs/kit/introduction" },
+  ];
 </script>
 
 <section class="page">
   <h1 class="title">my-app</h1>
+  <div class="guide">
+    <h2 class="heading">Your stack</h2>
+    <ul class="chips">
+      {#each stack as tool (tool.name)}
+        <li>
+          <a
+            class="chip"
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tool.name}
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2 class="heading">Next steps</h2>
+    <ol class="steps">
+      <li>
+        Edit <code>src/routes/+page.svelte</code> and save to see the change.
+      </li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <Counter />
 </section>
 ",
@@ -27515,6 +30927,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "static/robots.txt": "# allow crawling everything by default
@@ -27668,10 +31129,39 @@ export {};
 ",
   "src/routes/+page.svelte": "<script lang="ts">
   import Counter from "#lib/Counter.svelte";
+
+  const stack = [
+    { name: "SvelteKit", url: "https://svelte.dev/docs/kit/introduction" },
+    { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  ];
 </script>
 
 <section class="page">
   <h1 class="title">my-app</h1>
+  <div class="guide">
+    <h2 class="heading">Your stack</h2>
+    <ul class="chips">
+      {#each stack as tool (tool.name)}
+        <li>
+          <a
+            class="chip"
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {tool.name}
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2 class="heading">Next steps</h2>
+    <ol class="steps">
+      <li>
+        Edit <code>src/routes/+page.svelte</code> and save to see the change.
+      </li>
+      <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+    </ol>
+  </div>
   <Counter />
 </section>
 ",
@@ -27768,6 +31258,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "static/robots.txt": "# allow crawling everything by default
@@ -28000,6 +31539,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "src/main.tsx": "import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
@@ -28145,10 +31733,42 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "TanStack Router", url: "https://tanstack.com/router/latest/docs" },
+];
+
 function Home() {
   return (
     <section className="page">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/routes/index.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -28381,6 +32001,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "src/index.tsx": "/* @refresh reload */
 import { createRouter, RouterProvider } from "@tanstack/solid-router";
@@ -28516,16 +32185,51 @@ function About() {
 }
 ",
   "src/routes/index.tsx": "import { createFileRoute } from "@tanstack/solid-router";
+import { For } from "solid-js";
 import Counter from "../components/Counter";
 
 export const Route = createFileRoute("/")({
   component: Home,
 });
 
+const stack = [
+  { name: "SolidJS", url: "https://docs.solidjs.com" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "TanStack Router", url: "https://tanstack.com/router/latest/docs" },
+];
+
 function Home() {
   return (
     <section class="page">
       <h1 class="title">my-app</h1>
+      <div class="guide">
+        <h2 class="heading">Your stack</h2>
+        <ul class="chips">
+          <For each={stack}>
+            {(tool) => (
+              <li>
+                <a
+                  class="chip"
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tool.name}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <h2 class="heading">Next steps</h2>
+        <ol class="steps">
+          <li>
+            Edit <code>src/routes/index.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -28754,6 +32458,55 @@ body {
 .btn:hover {
   background: #334155;
 }
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
+}
 ",
   "apps/web/app/layout.tsx": "import type { Metadata } from "next";
 import Link from "next/link";
@@ -28786,10 +32539,46 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 ",
   "apps/web/app/page.tsx": "import Counter from "@/components/Counter";
 
+const stack = [
+  { name: "Next.js", url: "https://nextjs.org/docs" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Turborepo", url: "https://turborepo.com/docs" },
+];
+
 export default function Home() {
   return (
     <section className="page">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>app/page.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </section>
   );
@@ -29078,10 +32867,46 @@ export default defineConfig([
 ",
   "apps/web/src/App.tsx": "import Counter from "./components/Counter";
 
+const stack = [
+  { name: "React", url: "https://react.dev/learn" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Turborepo", url: "https://turborepo.com/docs" },
+];
+
 export default function App() {
   return (
     <main className="app">
       <h1 className="title">my-app</h1>
+      <div className="guide">
+        <h2 className="heading">Your stack</h2>
+        <ul className="chips">
+          {stack.map((tool) => (
+            <li key={tool.name}>
+              <a
+                className="chip"
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="heading">Next steps</h2>
+        <ol className="steps">
+          <li>
+            Edit <code>src/App.tsx</code> and save to see the change.
+          </li>
+          <li>
+            Check the code with <code>npm run lint</code>.
+          </li>
+          <li>
+            Read <code>README.md</code> for the scripts and how to deploy.
+          </li>
+        </ol>
+      </div>
       <Counter />
     </main>
   );
@@ -29203,6 +33028,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "apps/web/src/main.tsx": "import { StrictMode } from "react";
@@ -30727,11 +34601,84 @@ import CounterCard from "../components/CounterCard.vue";
 import LanguageSwitcher from "../components/LanguageSwitcher.vue";
 import SignupForm from "../components/SignupForm.vue";
 import StackList from "../components/StackList.vue";
+
+const stack = [
+  { name: "Vue", url: "https://vuejs.org/guide/introduction.html" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn-vue", url: "https://www.shadcn-vue.com/docs/introduction" },
+  { name: "Pinia", url: "https://pinia.vuejs.org/introduction.html" },
+  { name: "Vue Router", url: "https://router.vuejs.org/guide/" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+  {
+    name: "TanStack Form",
+    url: "https://tanstack.com/form/latest/docs/overview",
+  },
+  { name: "Zod", url: "https://zod.dev" },
+  { name: "Vue I18n", url: "https://vue-i18n.intlify.dev/guide/" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "Storybook", url: "https://storybook.js.org/docs" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
 </script>
 
 <template>
   <section class="flex flex-col items-center gap-6">
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>
+          Edit <code>src/views/HomeView.vue</code> and save to see the change.
+        </li>
+        <li>Run the tests with <code>npm run test</code>.</li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
     <StackList />
     <SignupForm />
@@ -32270,11 +36217,85 @@ import CounterCard from "../components/CounterCard.vue";
 import LanguageSwitcher from "../components/LanguageSwitcher.vue";
 import SignupForm from "../components/SignupForm.vue";
 import StackList from "../components/StackList.vue";
+
+const stack = [
+  { name: "Vue", url: "https://vuejs.org/guide/introduction.html" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+  { name: "Sass", url: "https://sass-lang.com/documentation/" },
+  { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+  { name: "shadcn-vue", url: "https://www.shadcn-vue.com/docs/introduction" },
+  { name: "Pinia", url: "https://pinia.vuejs.org/introduction.html" },
+  { name: "Vue Router", url: "https://router.vuejs.org/guide/" },
+  { name: "Axios", url: "https://axios-http.com/docs/intro" },
+  { name: "TanStack Query", url: "https://tanstack.com/query/latest/docs" },
+  {
+    name: "TanStack Form",
+    url: "https://tanstack.com/form/latest/docs/overview",
+  },
+  { name: "Zod", url: "https://zod.dev" },
+  { name: "Vue I18n", url: "https://vue-i18n.intlify.dev/guide/" },
+  { name: "Sentry", url: "https://docs.sentry.io/platforms/javascript/" },
+  {
+    name: "Matomo",
+    url: "https://developer.matomo.org/guides/tracking-javascript-guide",
+  },
+  { name: "Playwright", url: "https://playwright.dev/docs/intro" },
+  { name: "Vitest", url: "https://vitest.dev/guide/" },
+  { name: "Testing Library", url: "https://testing-library.com/docs/" },
+  { name: "ESLint", url: "https://eslint.org/docs/latest/" },
+  { name: "Prettier", url: "https://prettier.io/docs/" },
+  { name: "Husky + lint-staged", url: "https://typicode.github.io/husky/" },
+  { name: "AI visibility (AIO)", url: "https://llmstxt.org" },
+  { name: "EditorConfig", url: "https://editorconfig.org" },
+  { name: "MIT License", url: "https://choosealicense.com/licenses/mit/" },
+  { name: "PWA", url: "https://vite-pwa-org.netlify.app/guide/" },
+  { name: "Storybook", url: "https://storybook.js.org/docs" },
+  { name: "GitHub Actions CI", url: "https://docs.github.com/en/actions" },
+  {
+    name: "Cloudflare",
+    url: "https://developers.cloudflare.com/workers/static-assets/",
+  },
+  { name: "Docker", url: "https://docs.docker.com/get-started/" },
+  { name: "Netlify", url: "https://docs.netlify.com" },
+  { name: "Vercel", url: "https://vercel.com/docs" },
+  { name: "AGENTS.md", url: "https://agents.md" },
+  { name: "Claude Code", url: "https://code.claude.com/docs" },
+  { name: "Cursor", url: "https://cursor.com/docs" },
+  { name: "GitHub Copilot", url: "https://docs.github.com/en/copilot" },
+];
 </script>
 
 <template>
   <section class="flex flex-col items-center gap-6">
     <h1 class="text-3xl font-bold tracking-tight">my-app</h1>
+    <div class="flex w-full max-w-xl flex-col gap-3">
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Your stack
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Next steps
+      </h2>
+      <ol class="list-decimal space-y-1 pl-5 text-slate-600">
+        <li>
+          Edit <code>src/views/HomeView.vue</code> and save to see the change.
+        </li>
+        <li>Run the tests with <code>npm run test</code>.</li>
+        <li>Check the code with <code>npm run lint</code>.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
     <StackList />
     <SignupForm />
@@ -32500,11 +36521,35 @@ git push -u origin main
 ",
   "src/App.vue": "<script setup>
 import CounterCard from "./components/CounterCard.vue";
+
+const stack = [
+  { name: "Vue", url: "https://vuejs.org/guide/introduction.html" },
+];
 </script>
 
 <template>
   <main class="app">
     <h1 class="title">my-app</h1>
+    <div class="guide">
+      <h2 class="heading">Your stack</h2>
+      <ul class="chips">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="chip"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="heading">Next steps</h2>
+      <ol class="steps">
+        <li>Edit <code>src/App.vue</code> and save to see the change.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
   </main>
 </template>
@@ -32597,6 +36642,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "src/components/CounterCard.vue": "<script setup>
@@ -32717,11 +36811,36 @@ git push -u origin main
 ",
   "src/App.vue": "<script setup lang="ts">
 import CounterCard from "./components/CounterCard.vue";
+
+const stack = [
+  { name: "Vue", url: "https://vuejs.org/guide/introduction.html" },
+  { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+];
 </script>
 
 <template>
   <main class="app">
     <h1 class="title">my-app</h1>
+    <div class="guide">
+      <h2 class="heading">Your stack</h2>
+      <ul class="chips">
+        <li v-for="tool in stack" :key="tool.name">
+          <a
+            class="chip"
+            :href="tool.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ tool.name }}
+          </a>
+        </li>
+      </ul>
+      <h2 class="heading">Next steps</h2>
+      <ol class="steps">
+        <li>Edit <code>src/App.vue</code> and save to see the change.</li>
+        <li>Read <code>README.md</code> for the scripts and how to deploy.</li>
+      </ol>
+    </div>
     <CounterCard />
   </main>
 </template>
@@ -32814,6 +36933,55 @@ body {
 
 .btn:hover {
   background: #334155;
+}
+
+.guide {
+  width: 100%;
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+a.chip:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.75;
 }
 ",
   "src/components/CounterCard.vue": "<script setup lang="ts">

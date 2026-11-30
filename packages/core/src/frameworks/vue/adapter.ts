@@ -1,4 +1,5 @@
 import { file, indent, json, renderImports } from "../../engine/code";
+import { stackConst, stackGuide } from "../shared/guide";
 import { createModel } from "../../engine/model";
 import type {
   Ctx,
@@ -146,10 +147,13 @@ export const vueAdapter: FrameworkAdapter = {
                 default: name,
               })),
             ),
+            "",
+            ...stackConst(ctx),
           ],
           withAppShell(model.demo.view, [
             `<main class="${cls.main}">`,
             `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
+            ...indent(stackGuide(model, ctx, "vue", "src/App.vue")),
             "  <CounterCard />",
             ...model.demo.widgets.map((name) => `  <${name} />`),
             "</main>",
@@ -340,10 +344,15 @@ function view(
             default: name,
           })),
         ),
+        "",
+        ...stackConst(ctx),
       ],
       [
         `<section class="${cls.page}">`,
         `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
+        ...indent(
+          stackGuide(model, ctx, "vue", `src/views/${route.component}.vue`),
+        ),
         "  <CounterCard />",
         ...model.demo.widgets.map((name) => `  <${name} />`),
         "</section>",

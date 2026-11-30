@@ -1,4 +1,5 @@
 import { file, json, renderImports } from "../../engine/code";
+import { astroGuide } from "../shared/guide";
 import { createModel } from "../../engine/model";
 import type { Ctx, FrameworkAdapter, ProjectModel } from "../../types";
 import {
@@ -99,6 +100,7 @@ export const astroAdapter: FrameworkAdapter = {
                 [`class="${cls.page}"`],
                 [
                   el("h1", [`class="${cls.title}"`], ctx.selection.name),
+                  astroGuide(model, ctx, "src/pages/index.astro"),
                   "<Counter />",
                 ],
               ),

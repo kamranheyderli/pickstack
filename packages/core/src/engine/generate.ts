@@ -20,6 +20,7 @@ export function createCtx(
   const isTs = selection.language === "ts";
   return {
     selection,
+    modules: [...ids],
     has: (id) => ids.has(id),
     isTs,
     ext: {

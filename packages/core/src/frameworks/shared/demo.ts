@@ -13,7 +13,12 @@ export type ClassKey =
   | "card"
   | "count"
   | "row"
-  | "btn";
+  | "btn"
+  | "guide"
+  | "heading"
+  | "chips"
+  | "chip"
+  | "steps";
 
 export type DemoClasses = Record<ClassKey, string>;
 
@@ -28,6 +33,11 @@ const tailwindClasses: DemoClasses = {
   count: "text-5xl font-bold tabular-nums",
   row: "mt-6 flex justify-center gap-3",
   btn: "rounded-lg bg-slate-900 px-4 py-2 text-white hover:bg-slate-700",
+  guide: "flex w-full max-w-xl flex-col gap-3",
+  heading: "text-xs font-semibold tracking-wider text-slate-500 uppercase",
+  chips: "flex flex-wrap gap-2",
+  chip: "inline-block rounded-full bg-white px-3 py-1 text-sm text-slate-700 ring-1 ring-slate-200 hover:text-slate-900 hover:ring-slate-400",
+  steps: "list-decimal space-y-1 pl-5 text-slate-600",
 };
 
 /** Class names matching `templates/plain-css.ts`. */
@@ -42,6 +52,11 @@ const plainClasses: DemoClasses = {
   count: "count",
   row: "row",
   btn: "btn",
+  guide: "guide",
+  heading: "heading",
+  chips: "chips",
+  chip: "chip",
+  steps: "steps",
 };
 
 export function demoClasses(model: ProjectModel): DemoClasses {

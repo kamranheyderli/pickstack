@@ -9,6 +9,7 @@ import {
   svelteCounter,
   svelteHome,
 } from "../shared/svelte";
+import { stackConst, stackGuide } from "../shared/guide";
 import { svelteCounterTest } from "../shared/testing";
 import { plainViteConfig } from "../shared/vite";
 
@@ -132,7 +133,12 @@ export const svelteAdapter: FrameworkAdapter = {
       svelteHome(ctx, cls, "./lib/Counter.svelte", "main", undefined, {
         widgets: model.demo.widgets,
         providers: model.entry.providers,
-        setup: model.entry.setup,
+        setup: [
+          ...model.entry.setup,
+          ...(model.entry.setup.length ? [""] : []),
+          ...stackConst(ctx),
+        ],
+        guide: stackGuide(model, ctx, "svelte", "src/App.svelte"),
       }),
     );
     if (model.testing) {

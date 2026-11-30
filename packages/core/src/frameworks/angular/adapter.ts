@@ -1,4 +1,5 @@
-import { file, json, kebab, renderImports } from "../../engine/code";
+import { file, indent, json, kebab, renderImports } from "../../engine/code";
+import { stackConst, stackGuide } from "../shared/guide";
 import { createModel } from "../../engine/model";
 import { staticHeadTags } from "../shared/seo";
 import type {
@@ -183,6 +184,7 @@ export const angularAdapter: FrameworkAdapter = {
             named: [name],
           })),
         ],
+        stackConst(ctx, "protected readonly stack ="),
       ),
     );
     model.files.set(
@@ -190,6 +192,9 @@ export const angularAdapter: FrameworkAdapter = {
       file([
         `<section class="${cls.page}">`,
         `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
+        ...indent(
+          stackGuide(model, ctx, "angular", "src/app/pages/home/home.html"),
+        ),
         "  <app-counter />",
         ...model.demo.widgets.map((name) => `  <app-${kebab(name)} />`),
         "</section>",

@@ -56,6 +56,8 @@ export interface PublicEnv {
 
 export interface Ctx {
   selection: Selection;
+  /** Every module in the project, picked or pulled in by another. */
+  modules: readonly string[];
   has(moduleId: string): boolean;
   ext: { script: "js" | "ts"; component: string };
   isTs: boolean;

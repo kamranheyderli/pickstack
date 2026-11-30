@@ -1,4 +1,11 @@
-import { file, json, jsLiteral, renderImports } from "../../engine/code";
+import {
+  file,
+  indent,
+  json,
+  jsLiteral,
+  renderImports,
+} from "../../engine/code";
+import { stackConst, stackGuide } from "../shared/guide";
 import { createModel } from "../../engine/model";
 import type {
   Ctx,
@@ -119,12 +126,20 @@ export const nuxtAdapter: FrameworkAdapter = {
     // Components in app/components are auto-imported.
     model.files.set(
       "app/pages/index.vue",
-      sfc(ctx, model.seo ? ['useSeoMeta({ title: "Home" });'] : [], [
-        `<section class="${cls.page}">`,
-        `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
-        "  <CounterCard />",
-        "</section>",
-      ]),
+      sfc(
+        ctx,
+        [
+          ...(model.seo ? ['useSeoMeta({ title: "Home" });', ""] : []),
+          ...stackConst(ctx),
+        ],
+        [
+          `<section class="${cls.page}">`,
+          `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
+          ...indent(stackGuide(model, ctx, "vue", "app/pages/index.vue")),
+          "  <CounterCard />",
+          "</section>",
+        ],
+      ),
     );
     model.files.set(
       "app/pages/about.vue",

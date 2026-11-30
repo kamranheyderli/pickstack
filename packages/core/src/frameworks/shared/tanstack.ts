@@ -2,6 +2,7 @@ import { file, indent, renderImports } from "../../engine/code";
 import type { Ctx, ProjectModel, RouteSpec } from "../../types";
 import { aboutText, type DemoClasses } from "./demo";
 import type { ClassAttr } from "./jsx";
+import { jsxGuideImports, jsxSyntax, stackConst, stackGuide } from "./guide";
 import { widgetElements, widgetImports } from "./widgets";
 
 /**
@@ -162,6 +163,7 @@ export function writeFileRoutes(
         `import { createFileRoute } from "${pkg}";`,
         ...(home
           ? renderImports([
+              ...jsxGuideImports(ctx.selection.framework),
               { from: "../components/Counter", default: "Counter" },
               ...widgetImports(model, "../components"),
             ])
@@ -171,12 +173,22 @@ export function writeFileRoutes(
         `  component: ${route.component},`,
         "});",
         "",
+        ...(home ? [...stackConst(ctx), ""] : []),
         `function ${route.component}() {`,
         "  return (",
         `    <section ${attr}="${cls.page}">`,
         ...(home
           ? [
               `      <h1 ${attr}="${cls.title}">${ctx.selection.name}</h1>`,
+              ...indent(
+                stackGuide(
+                  model,
+                  ctx,
+                  jsxSyntax(ctx.selection.framework),
+                  `src/routes/${fileName(route)}.${x}`,
+                ),
+                3,
+              ),
               "      <Counter />",
               ...widgetElements(model, 3),
             ]

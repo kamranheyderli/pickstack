@@ -3,8 +3,8 @@
  * files core cannot run Prettier on. Rules observed from the plugin (prettier 3.10, plugin 1.1):
  * - an opening tag with a single attribute never breaks; with more, attributes go one per
  *   line only when the tag does not fit in 80 columns;
- * - text content stays inline only for elements with at most one attribute and a line that
- *   fits; otherwise the text goes on its own line.
+ * - text content stays inline only for elements with at most one attribute, no inline
+ *   element in the text and a line that fits; otherwise the text goes on its own line.
  * Biome's HTML formatter keeps text inline whenever the line fits, whatever the attributes,
  * and breaks an opening tag that does not fit even with a single attribute.
  */
@@ -70,10 +70,12 @@ export function printMarkup(
   const open = `${pad}${inlineOpen}>`;
   const head = breaks(open) ? [...brokenOpen, `${pad}>`] : [open];
   if (typeof node.children === "string") {
-    // Text stays inline when the line fits (for Prettier, only with at most one attribute).
+    // Text stays inline when the line fits (for Prettier, only with at most one attribute and
+    // no inline element such as `<code>` in it).
     const line = `${pad}${inlineOpen}>${node.children}${close}`;
-    const fewAttrs = style === "biome" || attrs.length <= 1;
-    if (fewAttrs && line.length <= WIDTH) return [line];
+    const inline =
+      style === "biome" || (attrs.length <= 1 && !node.children.includes("<"));
+    if (inline && line.length <= WIDTH) return [line];
     return [...head, ...fill(node.children, `${pad}  `), `${pad}${close}`];
   }
 

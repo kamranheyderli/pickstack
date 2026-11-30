@@ -8,6 +8,7 @@ import type {
   RouteSpec,
 } from "../../types";
 import { aboutText, type DemoClasses } from "./demo";
+import { jsxGuideImports, jsxSyntax, stackConst, stackGuide } from "./guide";
 import { widgetElements, widgetImports } from "./widgets";
 import { writeFileRoutes } from "./tanstack";
 
@@ -89,15 +90,27 @@ export function jsxSingleApp(
   return file([
     ...renderImports([
       ...remote.imports,
+      ...jsxGuideImports(ctx.selection.framework),
       { from: "./components/Counter", default: "Counter" },
       ...widgetImports(model, "./components"),
     ]),
     "",
     ...remote.setup,
+    ...stackConst(ctx),
+    "",
     "export default function App() {",
     "  return (",
     `    <main ${attr}="${cls.main}">`,
     `      <h1 ${attr}="${cls.title}">${ctx.selection.name}</h1>`,
+    ...indent(
+      stackGuide(
+        model,
+        ctx,
+        jsxSyntax(ctx.selection.framework),
+        `src/App.${ctx.ext.component}`,
+      ),
+      3,
+    ),
     "      <Counter />",
     ...widgetElements(model, 3),
     ...indent(remote.element, 3),
@@ -159,15 +172,27 @@ export function jsxPage(
     return file([
       ...renderImports([
         ...remote.imports,
+        ...jsxGuideImports(ctx.selection.framework),
         { from: "../components/Counter", default: "Counter" },
         ...widgetImports(model, "../components"),
       ]),
       "",
       ...remote.setup,
+      ...stackConst(ctx),
+      "",
       `export default function ${route.component}() {`,
       "  return (",
       `    <section ${attr}="${cls.page}">`,
       `      <h1 ${attr}="${cls.title}">${ctx.selection.name}</h1>`,
+      ...indent(
+        stackGuide(
+          model,
+          ctx,
+          jsxSyntax(ctx.selection.framework),
+          `src/pages/${route.component}.${ctx.ext.component}`,
+        ),
+        3,
+      ),
       "      <Counter />",
       ...widgetElements(model, 3),
       ...indent(remote.element, 3),

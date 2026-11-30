@@ -72,6 +72,8 @@ export interface SvelteHomeExtras {
   widgets?: string[];
   providers?: ProviderSpec[];
   setup?: string[];
+  /** Markup under the title, before the counter (the stack guide). */
+  guide?: string[];
 }
 
 export function svelteHome(
@@ -90,6 +92,7 @@ export function svelteHome(
   let markup = [
     `<${tag} class="${tag === "main" ? cls.main : cls.page}">`,
     `  <h1 class="${cls.title}">${ctx.selection.name}</h1>`,
+    ...indent(extras.guide ?? []),
     "  <Counter />",
     ...widgets.map((name) => `  <${name} />`),
     `</${tag}>`,
