@@ -300,6 +300,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "tsconfig.json" => "{
   "compilerOptions": {
@@ -730,6 +734,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "angular.json": "{
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
@@ -1591,6 +1599,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "angular.json": "{
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
@@ -2410,6 +2422,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "astro.config.mjs": "// @ts-check
 import sitemap from "@astrojs/sitemap";
@@ -3366,6 +3382,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "astro.config.mjs": "// @ts-check
 import sitemap from "@astrojs/sitemap";
@@ -4005,6 +4025,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "astro.config.mjs": "// @ts-check
 import { defineConfig } from "astro/config";
@@ -4339,6 +4363,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "astro.config.mjs": "// @ts-check
 import { defineConfig } from "astro/config";
@@ -4703,6 +4731,10 @@ cd server && npm install && npm run dev
 \`\`\`bash
 cd web && npm install && npm run dev
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "server/.env.example" => "PORT=3001
 MONGODB_URI=mongodb://localhost:27017/my-app
@@ -5481,6 +5513,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "astro.config.mjs": "// @ts-check
 import tailwindcss from "@tailwindcss/vite";
@@ -5774,6 +5810,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "biome.json": "{
   "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
@@ -6020,6 +6060,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "biome.json": "{
   "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
@@ -6607,6 +6651,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "tsconfig.json" => "{
   "compilerOptions": {
@@ -6666,6 +6714,10 @@ cd server && npm install && npm run dev
 \`\`\`bash
 cd web && npm install && npm run dev
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "server/.env.example" => "PORT=3001
 ",
@@ -7140,6 +7192,10 @@ cd host && npm install && npm run dev
 \`\`\`
 
 Open http://localhost:5173. If the remote is not running, the host page stays blank.
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "host/.gitignore": "node_modules
 dist
@@ -7676,6 +7732,10 @@ cd server && npm install && npm run dev
 \`\`\`bash
 cd web && npm install && npm run dev
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "server/.env.example" => "PORT=3001
 ",
@@ -8583,6 +8643,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "api/client.js": "import axios from "axios";
 
@@ -9874,6 +9938,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "api/client.ts": "import axios from "axios";
 
@@ -10862,6 +10930,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "app/about/page.jsx": "export default function About() {
   return (
@@ -11198,6 +11270,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "app/about/page.tsx": "export default function About() {
   return (
@@ -11915,6 +11991,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "app/app.vue": "<script setup>
 const { siteUrl } = useRuntimeConfig().public;
@@ -13109,6 +13189,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "app/app.vue": "<script setup lang="ts">
 const { siteUrl } = useRuntimeConfig().public;
@@ -13971,6 +14055,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "app/app.vue": "<template>
   <NuxtRouteAnnouncer />
@@ -14270,6 +14358,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "app/app.vue": "<template>
   <NuxtRouteAnnouncer />
@@ -14939,6 +15031,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "e2e/app.e2e.js": "import { expect, test } from "@playwright/test";
 
@@ -15888,6 +15984,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "e2e/app.e2e.ts": "import { expect, test } from "@playwright/test";
 
@@ -16554,6 +16654,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -16863,6 +16967,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -17650,6 +17758,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://ui.shadcn.com/schema.json",
@@ -19248,6 +19360,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://ui.shadcn.com/schema.json",
@@ -20498,6 +20614,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -20811,6 +20931,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -21150,6 +21274,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "angular.json": "{
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
@@ -21641,6 +21769,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -22309,6 +22441,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "e2e/app.e2e.js": "import { expect, test } from "@playwright/test";
 
@@ -23380,6 +23516,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "e2e/app.e2e.ts": "import { expect, test } from "@playwright/test";
 
@@ -24193,6 +24333,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -24506,6 +24650,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -25264,6 +25412,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://shadcn-svelte.com/schema.json",
@@ -26709,6 +26861,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://shadcn-svelte.com/schema.json",
@@ -27865,6 +28021,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -28174,6 +28334,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -28868,6 +29032,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://shadcn-svelte.com/schema.json",
@@ -30173,6 +30341,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://shadcn-svelte.com/schema.json",
@@ -31204,6 +31376,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "jsconfig.json": "{
   "extends": "$app/tsconfig",
@@ -31540,6 +31716,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "package.json": "{
   "name": "my-app",
@@ -31895,6 +32075,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -32374,6 +32558,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -32889,6 +33077,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "apps/web/.gitignore": "node_modules
 dist
@@ -33349,6 +33541,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "apps/web/.gitignore": "node_modules
 dist
@@ -34140,6 +34336,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://shadcn-vue.com/schema.json",
@@ -35780,6 +35980,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "components.json": "{
   "$schema": "https://shadcn-vue.com/schema.json",
@@ -37110,6 +37314,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "index.html": "<!doctype html>
 <html lang="en">
@@ -37416,6 +37624,10 @@ git branch -M main
 git remote add origin https://github.com/<your-username>/my-app.git
 git push -u origin main
 \`\`\`
+
+---
+
+Created with [pickstack](https://pickstack.online).
 ",
   "env.d.ts": "/// <reference types="vite/client" />
 ",

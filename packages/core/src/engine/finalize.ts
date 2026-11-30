@@ -99,7 +99,7 @@ export function finalize(model: ProjectModel, ctx: Ctx): void {
       title: "Monorepo",
       body: `This is a Turborepo workspace: the app lives in \`apps/${APP_NAME}\` and \`packages/\` is ready for shared code. Root scripts run the app's tasks through turbo, which caches their results.`,
     });
-    model.files.set("README.md", readme(model, ctx, rootScripts));
+    model.files.set("README.md", credited(readme(model, ctx, rootScripts)));
     return;
   }
   // Without a workspace root, repository files live with the app. With several projects in
@@ -124,8 +124,13 @@ export function finalize(model: ProjectModel, ctx: Ctx): void {
   }
   model.files.set(
     "README.md",
-    readme(model, ctx, Object.keys(model.pkg.scripts)),
+    credited(readme(model, ctx, Object.keys(model.pkg.scripts))),
   );
+}
+
+/** The repository's README ends with where the project came from. */
+function credited(readme: string): string {
+  return `${readme}\n---\n\nCreated with [pickstack](https://pickstack.online).\n`;
 }
 
 /**
@@ -195,6 +200,7 @@ function writeFederation(
       `Open http://localhost:${spec.hostPort}. If the remote is not running, the host page stays blank.`,
     ]),
   );
+  model.files.set("README.md", credited(model.files.get("README.md") ?? ""));
 }
 
 /**
@@ -252,6 +258,7 @@ function writeServer(model: ProjectModel, ctx: Ctx, spec: ServerSpec): void {
       "```",
     ]),
   );
+  model.files.set("README.md", credited(model.files.get("README.md") ?? ""));
 }
 
 function readme(

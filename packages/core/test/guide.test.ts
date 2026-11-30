@@ -70,3 +70,22 @@ describe("home page stack guide", () => {
     );
   });
 });
+
+describe("README credit", () => {
+  it("ends the repository's README with a link to pickstack, once", async () => {
+    const credit = "Created with [pickstack](https://pickstack.online).";
+    for (const mods of [
+      [],
+      ["turborepo"],
+      ["express"],
+      ["module-federation"],
+    ]) {
+      const all = await files("react", mods);
+      expect(all.get("README.md")?.trimEnd().endsWith(credit)).toBe(true);
+      const nested = [...all].filter(
+        ([path, content]) => path !== "README.md" && content.includes(credit),
+      );
+      expect(nested).toEqual([]);
+    }
+  });
+});
