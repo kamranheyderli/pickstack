@@ -228,7 +228,7 @@ export async function renderPage(
     : "";
 
   const comparisons = page.comparisons.length
-    ? `<h2>Compare ${escape(page.module?.name ?? "")} with</h2><ul class="related">${page.comparisons
+    ? `<h2>Compare ${escape(page.module?.name ?? page.framework.name)} with</h2><ul class="related">${page.comparisons
         .map((r) => `<li><a href="${r.path}">${escape(r.label)}</a></li>`)
         .join("")}</ul>`
     : "";

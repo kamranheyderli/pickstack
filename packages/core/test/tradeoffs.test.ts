@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { modules } from "../src";
+import { frameworkCatalog, modules } from "../src";
+import { frameworkTradeoffs } from "../src/framework-tradeoffs";
 import { tradeoffs } from "../src/tradeoffs";
 
 const locales = ["az", "en", "ru", "tr"] as const;
@@ -11,8 +12,17 @@ describe("tradeoffs", () => {
     );
   });
 
+  it("cover every framework", () => {
+    expect(Object.keys(frameworkTradeoffs).sort()).toEqual(
+      frameworkCatalog.map((f) => f.id).sort(),
+    );
+  });
+
   it("have pros and cons, each short and in every locale", () => {
-    for (const [id, { pros, cons }] of Object.entries(tradeoffs)) {
+    for (const [id, { pros, cons }] of Object.entries({
+      ...tradeoffs,
+      ...frameworkTradeoffs,
+    })) {
       expect(pros.length, id).toBeGreaterThan(0);
       expect(cons.length, id).toBeGreaterThan(0);
       for (const point of [...pros, ...cons])

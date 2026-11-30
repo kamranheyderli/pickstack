@@ -22,7 +22,7 @@ const alsoAlternatives: ReadonlySet<Category> = new Set(["deploy", "ai"]);
 
 const available = frameworkCatalog.filter((f) => getFramework(f.id));
 
-const supports = (m: Module, fw: FrameworkInfo) =>
+export const supports = (m: Module, fw: FrameworkInfo) =>
   m.frameworks === "all" || m.frameworks.includes(fw.id);
 
 /**
@@ -71,6 +71,36 @@ export function comparisonsFor(
         (pair.a.id === module.id || pair.b.id === module.id) &&
         pair.frameworks.some((fw) => fw.id === framework.id),
     )
+    .map((pair) => ({
+      label: `${pair.a.name} vs ${pair.b.name}`,
+      path: pair.path,
+    }));
+}
+
+/** Two frameworks of the same kind (single-page app, or meta-framework). */
+export interface FrameworkPair {
+  a: FrameworkInfo;
+  b: FrameworkInfo;
+  /** `/compare/react-vs-vue/`, in catalog order. */
+  path: string;
+}
+
+/** Every pair of frameworks of the same kind: React vs Vue, Next.js vs Nuxt, and so on. */
+export function frameworkPairs(): FrameworkPair[] {
+  return available.flatMap((a, i) =>
+    available
+      .slice(i + 1)
+      .filter((b) => b.kind === a.kind)
+      .map((b) => ({ a, b, path: `/compare/${a.id}-vs-${b.id}/` })),
+  );
+}
+
+/** For a framework page: the comparisons with the other frameworks of its kind. */
+export function frameworkComparisonsFor(
+  framework: FrameworkInfo,
+): { label: string; path: string }[] {
+  return frameworkPairs()
+    .filter((pair) => pair.a.id === framework.id || pair.b.id === framework.id)
     .map((pair) => ({
       label: `${pair.a.name} vs ${pair.b.name}`,
       path: pair.path,

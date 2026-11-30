@@ -11,7 +11,7 @@ import {
   type Selection,
 } from "@stackforge/core";
 import { lineDiff, type DiffLine } from "../src/lib/diff";
-import { comparisonsFor, modulePairs } from "./pairs";
+import { comparisonsFor, frameworkComparisonsFor, modulePairs } from "./pairs";
 
 /** One prerendered landing page for a stack people search for ("react tanstack query starter"). */
 export interface StackPage {
@@ -159,7 +159,7 @@ export async function stackPages(): Promise<StackPage[]> {
         label: `${fw.name} + ${m.name}`,
         path: `${fwPath}${m.id}/`,
       })),
-      comparisons: [],
+      comparisons: frameworkComparisonsFor(fw),
       breadcrumb: [stacks, { label: fw.name, path: fwPath }],
     });
 

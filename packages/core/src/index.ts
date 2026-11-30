@@ -23,3 +23,4 @@ export { knownGoodRanges, knownGoodVersion } from "./versions/known-good";
 export { toZip } from "./output/zip";
 export { getPreset, presets, type Preset } from "./presets";
 export { getTradeoffs, tradeoffs, type Tradeoffs } from "./tradeoffs";
+export { frameworkTradeoffs } from "./framework-tradeoffs";

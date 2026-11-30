@@ -5,7 +5,7 @@ import {
   renderCompareIndex,
 } from "../seo/compare";
 import { stackPages } from "../seo/pages";
-import { modulePairs } from "../seo/pairs";
+import { frameworkPairs, modulePairs } from "../seo/pairs";
 import { renderPage } from "../seo/render";
 
 const templates = await stackPages();
@@ -26,7 +26,7 @@ describe("comparison pages", () => {
   });
 
   it("build a page for every pair, within snippet limits", () => {
-    expect(pages.length).toBe(modulePairs().length);
+    expect(pages.length).toBe(modulePairs().length + frameworkPairs().length);
     for (const page of pages) {
       expect(page.title.length).toBeLessThanOrEqual(70);
       expect(page.description.length).toBeLessThanOrEqual(160);
@@ -62,5 +62,32 @@ describe("comparison pages", () => {
     expect(renderCompareIndex(pages, site)).toContain(
       'href="/compare/eslint-vs-biome/"',
     );
+  });
+
+  it("compare frameworks of the same kind, with the modules each takes", async () => {
+    const paths = frameworkPairs().map((p) => p.path);
+    expect(paths).toContain("/compare/react-vs-vue/");
+    expect(paths).toContain("/compare/next-vs-nuxt/");
+    expect(paths).toContain("/compare/next-vs-astro/");
+    // A single-page app framework and a meta-framework are not paired.
+    expect(paths).not.toContain("/compare/react-vs-next/");
+    expect(frameworkPairs()).toHaveLength(21);
+
+    const page = pages.find((p) => p.path === "/compare/react-vs-vue/");
+    if (!page) throw new Error("page missing");
+    expect(page.title).toBe("React vs Vue for a new project | pickstack");
+    const html = renderCompare(page, site);
+    expect(html).toContain("The largest ecosystem");
+    expect(html).toContain("<code>react-dom</code>");
+    expect(html).toContain("<h3>Only with Vue</h3>");
+    expect(html).toContain('href="/stacks/vue/pinia/"');
+    expect(html).toContain('href="/stacks/react/zustand/"');
+
+    const react = templates.find((p) => p.path === "/stacks/react/");
+    if (!react) throw new Error("page missing");
+    const reactHtml = await renderPage(react, site, async () => null);
+    expect(reactHtml).toContain("<h2>Compare React with</h2>");
+    expect(reactHtml).toContain('href="/compare/react-vs-vue/"');
+    expect(renderCompareIndex(pages, site)).toContain("<h2>Frameworks</h2>");
   });
 });
